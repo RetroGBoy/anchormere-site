@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T08:45:54+00:00",
-  "head": "9e72fd2",
+  "generated_at": "2026-11-29T08:29:21+00:00",
+  "head": "aed1653",
   "modules": {
     "archive": {
       "files": 1,
@@ -44,11 +44,11 @@
     },
     "config": {
       "files": 8,
-      "hash": "f31ec0de157a6d163aefbaac35773b75c4e1fb991ca10d275f2c96864002e823",
+      "hash": "90adf2efc46f13b3bb18ad61940ba6c086dddb81f480e20cb5b4da24ae078045",
       "result": "PASS",
       "scope": "full",
-      "verified_at": "2026-11-28T08:45:54+00:00",
-      "verified_hash": "f31ec0de157a6d163aefbaac35773b75c4e1fb991ca10d275f2c96864002e823"
+      "verified_at": "2026-11-29T08:29:21+00:00",
+      "verified_hash": "90adf2efc46f13b3bb18ad61940ba6c086dddb81f480e20cb5b4da24ae078045"
     },
     "data-briefings": {
       "files": 1,
@@ -84,11 +84,11 @@
     },
     "data-news": {
       "files": 1,
-      "hash": "a79e15419e6ebd4897d027b139c1d4d91271a5860ed8467519a109bf67439796",
+      "hash": "593f20fcd6e56ba95cf160832030fd16161b7d164f6735843005dd82c2faf90c",
       "result": "PASS",
       "scope": "full",
-      "verified_at": "2026-11-28T08:45:54+00:00",
-      "verified_hash": "a79e15419e6ebd4897d027b139c1d4d91271a5860ed8467519a109bf67439796"
+      "verified_at": "2026-11-29T08:29:21+00:00",
+      "verified_hash": "593f20fcd6e56ba95cf160832030fd16161b7d164f6735843005dd82c2faf90c"
     },
     "data-org": {
       "files": 1,
@@ -155,20 +155,20 @@
       "verified_hash": "447b297801c2569ca789a108e35d957d52b33c13a48ce73010b9d1f03ce63501"
     },
     "news-digest": {
-      "files": 126,
-      "hash": "204a0b17415e8113d4712bee4e774635515767bfe9eae3dfc9f909e285dd7475",
+      "files": 130,
+      "hash": "1021cf307f5206a6f87ead5ba4174d503f4f9fdc0effe38485627ff477b6e0be",
       "result": "PASS",
       "scope": "full",
-      "verified_at": "2026-11-28T08:45:54+00:00",
-      "verified_hash": "204a0b17415e8113d4712bee4e774635515767bfe9eae3dfc9f909e285dd7475"
+      "verified_at": "2026-11-29T08:29:21+00:00",
+      "verified_hash": "1021cf307f5206a6f87ead5ba4174d503f4f9fdc0effe38485627ff477b6e0be"
     },
     "news-index": {
       "files": 3,
-      "hash": "1a35fc3e38f0abeac215892e7d1c702875d951d4174b9259d0cd398c98b21485",
+      "hash": "7023fda3a820546fa5be9383d6f3436d8adcbf216c94e3765d58ece781e3a9e4",
       "result": "PASS",
       "scope": "full",
-      "verified_at": "2026-11-28T08:45:54+00:00",
-      "verified_hash": "1a35fc3e38f0abeac215892e7d1c702875d951d4174b9259d0cd398c98b21485"
+      "verified_at": "2026-11-29T08:29:21+00:00",
+      "verified_hash": "7023fda3a820546fa5be9383d6f3436d8adcbf216c94e3765d58ece781e3a9e4"
     },
     "pcb-hub": {
       "files": 1,
