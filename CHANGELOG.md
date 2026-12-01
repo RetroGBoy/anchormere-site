@@ -10,6 +10,23 @@
 
 ---
 
+## [2026-12-02] · 主题稀释治理：源头过滤 + 存量 noindex + sitemap 排除（三层）
+
+问题：sitemap 中新闻页占比升至约 65%，多数来自 TechCrunch/Verge/Wired 等消费科技源的
+打折/测评/软话题，与 B2B 采购主题无关、不产询盘、稀释抓取预算。用户显式授权治理。
+
+- **单一规则 `scripts/news_theme.py`**：标题命中强消费/软话题信号且无采购/制造/OEM信号，
+  才判为 off-theme；中性页一律保留（不缩小引流面）。
+- **源头**：`news_digest.py` 生成时即丢弃 off-theme（实测过滤掉约 84% 消费快讯）。
+- **存量**：新增幂等脚本 `govern_news_theme.py`，对 25 篇存量噪声页注入 `noindex,follow`；
+  已治理的 18 篇 promo 页正确识别、不重复注入。接入 `news-auto.yml`，每晚新页自动覆盖。
+- **sitemap**：`build_sitemap.py` 用同一规则排除 off-theme，212 → 187 条。
+- **未触碰**：常青页、CTA、GA4/Consent、关键词覆盖、转化路径、任何 protected 文件。
+- 验证：`verify_seo --all` PASS=54/0/0、模块审计 PASS、单测 6/6、CI gate+Pages 全绿、
+  线上噪声页 noindex 生效、相关页 clean 未误伤。
+
+---
+
 ## [2026-11-28] · 运营体检：促销/折扣噪声页源头治理
 
 运营体检（间隔 12 天）发现 11-16 只补了软件类噪声过滤，promo/coupon 折扣页靠
