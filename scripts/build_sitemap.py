@@ -12,6 +12,7 @@ import os, re, html, datetime
 import os as _wa_os, sys as _wa_sys
 _wa_sys.path.insert(0, _wa_os.path.dirname(_wa_os.path.abspath(__file__)))
 import io_util  # workarea: write_if_changed / selected
+from news_theme import is_off_theme  # single source of truth for news relevance
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://anchormere.com"
@@ -32,6 +33,11 @@ NEWS_POST = 0.4     # dated news posts
 # 页面本身保留（供已入链访问），但由工作脚本注入 noindex，双重信号。
 # 用文件名匹配，CI 每晚重建时自动排除，无需手工维护 sitemap。
 SITEMAP_EXCLUDE_RE = re.compile(r'promo|coupon|discount-code|voucher-code', re.I)
+
+def news_headline(text):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S)
+    return html.unescape(re.sub(r"<[^>]+>", "", m.group(1)).strip()) if m else ""
+
 
 DATE_PATTERNS = (
     re.compile(r'Last updated:\s*(\d{4}-\d{2}-\d{2})'),
@@ -65,6 +71,10 @@ def main():
             continue
         if fn.startswith("news-") and SITEMAP_EXCLUDE_RE.search(fn):
             continue  # 促销/折扣噪声页
+        if fn.startswith("news-20"):
+            _t = open(os.path.join(ROOT, fn), encoding="utf-8").read()
+            if is_off_theme(news_headline(_t)):
+                continue  # 与采购/制造无关的消费快讯（与 noindex 注入同规则）
         # Home is the canonical root (200); /index is a 308 redirect.
         slug = "" if fn == "index.html" else fn[:-5]
         url = SITE + "/" + slug

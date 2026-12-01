@@ -16,6 +16,7 @@ import os
 import os as _wa_os, sys as _wa_sys
 _wa_sys.path.insert(0, _wa_os.path.dirname(_wa_os.path.abspath(__file__)))
 import io_util  # workarea: write_if_changed / selected
+from news_theme import is_off_theme  # shared news-relevance rule (source layer)
 
 ORG_LD = open(os.path.join(os.path.dirname(__file__), "org_entity.json"), encoding="utf-8").read().strip()
 import re
@@ -928,6 +929,11 @@ def main():
         if any(b in title_l for b in SOFTWARE_BLOCK):
             continue
         if set(cats) <= {"consumer"} and not any(w in title_l for w in STRONG_HW):
+            continue
+        # Theme governance (2026-12-02): drop headlines that are clearly consumer
+        # deals/reviews/soft-news with no sourcing signal. Shared rule with the
+        # sitemap exclusion and the noindex injector so the three layers agree.
+        if is_off_theme(it["title"]):
             continue
         if it["link"] in posted:
             continue
