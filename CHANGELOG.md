@@ -1,3 +1,12 @@
+## 2026-12-02｜P0 表单增强（按最优方案，核心目标不变）
+- B1 Phone 改选填（Email 仍必填，保联系）；标签/占位中英双语标注"选填"。
+- B2 新增 4 项选填画像字段：Target market / Timeline / Order value / Your role —— 用于线索分级与跟进优先级。
+- B4 UTM 与落地页透传：隐藏字段 utm_source/medium/campaign/landing_page，JS 注入随表单提交（来源归因）。
+- C2 线索评分前缀：按完整度标 ⚡HOT/WARM/COLD 注入 Web3Forms subject，销售收件箱可直接过滤优先级。
+- 未做（需授权/冲突/需素材）：sticky bar（与 WhatsApp 浮标冲突）、锚点表单/退出弹窗、lead magnet、GA4 漏斗事件、再营销像素、Web3Forms 自动回执（需后台配置）。
+- 红线全守：generate_lead×2、access_key、Consent、lang.js、CTA、品类预填脚本一字未动；Product/Offer schema 仍 0。
+- commit 2024477；CI gate+Cloudflare Pages 双绿；线上 HTTP 200、sitemap 187、首页信任模块完好。
+
 
 ## 2026-12-02｜contact 信任替换模块（用可核验做法替代社会证明）
 - 缺失的"客户评价/数字信任条"因无真实素材不编造，改用站点已有的六项可核验做法（具名工程师/按工序照片/量产前签样/证书单证墙/书面报价/装柜照片），前置到转化终点 contact 表单上方。
