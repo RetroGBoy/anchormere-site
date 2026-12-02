@@ -149,17 +149,33 @@ def main():
     for fn in sorted(targets):
         is_html = fn.endswith(".html")
         if a.online:
+            # 线上可直取的资源：html 页面 + 静态文件(css/js/xml/txt/json)
+            is_static = fn.lower().endswith((".css", ".js", ".xml", ".txt", ".json"))
             if is_html:
                 slug = fn[:-5]
                 url = f"{SITE}/{'' if slug in ('index',) else slug}"
+            elif is_static:
+                # VERIFY 清单可能只写文件名(style.css)或带路径(assets/style.css)。
+                # 依次尝试根路径与 assets/ 前缀，命中即用。
+                url = None
+                for cand in (fn, "assets/" + fn, "scripts/" + fn):
+                    code, content = fetch(f"{SITE}/{cand}")
+                    if code == 200:
+                        url = f"{SITE}/{cand}"
+                        break
+                if url is None:
+                    fails.append(f"{fn}: HTTP 404（根/assets/scripts 路径均未命中）")
+                    continue
+            else:
+                url = None  # .py 等构建脚本线上不可见，走本地回退
+            if url:
                 code, content = fetch(url)
                 if code != 200:
                     (warns if code == 0 else fails).append(f"{fn}: HTTP {code}")
                     continue
             else:
-                content = None  # 线上非 html 资源（脚本）按本地回退
-                local_c = local(fn)
-                if local_c is None:
+                content = local(fn) or local("scripts/" + fn)
+                if content is None:
                     warns.append(f"{fn}: 线上模式无法直接验证脚本文件，跳过")
                     continue
         else:

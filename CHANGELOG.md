@@ -1,3 +1,9 @@
+## 2026-12-03｜changes_verify 支持静态资源线上校验
+- 修复：VERIFY 清单里的 style.css/sitemap.xml 等静态资源原被当"脚本"跳过并 WARN；现按根路径/assets//scripts/ 依次 fetch，命中即验证。
+- `--last 1 --online` 全 PASS（9 个变更文件），无需全量复审。
+
+VERIFY: scripts/changes_verify.py
+
 ## 2026-12-03｜B2B 一致性整改 P0 全做 + 产业带品牌关联词
 - P0-1 新闻隔离：news_theme.py 增加 CONSUMER_TOPIC + STRONG_B2B 护栏，25 篇消费娱乐快讯注入 noindex + 移出 sitemap(191→163) + 移出 /news 列表；AMD data-center/Nvidia GPU supply 两篇保留。生成器源头过滤同步。
 - P0-2 CTA 统一：全站 476 处旧 CTA → Request a Quote(466)/Chat on WhatsApp(14)，7 个生成器模板同步；单一事实源 nav_source.json 的 cta 同步更新，CI 日更不回退。
