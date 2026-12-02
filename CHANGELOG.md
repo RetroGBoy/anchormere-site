@@ -1,3 +1,10 @@
+
+## 2026-12-02｜contact 信任替换模块（用可核验做法替代社会证明）
+- 缺失的"客户评价/数字信任条"因无真实素材不编造，改用站点已有的六项可核验做法（具名工程师/按工序照片/量产前签样/证书单证墙/书面报价/装柜照片），前置到转化终点 contact 表单上方。
+- 明确表述"不拿客户名单让你先信" —— 把无社会证明转化为诚实信任信号，与首页 "Things we won't tell you" 一致。
+- 纯增量：不改表单、generate_lead、access_key、Consent、lang.js、CTA 与任何 tracking；Product/Offer schema 仍为 0。
+- commit 3562258；线上 HTTP 200、六项文案全部生效，CI gate success。
+
 # Changelog
 
 本文件记录 anchormere.com 站点的**结构性变更**，用于换模型 / 换维护者时快速建立上下文。
