@@ -1,3 +1,17 @@
+## 2026-12-02｜首页叙事框架重构：诚实机制 → 供应商实力展示
+- 用户反馈：旧版叙事重「诚实/可核验」（六道机制、不声称、示意免责、口语对话），未体现代采/OEM/ODM 供应商实力，显得口语化。
+- 重构为能力陈述框架，全部素材取自站点已有真实页面（about/capabilities/supply-base/quality/certifications），不编造：
+  - 主屏 h1「大湾区代采、OEM 与联合制造——一个责任主体」+ 20+/10+/10+ 团队经验数字条 + 三大服务线（代采/OEM 按图/联合制造）。
+  - 新增「九城供应基地」屏（深圳电子/东莞金属注塑/佛山中山五金/惠州储能 + 供应商准入/责任集成），替代旧六道机制。
+  - 第三屏「质量与合规」：AQL II 2.5、五道检验、认证支持（ISO/IATF/CE/FCC/RoHS/IPC-A-610，标注工厂持有）、第三方验厂。
+  - 第四屏「六步流程」：询价→48h报价→签样→30%定金→生产质检→尾款出货。
+  - 第五屏「服务边界」用能力陈述替代旧「不声称」清单；收束 pullquote 由诚实口号改为能力陈述。
+- 英文 you/your 68→2、中文 你/您 51→2（残留仅 FAQ 标准问句与长尾专题页标题，schema 一致不改）。
+- 核心目标不变：44 专题入链(29 Explore/5 Read more)、sector-grid、49 卡片、#verify/#faq/#topic-index 三锚点、3 组 schema、tracking(consent/social-domains/lang/wa-float)、Product/Offer=0 全部保留。
+- 验证：HTML 闭合无误、verify_seo PASS=54/FAIL=0、双语切换实测正常、视觉无错乱。
+
+VERIFY: index.html
+
 ## 2026-12-02｜首页内容策略转向：共情对话体 → 采购能力陈述
 - 口吻重构：移除大量第二人称与口语化共情话术（EN you/your 68→5、ZH 你/您 51→4，残留均为 FAQ 标准问句/长尾页标题）。
 - 主屏：h1 改为「Verifiable delivery from China's Greater Bay Area / 大湾区采购，交付可核验」；三段对话卡改为三大采购保障卖点卡（具名工程师/签样/按工序照片）。
