@@ -10,6 +10,22 @@
 
 ---
 
+## [2026-12-02] · 品类页预填链路 + FAQ 权威化 + 动态监控
+
+用户授权"能改动的内容尽量改"+ 自建动态监控（无需账号）。三项纯增量改动，守红线（GA4/Consent/CTA、
+Product/Offer、protected 页均未动；FAQ 不编造数字）。
+
+- **品类页 CTA 预填链路**：新增 `scripts/inject_category_prefill.py`（幂等），把 4 个品类页正文区
+  `href="/contact"` 注入 `?category=<slug>`，与 contact 表单预填联动——买家从品类页点进来已预填产品线。
+  只动正文区（NAV:END～footer 之间），导航/页脚通用 CTA 不动。CI 接入 inject_social_domains 之后。
+  实测 4 页×2 处=8 处，幂等复跑 0 新增。
+- **FAQ 页权威化**：`faq.html` 补 3 条基于真实能力的 FAQ（出货前验货/量产前样品/贸易条款，不编数字），
+  并从 10 条可见问答自动生成 FAQPage schema（含 `speakable`，可见与结构化一致）。faq.html 为人工维护页，无脚本重建。
+- **动态监控与推算**：新增 `scripts/dynamic_monitor.py`（零账号，站点自身+GitHub token 分层降级），
+  采集核心页 HTTP/sitemap 构成/证书/日更/CI，支持 `--json` 存快照、`--trend` 时序推算。
+  `scripts/monitor_history/*.json` 登记入 engine 模块归属。首测健康度 100/100。
+- 验证：SEO 闸门 53→54 PASS/FAIL=0、模块审计 PASS（23 模块）、预填幂等 0 新增。
+
 ## [2026-12-02] · 询盘表单 P0：URL 参数预填 + 无障碍关联
 
 依据《内容代码全方位对标》对 pupulan/yeatru 原始 HTML 的代码层对标，执行 P0 两项纯增量改动（用户授权）。

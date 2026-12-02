@@ -52,6 +52,11 @@ jobs:
       - name: Inject brand domain text (idempotent)
         run: python3 scripts/inject_social_domains.py
 
+      # 品类页询价 CTA 注入 ?category= 参数（幂等），与 contact 表单预填联动。
+      # 只动正文区，导航/页脚通用 CTA 不动；已有参数的跳过。
+      - name: Inject category prefill links (idempotent)
+        run: python3 scripts/inject_category_prefill.py
+
       # 主题治理：对与采购/制造无关的消费快讯注入 noindex（幂等，单一规则来自
       # scripts/news_theme.py，与源头过滤和 sitemap 排除一致）。存量与每晚新页
       # 一并覆盖；中性/相关页不动，不缩小引流面。

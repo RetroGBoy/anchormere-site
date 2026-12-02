@@ -206,7 +206,8 @@
       "paths": [],
       "globs": [
         "scripts/*.py",
-        "scripts/*.json"
+        "scripts/*.json",
+        "scripts/monitor_history/*.json"
       ],
       "build": null,
       "verify_default": true,

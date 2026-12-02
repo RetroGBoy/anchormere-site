@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-02T00:55:51.551251+00:00",
+  "site": {
+    "core_http": {
+      "/": 200,
+      "/news": 200,
+      "/marketplaces": 200,
+      "/how-to-find-manufacturer-china": 200,
+      "/canton-fair-2026": 200,
+      "/usb-c-charger-oem": 200,
+      "/china-plus-one-sourcing": 200,
+      "/contact": 200,
+      "/sitemap.xml": 200,
+      "/robots.txt": 200,
+      "/llms.txt": 200
+    },
+    "core_ok": 11,
+    "core_total": 11,
+    "sitemap": {
+      "total": 187,
+      "news": 112,
+      "evergreen": 75,
+      "promo": 0,
+      "news_ratio": 0.599
+    },
+    "cert_not_after": "Jan 27 06:58:56 2027 GMT"
+  },
+  "github": {
+    "status": "ok",
+    "commits_last_7d": 13,
+    "auto_daily_last_7d": 8,
+    "head": "0c797a95c2ce",
+    "head_msg": "feat(form): 询盘表单 P0 — URL 参数预填 product line + 无障碍 label/id/a",
+    "ci": {
+      "Modular workspace gate": "5/5",
+      "News digest watchdog": "7/7",
+      "Indexing Submission (IndexNow)": "6/6",
+      "Site Health Monitor": "6/6",
+      "Daily news digest": "6/6"
+    }
+  },
+  "health_score": 100.0
+}
