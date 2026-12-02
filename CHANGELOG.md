@@ -1,19 +1,3 @@
-## 2026-12-02｜P0 表单增强（按最优方案，核心目标不变）
-- B1 Phone 改选填（Email 仍必填，保联系）；标签/占位中英双语标注"选填"。
-- B2 新增 4 项选填画像字段：Target market / Timeline / Order value / Your role —— 用于线索分级与跟进优先级。
-- B4 UTM 与落地页透传：隐藏字段 utm_source/medium/campaign/landing_page，JS 注入随表单提交（来源归因）。
-- C2 线索评分前缀：按完整度标 ⚡HOT/WARM/COLD 注入 Web3Forms subject，销售收件箱可直接过滤优先级。
-- 未做（需授权/冲突/需素材）：sticky bar（与 WhatsApp 浮标冲突）、锚点表单/退出弹窗、lead magnet、GA4 漏斗事件、再营销像素、Web3Forms 自动回执（需后台配置）。
-- 红线全守：generate_lead×2、access_key、Consent、lang.js、CTA、品类预填脚本一字未动；Product/Offer schema 仍 0。
-- commit 2024477；CI gate+Cloudflare Pages 双绿；线上 HTTP 200、sitemap 187、首页信任模块完好。
-
-
-## 2026-12-02｜contact 信任替换模块（用可核验做法替代社会证明）
-- 缺失的"客户评价/数字信任条"因无真实素材不编造，改用站点已有的六项可核验做法（具名工程师/按工序照片/量产前签样/证书单证墙/书面报价/装柜照片），前置到转化终点 contact 表单上方。
-- 明确表述"不拿客户名单让你先信" —— 把无社会证明转化为诚实信任信号，与首页 "Things we won't tell you" 一致。
-- 纯增量：不改表单、generate_lead、access_key、Consent、lang.js、CTA 与任何 tracking；Product/Offer schema 仍为 0。
-- commit 3562258；线上 HTTP 200、六项文案全部生效，CI gate success。
-
 # Changelog
 
 本文件记录 anchormere.com 站点的**结构性变更**，用于换模型 / 换维护者时快速建立上下文。
@@ -25,6 +9,31 @@
 `_headers` / `robots.txt`）禁止自动重建，改动须显式指定目标并在提交信息说明。
 
 ---
+
+> **变更日志驱动的增量验证**：每条结构性变更请附一行 `VERIFY: file1.html file2.py`，
+> 列出本轮实际改动的文件。推送前只跑 `python3 scripts/changes_verify.py --last 1 --online`
+> 做定向验证（而非全站扫描）；仅在显式复审需求时用 `workarea.py verify --all`。
+> 无 VERIFY 标记的旧条目自动回退为「仅取其 html 页面」验证。
+
+
+
+## 2026-12-02｜P0 表单增强（按最优方案，核心目标不变）
+- B1 Phone 改选填（Email 仍必填，保联系）；标签/占位中英双语标注"选填"。
+- B2 新增 4 项选填画像字段：Target market / Timeline / Order value / Your role —— 用于线索分级与跟进优先级。
+- B4 UTM 与落地页透传：隐藏字段 utm_source/medium/campaign/landing_page，JS 注入随表单提交（来源归因）。
+- C2 线索评分前缀：按完整度标 ⚡HOT/WARM/COLD 注入 Web3Forms subject，销售收件箱可直接过滤优先级。
+- 未做（需授权/冲突/需素材）：sticky bar（与 WhatsApp 浮标冲突）、锚点表单/退出弹窗、lead magnet、GA4 漏斗事件、再营销像素、Web3Forms 自动回执（需后台配置）。
+- 红线全守：generate_lead×2、access_key、Consent、lang.js、CTA、品类预填脚本一字未动；Product/Offer schema 仍 0。
+- commit 2024477；CI gate+Cloudflare Pages 双绿；线上 HTTP 200、sitemap 187、首页信任模块完好。
+
+VERIFY: contact.html
+## 2026-12-02｜contact 信任替换模块（用可核验做法替代社会证明）
+- 缺失的"客户评价/数字信任条"因无真实素材不编造，改用站点已有的六项可核验做法（具名工程师/按工序照片/量产前签样/证书单证墙/书面报价/装柜照片），前置到转化终点 contact 表单上方。
+- 明确表述"不拿客户名单让你先信" —— 把无社会证明转化为诚实信任信号，与首页 "Things we won't tell you" 一致。
+- 纯增量：不改表单、generate_lead、access_key、Consent、lang.js、CTA 与任何 tracking；Product/Offer schema 仍为 0。
+- commit 3562258；线上 HTTP 200、六项文案全部生效，CI gate success。
+
+VERIFY: contact.html
 
 ## [2026-12-02] · 行业费率基准（联网拉取，标注来源，非我方报价）
 

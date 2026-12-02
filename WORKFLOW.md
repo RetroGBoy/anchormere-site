@@ -132,12 +132,33 @@ python3 scripts/workarea.py plan --module longtail
 # 3) 确认计划无误后执行：只重建闭包、只校验脏模块
 python3 scripts/workarea.py apply --module longtail
 
-# 4) 推送前最小闸门（无变更时只跑全局不变量）
+# 4) 变更日志驱动的定向验证（推荐日常默认）——只读 CHANGELOG 最近条目登记的文件
+#    先在 CHANGELOG 本条改动下写一行： VERIFY: contact.html faq.html
+python3 scripts/changes_verify.py --last 1 --online     # 只验本轮改动文件 + 核心红线
+#    只列不验：python3 scripts/changes_verify.py --last 3 --list
+
+# 5) 推送前最小闸门（无变更时只跑全局不变量）
 python3 scripts/workarea.py verify --gate
 
-# 5) 仅在显式复审需求时做全量
+# 6) 仅在显式复审需求时做全量
 python3 scripts/workarea.py verify --all
 python3 scripts/workarea.py audit
+```
+
+### 6.1 变更日志驱动的定向验证（changes_verify）
+
+每轮改动都做「全站 grep + 全量复审」会重复消耗时间与资源。`changes_verify.py`
+把 **CHANGELOG.md 当作本轮改了什么的唯一事实来源**，避免全量扫描：
+
+- 在每条结构性变更下写一行机器可读清单：`VERIFY: contact.html faq.html`（列出本轮实际改的文件）。
+- 运行 `python3 scripts/changes_verify.py --last 1 --online`：只对这些文件做定向断言
+  （HTML 存活、Product/Offer 红线），并对 `contact.html` 的 `generate_lead` 等核心不变量快检。
+- 无 `VERIFY:` 标记的旧条目，自动回退为「只取正文中的 .html 页面」验证，不会误把脚本名当验证目标。
+- 退出码：`0=PASS`（无需全量）/`1=FAIL`（阻断）/`2=WARN`（需人工确认）。
+- **它与 workarea 的关系**：`changes_verify` 是「按变更日志定向验证」的日常快检；
+  `workarea.py verify --gate` 是 push 时的全局不变量闸门；`verify --all` 仅在显式复审时做。
+  三者分层，日常只需第一步 + 闸门，不必每轮全量。
+
 ```
 
 规则：
