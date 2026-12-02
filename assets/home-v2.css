@@ -5,11 +5,13 @@
    * 导航 / topbar / lang-switch 不在此定义，统一由 style.css 的全站
      折叠导航规则提供，保证 165 页一致。
    * 配色经 WCAG 2.1 AA 实测：主按钮白字 5.12:1、浅底 eyebrow
-     6.92:1、深底亮黄铜 8.79:1、买家问句暖褐 on 白 6.92:1。
+     4.84:1（paper 底）、深底亮黄铜 8.79:1、输入框边框 3.24:1、WhatsApp 白字 5.44:1。
+   * 令牌统一于 assets/style.css（详见资料库《Anchormere UI 最佳配色方案》v1.0）。
    * 行宽 ≤62ch（WCAG 1.4.8 建议 ≤80 字符）、行距 1.72。
    ============================================================ */
 :root{
-  --fire-deep:#C4401F; --brass-lt:#E4C458;
+  --fire-deep:#C4401F; --brass-lt:#E4C458; --brass-text:#816818;
+  --line-strong:#99855B; --wa:#0B7A3B;
   --warm:#FFD9C7; --warm-ink:#8C3A22;
 }
 body{line-height:1.72}
@@ -20,8 +22,8 @@ body{line-height:1.72}
 .dark{background:var(--ink);color:var(--on-dark)}
 section{padding:66px 0;border-bottom:1px solid var(--line);position:relative}
 
-/* 浅底 eyebrow 用暖褐 6.92:1（原黄铜仅 2.19:1 不达 AA）；深底用亮黄铜 8.79:1 */
-.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--warm-ink);font-weight:700;margin-bottom:10px}
+/* 浅底 eyebrow 用文字黄铜 4.84:1（原装饰黄铜仅 2.19:1 不达 AA）；深底用亮黄铜 8.79:1 */
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-text);font-weight:700;margin-bottom:10px}
 .dark .eyebrow,.hero .eyebrow{color:var(--brass-lt)}
 h1{font-size:40px;font-weight:800;line-height:1.16;letter-spacing:-.5px}
 h2{font-size:27px;font-weight:800;line-height:1.28;margin-bottom:10px;letter-spacing:-.3px}
@@ -47,7 +49,7 @@ footer ul{list-style:none} footer li{margin:5px 0}
 .cn{font-size:14px;color:var(--slate);font-weight:600;margin:2px 0 10px}
 .dark .cn,.hero .cn{color:var(--on-dark2)}
 html[lang="zh-CN"] .cn{display:none}
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:#25D366;color:#fff;
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--wa);color:#fff;
   font-weight:700;padding:12px 18px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px}
 
 /* ===== 折叠索引区：非主内容收起，主体突出（原生 details，零 JS） ===== */

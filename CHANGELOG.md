@@ -1,3 +1,14 @@
+## 2026-12-03｜按资料库《UI最佳配色方案》落地全站 WCAG AA 配色
+- 依据：资料库文档 v1.0（实时抓取 CSS 实测），目标全站 WCAG 2.1 AA 达标，不改 CTA/ tracking / 结构。
+- 令牌层（style.css + home-v2.css）：:root 补齐 --fire-hover/--brass-text/--brass-lt/--line-strong/--wa/--success/--error；保留 --fire-deep 兼容别名（模板仍在用）。
+- 三处覆盖：浅底 eyebrow → --brass-text（深底保持 --brass-lt）；表单 input/select/textarea 边框 → --line-strong；WhatsApp 浮窗 .wa-float #25D366 → --wa（文档写 .btn-whatsapp，本站实际类名为 .wa-float，按实际类名落地）。
+- 内联黄铜文字（文档未覆盖但影响达标）：49 个内页「下一步」eyebrow + 88 处新闻卡片标签的 color:var(--brass) → var(--brass-text)；5 个生成器模板同步（build_cases/build_editorial/build_pcb_hub/longtail/news_digest），日更不回退。共 51 个 HTML / 137 处 + 5 模板。background/border 装饰用黄铜未动。
+- 实测修正（重要）：文档给的 --brass-text #8F731C 在 paper 底实测仅 4.09:1、--line-strong #A6926A 在 paper 底仅 2.74:1，均不达标。以「达标」为准保持色相微调明度，改为 #816818（白 5.35 / paper 4.84）与 #99855B（白 3.58 / paper 3.24），留安全余量。
+- 新增 scripts/verify_contrast.py（零依赖，14 组关键组合），全部 PASS。
+- 核心目标不变：未动 GA4/Consent/tracking、CTA 文案与路径、schema、sitemap、新闻生成流程；仅前景色/边框色变量替换。
+
+VERIFY: assets/style.css assets/home-v2.css scripts/verify_contrast.py scripts/build_cases.py scripts/build_editorial.py scripts/build_pcb_hub.py scripts/longtail.py scripts/news_digest.py
+
 ## 2026-12-03｜changes_verify 支持静态资源线上校验
 - 修复：VERIFY 清单里的 style.css/sitemap.xml 等静态资源原被当"脚本"跳过并 WARN；现按根路径/assets//scripts/ 依次 fetch，命中即验证。
 - `--last 1 --online` 全 PASS（9 个变更文件），无需全量复审。

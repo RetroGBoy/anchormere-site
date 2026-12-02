@@ -836,7 +836,7 @@ def card_html(art):
                 if briefing else ZH_BLURB)
     return (
         '    <div class="card">\n'
-        '      <div style="font-size:12px;color:var(--brass);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px" data-zh="'
+        '      <div style="font-size:12px;color:var(--brass-text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px" data-zh="'
         + label_zh + ' · ' + art["date"] + '">' + label_en + ' · ' + art["date"] + '</div>\n'
         '      <h3 data-zh="' + headline_zh + '">' + headline + '</h3>\n'
         '      <p data-zh="' + blurb_zh + '">' + blurb_en + '</p>\n'

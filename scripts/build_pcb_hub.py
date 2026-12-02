@@ -244,7 +244,7 @@ def build():
 </div></section>
 
 <section class="dark"><div class="container" style="text-align:center">
-  <div class="eyebrow" style="color:var(--brass)" data-zh="下一步">Next step</div>
+  <div class="eyebrow" style="color:var(--brass-text)" data-zh="下一步">Next step</div>
   <h2 style="color:#fff" data-zh="把叠构、料号或料号清单发来，48 小时内工程师回复">Send a stack-up, a part number or a BOM — an engineer replies within 48h</h2>
   <p class="cn" lang="zh-CN">把叠构、料号或料号清单发来，48 小时内工程师回复</p>
   <p style="color:var(--on-dark2);max-width:640px;margin:14px auto 0" data-zh="书面确认归类、所需单证、典型交期与测试覆盖率；约束版本以贵方图纸、目标市场与书面询价为准。">Classification, required documents, typical lead time and test coverage are confirmed in writing; the binding version follows your drawing, target market and written RFQ.</p>

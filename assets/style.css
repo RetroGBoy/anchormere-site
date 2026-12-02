@@ -1,9 +1,21 @@
-/* ===== Anchormere 全站统一设计系统（唯一来源） ===== */
+/* ===== Anchormere 全站统一设计系统（唯一来源） =====
+   WCAG 2.1 AA 配色（详见资料库《Anchormere UI 最佳配色方案》v1.0）
+   铁律：--brass 仅用于深底/装饰；浅底黄铜文字一律用 --brass-text。 */
 :root{
-  --ink:#16283C; --fire:#C4401F; --brass:#C9A227;
+  /* 品牌主色 */
+  --ink:#16283C; --fire:#C4401F; --fire-hover:#A83316;
+  /* 黄铜阶梯：装饰 / 浅底文字 / 深底文字 */
+  --brass:#C9A227; --brass-text:#816818; --brass-lt:#E4C458; --warm-ink:#8C3A22;
+  /* 表面 */
   --paper:#F7F3EC; --white:#FFFFFF; --paper2:#EFEADD;
-  --slate:#5B6B7C; --on-dark:#E6ECF3; --on-dark2:#A9B8C9; --line:#E0D9CB;
-  --fire-deep:#C4401F; --brass-lt:#E4C458; --warm-ink:#8C3A22;
+  /* 文字 */
+  --slate:#5B6B7C; --on-dark:#E6ECF3; --on-dark2:#A9B8C9;
+  /* 边框：装饰线 / 功能边框 */
+  --line:#E0D9CB; --line-strong:#99855B;
+  /* 语义色 */
+  --wa:#0B7A3B; --success:#1B7A3D; --error:#B3261E;
+  /* 兼容别名：既有模板/页面仍在引用 fire-deep，指向主 CTA 色 */
+  --fire-deep:#C4401F;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
@@ -57,7 +69,8 @@ img{max-width:100%}
 
 /* 区块 */
 section{padding:44px 0;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:8px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--brass-text);font-weight:700;margin-bottom:8px}
+.dark .eyebrow,.hero .eyebrow{color:var(--brass-lt)}
 h1{font-size:34px;font-weight:800;line-height:1.2}
 h2{font-size:24px;font-weight:800;margin-bottom:8px}
 h3{font-size:17px;font-weight:700;margin:14px 0 6px}
@@ -120,7 +133,7 @@ h3{font-size:17px;font-weight:700;margin:14px 0 6px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field.full{grid-column:1/-1}
 .field label{font-size:13px;color:var(--slate);font-weight:600}
-.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--white)}
+.field input,.field textarea,.field select{border:1px solid var(--line-strong);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--white)}
 .field textarea{min-height:90px}
 .submit{background:var(--fire);color:#fff;font-weight:700;border:none;padding:13px 28px;border-radius:8px;font-size:15px;cursor:pointer}
 
@@ -134,7 +147,7 @@ footer ul{list-style:none}
 footer li{margin:5px 0}
 
 /* WhatsApp 浮窗 */
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:#25D366;color:#fff;
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--wa);color:#fff;
   font-weight:700;padding:12px 18px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px}
 
 /* 面包屑 */

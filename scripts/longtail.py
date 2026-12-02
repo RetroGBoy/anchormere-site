@@ -462,7 +462,7 @@ def build_page(seed, all_seeds):
 {related_section}
 {buyer_guide_section}
 <section class="dark"><div class="container" style="text-align:center">
-  <div class="eyebrow" style="color:var(--brass)" data-zh="下一步">Next step</div>
+  <div class="eyebrow" style="color:var(--brass-text)" data-zh="下一步">Next step</div>
   <h2 style="color:#fff" data-zh="发一张照片或一个料号，48 小时内工程师回复">Send a photo or a part number — an engineer replies within 48h</h2>
   <p class="cn">发一张照片或一个料号，48 小时内工程师回复</p>
   <p style="color:var(--on-dark2);max-width:620px;margin:14px auto 0" data-zh="或先回到母品类页，看清我们能整合的全部范围。">Or return to the parent category page to see the full scope we integrate.</p>
