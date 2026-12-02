@@ -1,3 +1,15 @@
+## 2026-12-02｜首页内容策略转向：共情对话体 → 采购能力陈述
+- 口吻重构：移除大量第二人称与口语化共情话术（EN you/your 68→5、ZH 你/您 51→4，残留均为 FAQ 标准问句/长尾页标题）。
+- 主屏：h1 改为「Verifiable delivery from China's Greater Bay Area / 大湾区采购，交付可核验」；三段对话卡改为三大采购保障卖点卡（具名工程师/签样/按工序照片）。
+- 第二屏：从「大家真正问我们的几句话 / Things people actually ask us」改为「六道采购保障机制 / Six mechanisms」，逐条能力陈述，去引号对话体。
+- 第三屏「笨办法」→「成文的贸易条款」；第四屏核验区去对话引号、步骤改客观陈述。
+- 第五屏去掉「全球买家真实会问的问题 / Questions global buyers actually ask」→「采购常见问题 / FAQ」；保留 5 条 Q&A 与 schema 一致。
+- 强调采购卖点与可核验证明：供应链板块（sector-grid）、按工序照片、单证、第三方验厂、48h 书面报价、500 MOQ。
+- 核心目标不变：44 专题入链(29)、class="card"(34)、所有 CTA/锚点(#verify/#faq/#topic-index)完整；tracking(consent/social-domains/lang/wa-float)、3 组 schema、Product/Offer=0 全部原样。
+- 验证：HTML 标签闭合无误、data-zh 238 处、verify_seo PASS=54/WARN=0/FAIL=0。
+
+VERIFY: index.html
+
 ## 2026-12-02｜启用 Cloudflare Web Analytics（补上数据闭环）
 - 用户在 Cloudflare Pages 后台 Metrics → Web Analytics 点 Enable，开启免费隐私统计。
 - 本次 push 触发 Pages 重新部署，使 CF 自动注入 beacon 脚本（统计脚本在下次部署时注入）。
