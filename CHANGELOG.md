@@ -1,3 +1,13 @@
+## 2026-12-02｜本地增量基线重建（开发效率闭环）
+- 诊断：本地 checkout 落后远端（0a55f55→828ba2a），基线停 11-10，status 误报 18 模块 DIRTY。
+- 安全流程：备份工作区+patch → 核对无本地独有文件 → reset --hard origin/main → verify --all PASS=54/FAIL=0 → init 刷新基线。
+- 结果：HEAD=基线=828ba2a，23 模块全 CLEAN，全程未触碰线上（稳定性零影响）。
+- WORKFLOW 新增 6.2 节「本地 checkout 落后时的安全重建」一条龙命令；修复 6.1 节多余代码围栏。
+- commit 见本条 HEAD。
+
+VERIFY: WORKFLOW.md
+
+
 ## 2026-12-02｜建立「变更日志驱动的定向验证」机制（避免每轮全量检查）
 - 新增 `scripts/changes_verify.py`：把 CHANGELOG 当作本轮改动的唯一事实来源，
   读顶部 N 条变更的 `VERIFY:` 清单，只对登记文件做定向断言 + 核心红线快检。

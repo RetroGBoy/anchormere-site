@@ -159,7 +159,33 @@ python3 scripts/workarea.py audit
   `workarea.py verify --gate` 是 push 时的全局不变量闸门；`verify --all` 仅在显式复审时做。
   三者分层，日常只需第一步 + 闸门，不必每轮全量。
 
+### 6.2 本地 checkout 落后时的安全重建（一条龙）
+
+若发现本地 HEAD 落后远端多个 commit（例如会话中断后从旧快照恢复），
+增量基线会失效、`status` 误报全模块 DIRTY。此时**不要全量重扫**，按此顺序重建：
+
+```bash
+# 1) 安全网：备份工作区 + 未提交改动（放 artifact，可完整回滚）
+BK=<artifact>/backup_$(date +%Y%m%d); mkdir -p "$BK"
+tar czf "$BK/worktree.tar.gz" --exclude=.git . ; git diff > "$BK/uncommitted.patch"
+
+# 2) 核对差异方向：确认没有「本地独有、远端缺失」的有效内容
+git fetch origin
+git ls-files --others --exclude-standard | while read f; do
+  git cat-file -e origin/main:"$f" 2>/dev/null || echo "LOCAL_ONLY: $f"
+done   # 应为空；若非空需人工确认这些文件是否要保留
+
+# 3) 同步到远端干净树（线上不受影响，纯本地操作）
+git reset --hard origin/main && git clean -fd
+
+# 4) 一次全量验证确认健康，再刷新基线
+python3 scripts/workarea.py verify --all   # 期望 FAIL=0
+python3 scripts/workarea.py init            # 基线刷新到新 HEAD
+python3 scripts/workarea.py status          # 期望「脏模块：无」
 ```
+
+此流程 2026-12-02 实测：从 `0a55f55` 同步到 `828ba2a`，本地独有文件 0 个，
+verify --all PASS=54/FAIL=0，重建后 23 模块全 CLEAN，全程未触碰线上。
 
 规则：
 
