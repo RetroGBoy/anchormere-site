@@ -1,3 +1,11 @@
+## 2026-12-02｜启用 Cloudflare Web Analytics（补上数据闭环）
+- 用户在 Cloudflare Pages 后台 Metrics → Web Analytics 点 Enable，开启免费隐私统计。
+- 本次 push 触发 Pages 重新部署，使 CF 自动注入 beacon 脚本（统计脚本在下次部署时注入）。
+- 数据保留 30 天（免费版 2026-10 起新规），可做改造前后访问量对比。
+- 无需 API token；站点代码、tracking、红线零改动。
+
+VERIFY: index.html
+
 ## 2026-12-02｜本地增量基线重建（开发效率闭环）
 - 诊断：本地 checkout 落后远端（0a55f55→828ba2a），基线停 11-10，status 误报 18 模块 DIRTY。
 - 安全流程：备份工作区+patch → 核对无本地独有文件 → reset --hard origin/main → verify --all PASS=54/FAIL=0 → init 刷新基线。
