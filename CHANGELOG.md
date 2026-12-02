@@ -1,3 +1,15 @@
+## 2026-12-02｜建立「变更日志驱动的定向验证」机制（避免每轮全量检查）
+- 新增 `scripts/changes_verify.py`：把 CHANGELOG 当作本轮改动的唯一事实来源，
+  读顶部 N 条变更的 `VERIFY:` 清单，只对登记文件做定向断言 + 核心红线快检。
+- CHANGELOG 每条变更新增机器可读 `VERIFY: file.html` 行；修复历史结构（新条目曾倒置到 H1 之前）。
+- WORKFLOW SOP 增补 6.1 节：日常只需 `changes_verify.py --last 1 --online` + `workarea.py verify --gate`，
+  全量 `verify --all` 仅在显式复审时做。三者分层。
+- 验证：远端树上 `--last 2 --online` 只锁定 contact.html 一个文件、PASS；CI gate+Pages 双绿。
+- commit 496ad8e。
+
+VERIFY: WORKFLOW.md scripts/changes_verify.py
+
+
 # Changelog
 
 本文件记录 anchormere.com 站点的**结构性变更**，用于换模型 / 换维护者时快速建立上下文。
