@@ -22,6 +22,9 @@
 - **未做**：未改品类页 CTA 链接（避免触及生成器与扩大改动面）、未改 GA4/Consent、禁 Product/Offer 保持 0。
 - 验证：预填浏览器实测 8/8（含无效值回退）、label[for] 失效 0；verify_seo 54/0/0；workarea audit PASS；
   响应式 32/32。GA4 generate_lead 事件仍为 2 处未动。
+- **上线后修复（同日）**：线上默认语言为中文时，lang.js 会把 option 可见文本换成中文，初版按 `text` 匹配
+  导致预填失效。修复：为每个 option 固化英文 `value` 属性，预填改按 `option.value` 匹配（语言无关）。
+  修复后浏览器实测中文态 7/7 + 英文态 7/7。
 
 ---
 
