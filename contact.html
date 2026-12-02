@@ -52,12 +52,12 @@
     <input type="hidden" name="redirect" value="https://anchormere.com/contact.html?sent=1">
     <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
     <div class="form-grid">
-      <div class="field"><label data-zh="姓名 *">Name *</label><input type="text" name="name" data-zh-attrs='{"placeholder":"您的姓名"}' placeholder="Your name" required></div>
-      <div class="field"><label data-zh="公司 *">Company *</label><input type="text" name="company" data-zh-attrs='{"placeholder":"公司名称"}' placeholder="Company" required></div>
-      <div class="field"><label data-zh="邮箱 *">Email *</label><input type="email" name="email" data-zh-attrs='{"placeholder":"you@company.com"}' placeholder="you@company.com" required></div>
-      <div class="field"><label data-zh="电话 / WhatsApp *">Phone / WhatsApp *</label><input type="text" name="phone" data-zh-attrs='{"placeholder":"含国际区号，如 +1 / +86"}' placeholder="+1 555 000 0000" required></div>
-      <div class="field"><label data-zh="产品线">Product line</label>
-        <select name="product_line">
+      <div class="field"><label for="rfq-name" data-zh="姓名 *">Name *</label><input id="rfq-name" type="text" name="name" data-zh-attrs='{"placeholder":"您的姓名"}' placeholder="Your name" required></div>
+      <div class="field"><label for="rfq-company" data-zh="公司 *">Company *</label><input id="rfq-company" type="text" name="company" data-zh-attrs='{"placeholder":"公司名称"}' placeholder="Company" required></div>
+      <div class="field"><label for="rfq-email" data-zh="邮箱 *">Email *</label><input id="rfq-email" type="email" name="email" data-zh-attrs='{"placeholder":"you@company.com"}' placeholder="you@company.com" required></div>
+      <div class="field"><label for="rfq-phone" data-zh="电话 / WhatsApp *">Phone / WhatsApp *</label><input id="rfq-phone" type="text" name="phone" data-zh-attrs='{"placeholder":"含国际区号，如 +1 / +86"}' placeholder="+1 555 000 0000" required></div>
+      <div class="field"><label for="rfq-product-line" data-zh="产品线">Product line</label>
+        <select id="rfq-product-line" name="product_line">
           <option data-zh="机柜配件">Rack Accessories</option>
           <option data-zh="线缆管理">Cable Management</option>
           <option data-zh="安装耗材">Installation Consumables</option>
@@ -70,9 +70,9 @@
           <option data-zh="其他（请告知您的品类）">Other (tell us your category)</option>
         </select>
       </div>
-      <div class="field"><label data-zh="预估数量">Estimated qty</label><input type="text" name="qty" data-zh-attrs='{"placeholder":"如 1000 件 / 1×40HQ"}' placeholder="e.g. 1000 pcs / 1×40HQ"></div>
-      <div class="field full"><label data-zh="您的需求？（照片链接 / 料号 / 规格）*">What do you need? (photo link / model no. / spec) *</label>
-        <textarea name="message" data-zh-attrs='{"placeholder":"请告知产品、规格、数量与交期要求。可粘贴图纸/图片链接（Google Drive、WeTransfer 等）。"}' placeholder="Tell us the product, spec, qty and timing. Paste a drawing/photo link (Google Drive, WeTransfer, etc.) if you have one." required></textarea></div>
+      <div class="field"><label for="rfq-qty" data-zh="预估数量">Estimated qty</label><input id="rfq-qty" type="text" name="qty" data-zh-attrs='{"placeholder":"如 1000 件 / 1×40HQ"}' placeholder="e.g. 1000 pcs / 1×40HQ"></div>
+      <div class="field full"><label for="rfq-message" data-zh="您的需求？（照片链接 / 料号 / 规格）*">What do you need? (photo link / model no. / spec) *</label>
+        <textarea id="rfq-message" name="message" data-zh-attrs='{"placeholder":"请告知产品、规格、数量与交期要求。可粘贴图纸/图片链接（Google Drive、WeTransfer 等）。"}' placeholder="Tell us the product, spec, qty and timing. Paste a drawing/photo link (Google Drive, WeTransfer, etc.) if you have one." required></textarea></div>
       <div class="field full"><button class="submit" type="submit" data-zh="提交询盘">Send inquiry</button>
         <span style="font-size:12.5px;color:var(--slate);margin-top:8px;display:block" data-zh="提交后我们会在 <b>48 小时</b> 内回复交期与贸易条款。"><b>48-hour</b> reply with lead time and trade terms.</span></div>
     </div>
@@ -102,11 +102,40 @@
 <div class="social-domains" style="text-align:center;margin-top:12px;height:24px;min-height:24px;max-height:24px;line-height:24px;overflow:hidden"><a class="social-domain" href="https://anchormere.com/" target="_blank" rel="noopener noreferrer" aria-label="Anchormere.com home" data-zh-attrs="{&quot;aria-label&quot;: &quot;Anchormere.com 首页&quot;}" title="Anchormere.com" style="display:inline-flex;align-items:center;justify-content:center;margin:0 6px;vertical-align:middle;text-decoration:underline"><span data-domain-slot data-domain="Anchormere.com" style="display:inline-flex;align-items:center;justify-content:center;width:15ch;height:24px;min-height:24px;max-height:24px;line-height:24px;overflow:hidden;white-space:nowrap">Anchormere.com</span></a></div>
 <!-- SOCIAL-DOMAINS:END -->
 </footer>
-<a class="wa-float" href="https://wa.me/8619068984158" data-zh="💬 WhatsApp 咨询">💬 WhatsApp</a>
+<a class="wa-float" href="https://wa.me/8619068984158" aria-label="Chat with us on WhatsApp" data-zh="💬 WhatsApp 咨询" data-zh-attrs='{"aria-label":"在 WhatsApp 上联系我们"}'>💬 WhatsApp</a>
 <script defer src="assets/lang.js"></script>
 <script>
   try {
     var q = new URLSearchParams(location.search);
+    // Pre-fill product line from ?category= / ?product_line= (e.g. category-page CTAs, deep links).
+    // Accepts the visible English option text or a common slug; case-insensitive.
+    (function prefillProductLine() {
+      var raw = q.get('category') || q.get('product_line');
+      if (!raw) return;
+      var sel = document.getElementById('rfq-product-line');
+      if (!sel) return;
+      var want = decodeURIComponent(raw).toLowerCase();
+      // slug -> visible option text fallback
+      var aliases = {
+        'rack-accessories': 'rack accessories', 'rack': 'rack accessories',
+        'cable-management': 'cable management', 'cable': 'cable management',
+        'installation-consumables': 'installation consumables',
+        'consumer-smart-electronics': 'consumer & smart electronics', 'consumer': 'consumer & smart electronics',
+        'smart-toys-devices': 'smart toys & devices', 'toys': 'smart toys & devices',
+        'smart-home-iot': 'smart home & iot', 'smart-home': 'smart home & iot',
+        'sourcing': 'sourcing / procurement', 'procurement': 'sourcing / procurement',
+        'oem': 'oem / build-to-print', 'build-to-print': 'oem / build-to-print',
+        'joint-manufacturing': 'joint manufacturing',
+        'pcb': 'consumer & smart electronics', 'pcb-supply-chain': 'consumer & smart electronics'
+      };
+      var target = aliases[want] || want;
+      for (var i = 0; i < sel.options.length; i++) {
+        var t = sel.options[i].text.toLowerCase();
+        if (t === target || t.indexOf(target) !== -1 || target.indexOf(t) !== -1) {
+          sel.selectedIndex = i; break;
+        }
+      }
+    })();
     if (q.get('sent') === '1') {
       var b = document.getElementById('sent-banner'); if (b) b.style.display = 'block';
       if (window.gtag) window.gtag('event', 'generate_lead', { event_category: 'lead', event_label: 'rfq_form' });

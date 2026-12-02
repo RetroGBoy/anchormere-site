@@ -10,6 +10,21 @@
 
 ---
 
+## [2026-12-02] · 询盘表单 P0：URL 参数预填 + 无障碍关联
+
+依据《内容代码全方位对标》对 pupulan/yeatru 原始 HTML 的代码层对标，执行 P0 两项纯增量改动（用户授权）。
+目标：降低询盘表单摩擦、补齐无障碍。仅改 `contact.html`（protected 页，显式指定），不动 GA4/Consent/CTA 跟踪。
+
+- **URL 参数预填**：`contact.html` 表单脚本读取 `?category=` / `?product_line=`（支持 slug 与英文文本、
+  大小写不敏感、别名映射、无效值安全回退），自动选中 Product line 下拉。为后续品类页 CTA 带参数预留接口。
+- **无障碍**：7 个 label 全部补 `for` 并对应控件 `id`（name/company/email/phone/product_line/qty/message）；
+  WhatsApp 浮动按钮补 `aria-label`（含中英双语 data-zh-attrs）。
+- **未做**：未改品类页 CTA 链接（避免触及生成器与扩大改动面）、未改 GA4/Consent、禁 Product/Offer 保持 0。
+- 验证：预填浏览器实测 8/8（含无效值回退）、label[for] 失效 0；verify_seo 54/0/0；workarea audit PASS；
+  响应式 32/32。GA4 generate_lead 事件仍为 2 处未动。
+
+---
+
 ## [2026-12-02] · 主题稀释治理：源头过滤 + 存量 noindex + sitemap 排除（三层）
 
 问题：sitemap 中新闻页占比升至约 65%，多数来自 TechCrunch/Verge/Wired 等消费科技源的
