@@ -600,7 +600,7 @@ def build_post(item, cats, today, title_en, title_zh):
   <a class="nav" href="about.html" data-zh="关于我们">About</a>  <a class="nav" href="faq.html" data-zh="常见问题">FAQ</a>
   <a class="nav" href="supply-base.html" data-zh="供应基地">Supply Base</a>
   <a class="nav" href="news.html" data-zh="资讯动态">News</a>
-  <a class="btn-quote" href="contact.html" data-zh="获取报价">Get a Quote</a>
+  <a class="btn-quote" href="contact.html" data-zh="获取报价">Request a Quote</a>
 </div></nav>
 <section class="l1"><div class="container">
   <div class="crumb"><a href="index.html" data-zh="首页">Home</a> / <a href="news.html" data-zh="资讯动态">News</a> / <span data-zh="{zh_title}">{en_title}</span></div>
@@ -626,7 +626,7 @@ def build_post(item, cats, today, title_en, title_zh):
   <p class="cn">每条来源均标注完整链接网址（Source URL），便于独立核验。</p>
   <p style="color:var(--slate);font-size:13px">This is an automated news digest. The headline and link credit the original publisher; outbound references are editorial citations to public standards bodies and government sources. Anchormere adds buyer-focused commentary only and is not affiliated with, nor endorsed by, any cited source. 本内容为自动资讯摘要，标题与链接归属原发布方；外部引用为对公开标准机构与政府来源的编辑性引用，Anchormere 仅补充买家视角解读，与来源无隶属关系，亦不主张其背书。</p>
   <div style="background:var(--paper2);border-left:4px solid var(--brass);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0">
-    <b data-zh="想要一份属于你产品的集群地图？">Want a cluster map for your product?</b> <span data-zh="告诉我们品类，我们将为你匹配最合适的大湾区城市与认证工厂。">Tell us the category and we'll map the right GBA cities and vetted factories.</span> <a href="contact.html" data-zh="获取报价 →">Get a quote →</a>
+    <b data-zh="想要一份属于你产品的集群地图？">Want a cluster map for your product?</b> <span data-zh="告诉我们品类，我们将为你匹配最合适的大湾区城市与认证工厂。">Tell us the category and we'll map the right GBA cities and vetted factories.</span> <a href="contact.html" data-zh="获取报价 →">Request a Quote →</a>
   </div>
 </div></section>
 <footer><div class="container">
@@ -666,7 +666,7 @@ TOPBAR_NAV = '''<div class="topbar"><span data-zh="⚓ <b>48 小时报价</b>">�
   <a class="nav" href="about.html" data-zh="关于我们">About</a>  <a class="nav" href="faq.html" data-zh="常见问题">FAQ</a>
   <a class="nav" href="supply-base.html" data-zh="供应基地">Supply Base</a>
   <a class="nav" href="news.html" data-zh="资讯动态">News</a>
-  <a class="btn-quote" href="contact.html" data-zh="获取报价">Get a Quote</a>
+  <a class="btn-quote" href="contact.html" data-zh="获取报价">Request a Quote</a>
 </div></nav>'''
 
 FOOTER = '''<footer><div class="container">
@@ -803,6 +803,10 @@ def scan_articles():
             continue
         date = m.group(1)
         t = open(os.path.join(ROOT, fn), encoding="utf-8", errors="ignore").read()
+        # 2026-12-03: 跳过已被主题治理注入 noindex 的消费/娱乐快讯，
+        # 避免它们出现在 News 首页与归档列表（与 sitemap 排除同规则）。
+        if re.search(r'<meta\s+name=["\']robots["\'][^>]*noindex', t, re.I):
+            continue
         em = re.search(r"<title>(.*?)\s*\|\s*Anchormere</title>", t, re.S)
         en = html.unescape(em.group(1).strip()) if em else fn
         zm = re.search(r'<meta name="title-zh" content="(.*?)"', t, re.S)

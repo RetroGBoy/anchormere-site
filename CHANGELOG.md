@@ -1,3 +1,17 @@
+## 2026-12-03｜B2B 一致性整改 P0 全做 + 产业带品牌关联词
+- P0-1 新闻隔离：news_theme.py 增加 CONSUMER_TOPIC + STRONG_B2B 护栏，25 篇消费娱乐快讯注入 noindex + 移出 sitemap(191→163) + 移出 /news 列表；AMD data-center/Nvidia GPU supply 两篇保留。生成器源头过滤同步。
+- P0-2 CTA 统一：全站 476 处旧 CTA → Request a Quote(466)/Chat on WhatsApp(14)，7 个生成器模板同步；单一事实源 nav_source.json 的 cta 同步更新，CI 日更不回退。
+- P0-3 企业邮箱：无真实企业邮箱，保留 gmail 不编造（待用户提供）。
+- P0-4 数字口径：llms.txt 110-page → 180+；首页 20+ years 经验数字条与全站 20+ vetted factories 分维度不矛盾。
+- P0-5 语法：A accountable → An accountable。
+- P0-6 对比度：style.css --fire #E4572E → #C4401F（白字 5.12:1 达 WCAG AA），首页 --fire-deep 不受影响。
+- P0-7 导航：nav_source.json 的 more 补 Process/Quality/Shipping 决策入口（保留全部原产品线入口，不丢关键词），inject_nav 全站 229 页同步。
+- 品牌关联词：首页/supply-base/guangdong-manufacturing-clusters 新增「产业带坐标」模块——深圳大疆/影石/拓竹、东莞Labubu(石排茶山)/立讯、东莞清溪光电、中山古镇欧普/雷士/华艺、佛山美的/格兰仕/陶瓷、深圳华为/OPPO/vivo；均基于联网核实的真实产地，明确标注仅为产业带地标与工艺标杆、不构成供应/授权/客户关系（不编造红线）。
+- 校验脚本修正：verify_seo 孤儿检查排除 noindex 页（隔离页按设计无内链）。
+- 核心目标不变：tracking(consent/lang/wa-float)、3 组 schema、Product/Offer=0、44 专题入链(29)、6 sector、sitemap 163、响应式 208/208 全通过、verify_seo PASS=54/FAIL=0。
+
+VERIFY: index.html supply-base.html guangdong-manufacturing-clusters.html china-sourcing-agent.html news.html news-archive.html sitemap.xml llms.txt assets/style.css
+
 ## 2026-12-02｜修复 changes_verify 定向验证误报 bug
 - 症状：`--last 1` 却列出 6 个文件、把 CHANGELOG 文档示例 `file1.html file2.py` 当目标导致假 404 FAIL。
 - 根因：parse_sections 先把 head 列表截断成前 N 条，又用截断后的列表算段尾，最后一段吞到文件末尾。

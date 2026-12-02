@@ -51,7 +51,7 @@ NAV = '''<nav class="mainnav"><div class="container">
   <a class="nav" href="about.html" data-zh="关于我们">About</a>  <a class="nav" href="faq.html" data-zh="常见问题">FAQ</a>
   <a class="nav" href="supply-base.html" data-zh="供应基地">Supply Base</a>
   <a class="nav" href="news.html" data-zh="资讯动态">News</a>
-  <a class="btn-quote" href="contact.html" data-zh="获取报价">Get a Quote</a>
+  <a class="btn-quote" href="contact.html" data-zh="获取报价">Request a Quote</a>
 </div></nav>'''
 
 FOOTER = '''<footer><div class="container">
@@ -332,7 +332,7 @@ def render(b):
   <p class="review-note" style="color:var(--slate);font-size:13px;margin-top:18px" data-zh="由 Anchormere 采购编辑组复核 · {PUBLISHED}">Reviewed by the Anchormere sourcing desk · {PUBLISHED}</p>
   <p style="color:var(--slate);font-size:12px" data-zh="外部链接归属原发布方，Anchormere 与其无隶属关系，亦不主张其背书；名词释义为买家参考摘要，具体规格与适用标准请以 RFQ 阶段的现行官方文本为准。">External links remain the property of their publishers; Anchormere is not affiliated with, nor endorsed by, any cited body. Definitions are buyer-facing summaries — confirm current official texts and final specifications at RFQ.</p>
   <div style="background:var(--paper2);border-left:4px solid var(--brass);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0">
-    <b data-zh="需要一份对应你产品的规格与合规清单？">Need a spec and compliance checklist for your product?</b> <span data-zh="发送品类与目的市场，我们将在 48 小时内返回整合报价与单证清单。">Send the category and destination market and we'll return a consolidated quote and document checklist within 48h.</span> <a href="contact.html" data-zh="获取报价 →">Get a quote →</a>
+    <b data-zh="需要一份对应你产品的规格与合规清单？">Need a spec and compliance checklist for your product?</b> <span data-zh="发送品类与目的市场，我们将在 48 小时内返回整合报价与单证清单。">Send the category and destination market and we'll return a consolidated quote and document checklist within 48h.</span> <a href="contact.html" data-zh="获取报价 →">Request a Quote →</a>
   </div>
 </div></section>
 {FOOTER.replace('DATE', PUBLISHED)}

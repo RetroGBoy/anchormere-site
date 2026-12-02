@@ -44,14 +44,44 @@ NOISE_SIGNAL = [
     r"\bbest\b", r"top \d", r"\bwinner",
 ]
 
+# 2026-12-03 补充：消费设备"使用技巧/评测/教程/游戏"标题信号。
+# 这些标题吸引消费者流量、与 B2B 采购主题无关，是内容目标漂移的主要来源。
+# 仅在无 SOURCING_SIGNAL 时生效——含 data center / 供应 / 制造词的新闻仍保留。
+CONSUMER_TOPIC = [
+    r"\bgta\b", r"\bgame\b", r"\bgaming\b", r"\bconsole\b", r"\bxbox\b",
+    r"\bairpods?\b", r"\biphone\b", r"\bipad\b", r"\bmacbook\b", r"\bnotes app\b",
+    r"\bgoogle maps\b", r"\bandroid\b", r"\bbluetooth headph", r"\bcybertruck\b",
+    r"\btesla\b", r"\bsamsung\b", r"\bgalaxy\b", r"\boled tv", r"\bpixel\b",
+    r"\bparental control", r"\b140w charger\b", r"\bstream\b",
+    r"how to (stream|connect|make|use)", r"\btips\b", r"\bfeatures? that\b",
+    r"\bvs\.?\b", r"what's the difference", r"\bdreamcast\b", r"\bpsychedelic\b",
+    r"set-top boxes", r"\bsues apple\b", r"\btap-to-share\b", r"\bgadgets?\b",
+]
+
+# 强 B2B 护栏：命中任一项即保留，优先级高于消费词。用于保住
+# "Nvidia cuts GPU supply" / "AMD data center" 这类对采购有实质启示的新闻，
+# 同时隔离"Dreamcast 游戏史 / iPhone 使用技巧"这类纯消费内容。
+STRONG_B2B = [
+    r"data cent", r"\bgpu\b", r"\bsupply\b", r"\bsupplier\b", r"\bchip\b",
+    r"semiconductor", r"\boem\b", r"\bodm\b", r"contract manuf", r"\bexport\b",
+    r"\btariff\b", r"\bmoq\b", r"manufactur", r"\bfoundry\b", r"production capacity",
+]
+
 _SOURCING_RE = [re.compile(p, re.I) for p in SOURCING_SIGNAL]
 _NOISE_RE = [re.compile(p, re.I) for p in NOISE_SIGNAL]
+_CONSUMER_RE = [re.compile(p, re.I) for p in CONSUMER_TOPIC]
+_STRONG_B2B_RE = [re.compile(p, re.I) for p in STRONG_B2B]
 
 
 def is_off_theme(headline):
     """True only when headline is clearly consumer/noise with no sourcing signal."""
     if not headline:
         return False
+    # 强 B2B 护栏优先：明确的供应链/制造信号一律保留
+    if any(r.search(headline) for r in _STRONG_B2B_RE):
+        return False
+    if any(r.search(headline) for r in _CONSUMER_RE):
+        return True
     if any(r.search(headline) for r in _SOURCING_RE):
         return False
     return any(r.search(headline) for r in _NOISE_RE)

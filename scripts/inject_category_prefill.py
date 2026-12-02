@@ -8,7 +8,7 @@
   - 目标页面：显式清单 CATEGORY_PAGES（5 个品类页）
   - 只处理 <NAV:END> 与 <footer 之间（正文区）的 href="/contact"
   - 已有 ?category= 的跳过（幂等）
-  - 不改 nav 的 Get a Quote、footer 的通用链接
+  - 不改 nav 的 Request a Quote、footer 的通用链接
   - 不改 protected 文件（contact.html 等）
 
 CI 位置：在 inject_social_domains 之后、govern_news_theme 之前。

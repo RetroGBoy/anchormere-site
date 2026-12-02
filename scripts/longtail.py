@@ -32,7 +32,7 @@ NAV = ('<nav class="mainnav"><div class="container">'
        '<a class="nav" href="about.html" data-zh="关于我们">About</a> <a class="nav" href="faq.html" data-zh="常见问题">FAQ</a>'
        '<a class="nav" href="supply-base.html" data-zh="供应基地">Supply Base</a>'
        '<a class="nav" href="news.html" data-zh="资讯动态">News</a>'
-       '<a class="btn-quote" href="contact.html" data-zh="获取报价">Get a Quote</a></div></nav>')
+       '<a class="btn-quote" href="contact.html" data-zh="获取报价">Request a Quote</a></div></nav>')
 
 FOOTER = ('<footer><div class="container"><div class="cols">'
           '<div><h4 data-zh="Anchormere 锚泊 · 中国采购合作伙伴">Anchormere 锚泊 · 中国采购合作伙伴</h4>'
@@ -466,7 +466,7 @@ def build_page(seed, all_seeds):
   <h2 style="color:#fff" data-zh="发一张照片或一个料号，48 小时内工程师回复">Send a photo or a part number — an engineer replies within 48h</h2>
   <p class="cn">发一张照片或一个料号，48 小时内工程师回复</p>
   <p style="color:var(--on-dark2);max-width:620px;margin:14px auto 0" data-zh="或先回到母品类页，看清我们能整合的全部范围。">Or return to the parent category page to see the full scope we integrate.</p>
-  <p style="margin-top:16px"><a class="btn-primary" href="contact.html" data-zh="获取报价">Get a Quote</a> <a class="btn-ghost" href="{mother_href}" data-zh="查看母品类">{html.escape(mother_label)} →</a></p>
+  <p style="margin-top:16px"><a class="btn-primary" href="contact.html" data-zh="获取报价">Request a Quote</a> <a class="btn-ghost" href="{mother_href}" data-zh="查看母品类">{html.escape(mother_label)} →</a></p>
 </div></section>
 {FOOTER}
 <a class="wa-float" href="https://wa.me/8619068984158" data-zh="💬 WhatsApp 咨询">💬 WhatsApp</a>

@@ -161,7 +161,7 @@ is a protected list that automated rebuilds must not touch.
 
 This keeps content and entity signals stable between updates: a keyword-seed
 change regenerates only the long-tail page set and the sitemap, rather than the
-whole 110-page site.
+whole 180+-page site.
 
 ## Public case references (verifiable, NOT client projects)
 - /sourcing-case-studies — 11 publicly reported China sourcing cases: China+1

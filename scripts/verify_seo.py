@@ -130,11 +130,20 @@ for f in htmls:
         n = norm(h)
         if n in slugs and n != self_slug:
             inlinks.add(n)
-orphans = [f for f in pages if norm(f) not in inlinks]
+# 2026-12-03: noindex 页（主题治理隔离的消费/娱乐快讯）按设计不应获得站内
+# 入链权重——它们既不进 sitemap 也不进 /news 列表，成为孤儿是预期状态。
+# 故孤儿检查只对"索引页"（无 noindex）生效，避免把已隔离页误报为缺陷。
+def _is_noindex(f):
+    return bool(re.search(r'<meta\s+name=["\']robots["\'][^>]*noindex',
+                          PAGE[f], re.I))
+
+indexable_pages = [f for f in pages if not _is_noindex(f)]
+orphans = [f for f in indexable_pages if norm(f) not in inlinks]
 if orphans:
     fail(f"孤儿页（无站内入链）: {', '.join(orphans)}")
 else:
-    ok("无孤儿页：所有索引页均有站内入链（仅计 <a> 导航链接）")
+    ok(f"无孤儿页：所有索引页均有站内入链（仅计 <a> 导航链接；"
+       f"{len(pages)-len(indexable_pages)} 个 noindex 页按设计排除）")
 
 # ---- 3. JSON-LD 解析 + 核心实体 ----
 # 核心页（news-* 为非核心资讯页，按既定策略保持原样，不强制实体数据）
