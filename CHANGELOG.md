@@ -1,3 +1,11 @@
+## 2026-12-02｜修复 changes_verify 定向验证误报 bug
+- 症状：`--last 1` 却列出 6 个文件、把 CHANGELOG 文档示例 `file1.html file2.py` 当目标导致假 404 FAIL。
+- 根因：parse_sections 先把 head 列表截断成前 N 条，又用截断后的列表算段尾，最后一段吞到文件末尾。
+- 修复：段尾改取原始完整 head 列表的下一条；现在 --last 1 只锁定 index.html、PASS。
+- 顺带修复：机制说明示例文本不再被解析为验证目标。
+
+VERIFY: scripts/changes_verify.py
+
 ## 2026-12-02｜首页叙事框架重构：诚实机制 → 供应商实力展示
 - 用户反馈：旧版叙事重「诚实/可核验」（六道机制、不声称、示意免责、口语对话），未体现代采/OEM/ODM 供应商实力，显得口语化。
 - 重构为能力陈述框架，全部素材取自站点已有真实页面（about/capabilities/supply-base/quality/certifications），不编造：

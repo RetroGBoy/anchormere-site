@@ -51,13 +51,15 @@ FILE_RE = re.compile(r"`?([A-Za-z0-9_\-]+\.(?:json|html|css|xml|yml|txt|py|js|md
 def parse_sections(text, n):
     """按 `## ...` 切段，取顶部 n 条（跳过文件头，直到第一条 ## 为止）。"""
     lines = text.splitlines()
-    heads = [i for i, l in enumerate(lines) if l.startswith("## ")]
-    if not heads:
+    all_heads = [i for i, l in enumerate(lines) if l.startswith("## ")]
+    if not all_heads:
         return []
-    heads = heads[:n]
     out = []
-    for k, start in enumerate(heads):
-        end = heads[k + 1] if k + 1 < len(heads) else len(lines)
+    for start in all_heads[:n]:
+        # 段尾必须取"原始完整 head 列表"的下一条，而不是被截断后的列表；
+        # 否则最后一段会一路吞到文件末尾，把历史所有 VERIFY（含文档示例）算进本轮。
+        pos = all_heads.index(start)
+        end = all_heads[pos + 1] if pos + 1 < len(all_heads) else len(lines)
         title = lines[start][3:].strip()
         body = "\n".join(lines[start + 1:end])
         out.append((title, body))
