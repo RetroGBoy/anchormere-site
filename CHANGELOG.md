@@ -1,3 +1,13 @@
+## 2026-12-03｜获取报价按钮字体色 纯白→米白（仅视觉微调）
+- 需求：仅调整「获取报价」按钮字体颜色，其他内容不变。用户选定米白 #FFF4E5。
+- 令牌：style.css :root 新增 --cta-fg:#FFF4E5（火红底 4.71:1，达 WCAG AA）。
+- 引用：.btn-primary（页面 CTA，style.css + home-v2.css）、.btn-quote（导航按钮）的 color:#fff → var(--cta-fg)。
+- 覆盖修复：导航按钮为 class="nav btn-quote"，原被 .mainnav a.nav{color:var(--ink)} 盖住（墨蓝 2.92:1），补 .mainnav a.btn-quote{color:var(--cta-fg)} 提升优先级后实测生效。
+- 未动：表单 .submit 与 .btn-link 仍为白字；背景/边框/CTA 路径/tracking/结构一律未动。
+- 验证：浏览器实测 Hero + 导航两处 CTA 均为 #FFF4E5 on #C4401F=4.71:1 ✅；contact submit 仍 #FFFFFF。
+
+VERIFY: assets/style.css assets/home-v2.css index.html
+
 ## 2026-12-03｜按资料库《品牌美学与全终端UI执行规范》FINAL 全新重构 UI
 - 依据：资料库 FINAL 终极执行版（四合一：美学哲学/行业标准/全分辨率UI/可执行文案），取代上一版《UI最佳配色方案》。核心：单一冷墨蓝色相阶梯(212°) + 唯一火红强调色(12°，面积<5%)，层级靠字重/字号/留白/明度，不靠颜色。
 - 令牌体系重写：style.css :root 收敛为 9 令牌(--ink/--ink-soft/--slate/--line/--line-soft/--surface/--bg/--accent/--accent-hover)，新增断点(576/768/992/1200/1400)、容器1200px、字号clamp；彻底删除 brass/paper/warm-ink/绿。home-v2.css 不再重复声明色值。

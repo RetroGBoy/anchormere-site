@@ -106,7 +106,7 @@ html[lang="zh-CN"] .cn{display:none}
 .hero .empathy{color:#fff;font-size:17px;max-width:68ch;margin:0 auto 8px;line-height:1.52}
 .hero .empathy .hl{color:var(--bg)}
 .hero p.lead-en{color:var(--surface);max-width:70ch;margin:0 auto 14px;font-size:14.8px;line-height:1.6}
-.btn-primary{background:var(--accent);color:#fff;font-weight:700;padding:12px 28px;
+.btn-primary{background:var(--accent);color:var(--cta-fg);font-weight:700;padding:12px 28px;
   border-radius:8px;display:inline-block;font-size:15px}
 .btn-link{color:#fff;font-size:14px;text-decoration:underline;white-space:nowrap}
 .hero .cta.lean{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}

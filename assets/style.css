@@ -27,6 +27,7 @@
   --on-dark:var(--bg);      /* 深底主文字，14.18:1 */
   --on-dark2:var(--surface);/* 深底次要文字，13.19:1 */
   --success:#1B7A3D; --error:#B3261E;
+  --cta-fg:#FFF4E5;         /* 获取报价按钮字体（米白），火红底 4.71:1 */
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -75,7 +76,9 @@ section{padding:48px 0}
 .subbrand{font-size:11px;color:var(--ink-soft);border:1px solid var(--ink-soft);border-radius:4px;padding:1px 6px}
 .mainnav a.nav{color:var(--ink);font-size:13.5px;padding:6px 9px;border-radius:6px}
 .mainnav a.nav:hover{background:var(--surface)}
-.btn-quote{background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:6px}
+.btn-quote{background:var(--accent);color:var(--cta-fg);font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:6px}
+/* 导航内按钮同时带 .nav，需更高优先级覆盖 .mainnav a.nav 的墨蓝色 */
+.mainnav a.btn-quote{color:var(--cta-fg)}
 .btn-quote:hover{opacity:.9}
 
 /* ===== 收敛式折叠导航（全站单一数据源 scripts/nav_source.json 注入） =====
@@ -119,7 +122,7 @@ h3{font-size:17px;font-weight:700;margin:14px 0 6px}
 .hero h1{color:#fff;margin-bottom:14px}
 .hero p{color:var(--surface);max-width:680px;margin:0 auto 22px;font-size:16px}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:var(--accent);color:#fff;font-weight:700;padding:12px 26px;border-radius:8px}
+.btn-primary{background:var(--accent);color:var(--cta-fg);font-weight:700;padding:12px 26px;border-radius:8px}
 .btn-ghost{border:1px solid var(--ink-soft);color:var(--ink-soft);font-weight:700;padding:12px 26px;border-radius:8px}
 
 /* 卡片网格 */
