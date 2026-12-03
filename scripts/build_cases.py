@@ -197,10 +197,10 @@ def build():
   </div>
 </div></section>
 <section class="dark"><div class="container" style="text-align:center">
-  <div class="eyebrow" style="color:var(--brass-text)" data-zh="下一步">Next step</div>
+  <div class="eyebrow" style="color:var(--ink-soft)" data-zh="下一步">Next step</div>
   <h2 style="color:#fff" data-zh="把别人的经验，变成你自己的落地成本表">Turn public cases into your own landed-cost sheet</h2>
   <p class="cn" lang="zh-CN">把别人的经验，变成你自己的落地成本表</p>
-  <p style="color:var(--on-dark2);max-width:640px;margin:14px auto 0" data-zh="告诉我们目标市场、产品类别与料号，我们会在报价前书面确认归类、所需单证、成本与交期。">Tell us the destination market, product category and part number — we confirm classification, documents, cost and lead time in writing before quoting.</p>
+  <p style="color:var(--surface);max-width:640px;margin:14px auto 0" data-zh="告诉我们目标市场、产品类别与料号，我们会在报价前书面确认归类、所需单证、成本与交期。">Tell us the destination market, product category and part number — we confirm classification, documents, cost and lead time in writing before quoting.</p>
   <p style="margin-top:16px"><a class="btn-primary" href="contact.html" data-zh="获取报价">Request a Quote</a> <a class="btn-ghost" href="china-landed-cost-2026.html" data-zh="查看落地成本指南">Landed cost guide →</a></p>
 </div></section>
 </main>

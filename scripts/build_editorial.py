@@ -223,10 +223,10 @@ def build():
 </div></section>
 
 <section class="dark"><div class="container" style="text-align:center">
-  <div class="eyebrow" style="color:var(--brass-text)" data-zh="下一步">Next step</div>
+  <div class="eyebrow" style="color:var(--ink-soft)" data-zh="下一步">Next step</div>
   <h2 style="color:#fff" data-zh="把可核验的信息，用在你自己的询价上">Put checkable information to work on your own RFQ</h2>
   <p class="cn" lang="zh-CN">把可核验的信息，用在你自己的询价上</p>
-  <p style="color:var(--on-dark2);max-width:640px;margin:14px auto 0" data-zh="发一张照片或一个料号，工程师 48 小时内回复，并书面确认归类、所需单证、成本与交期。">Send a photo or a part number — an engineer replies within 48 hours and confirms classification, required documents, cost and lead time in writing.</p>
+  <p style="color:var(--surface);max-width:640px;margin:14px auto 0" data-zh="发一张照片或一个料号，工程师 48 小时内回复，并书面确认归类、所需单证、成本与交期。">Send a photo or a part number — an engineer replies within 48 hours and confirms classification, required documents, cost and lead time in writing.</p>
   <p style="margin-top:16px"><a class="btn-primary" href="contact.html" data-zh="获取报价">Request a Quote</a> <a class="btn-ghost" href="sourcing-case-studies.html" data-zh="查看公开案例参考">Public case references →</a></p>
 </div></section>
 </main>

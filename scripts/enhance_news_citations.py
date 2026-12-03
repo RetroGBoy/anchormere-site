@@ -47,7 +47,7 @@ DISCLAIMER = (
 )
 
 TERM_BOX = (
-    '  <div style="background:var(--paper2);border-left:3px solid var(--brass);'
+    '  <div style="background:var(--surface);border-left:3px solid var(--ink-soft);'
     'padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0">\n'
     '    <b data-zh="专有名词释义">Key term: {term_en}</b>\n'
     '    <p style="margin:4px 0 0">{term_def_en}</p>\n'

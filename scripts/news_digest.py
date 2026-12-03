@@ -614,7 +614,7 @@ def build_post(item, cats, today, title_en, title_zh):
   <h2 data-zh="延伸阅读与专有名词">Further reading &amp; key term</h2>
   <p data-zh="背景参考：{context_zh}的公开标准与官方资料。">Background reference: public standards and official material from {context_en}.</p>
   <p class="cn">背景参考：{context_zh}的公开标准与官方资料。</p>
-  <div style="background:var(--paper2);border-left:3px solid var(--brass);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0">
+  <div style="background:var(--surface);border-left:3px solid var(--ink-soft);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0">
     <b data-zh="专有名词释义">Key term: {term_en}</b>
     <p style="margin:4px 0 0">{term_def_en}</p>
     <p class="cn" style="margin:3px 0 0">{term_def_zh}</p>
@@ -625,7 +625,7 @@ def build_post(item, cats, today, title_en, title_zh):
   </ul>
   <p class="cn">每条来源均标注完整链接网址（Source URL），便于独立核验。</p>
   <p style="color:var(--slate);font-size:13px">This is an automated news digest. The headline and link credit the original publisher; outbound references are editorial citations to public standards bodies and government sources. Anchormere adds buyer-focused commentary only and is not affiliated with, nor endorsed by, any cited source. 本内容为自动资讯摘要，标题与链接归属原发布方；外部引用为对公开标准机构与政府来源的编辑性引用，Anchormere 仅补充买家视角解读，与来源无隶属关系，亦不主张其背书。</p>
-  <div style="background:var(--paper2);border-left:4px solid var(--brass);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0">
+  <div style="background:var(--surface);border-left:4px solid var(--ink-soft);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0">
     <b data-zh="想要一份属于你产品的集群地图？">Want a cluster map for your product?</b> <span data-zh="告诉我们品类，我们将为你匹配最合适的大湾区城市与认证工厂。">Tell us the category and we'll map the right GBA cities and vetted factories.</span> <a href="contact.html" data-zh="获取报价 →">Request a Quote →</a>
   </div>
 </div></section>
@@ -637,8 +637,8 @@ def build_post(item, cats, today, title_en, title_zh):
     <li><a href="process.html" data-zh="合作流程">Process</a></li><li><a href="quality.html" data-zh="品质管控">Quality</a></li><li><a href="shipping.html" data-zh="包装物流">Shipping</a></li></ul></div>
     <div><h4 data-zh="法律">Legal</h4><ul><li data-zh="运营主体：深圳森亚实业有限公司（Shenzhen Senya Industrial Co., Ltd.）">Operator: 深圳森亚实业有限公司 (Shenzhen Senya Industrial Co., Ltd.)</li><li data-zh="商标：Anchormere / Buyeex">Trade mark: Anchormere / Buyeex</li></ul></div>
   </div>
-  <p style="margin-top:20px;text-align:center;color:var(--on-dark2)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>
-  <p style="margin-top:6px;text-align:center;color:var(--on-dark2);font-size:12px;opacity:.75" data-zh="最后更新：{today.strftime('%Y-%m-%d')}">Last updated: {today.strftime('%Y-%m-%d')}</p>
+  <p style="margin-top:20px;text-align:center;color:var(--surface)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>
+  <p style="margin-top:6px;text-align:center;color:var(--surface);font-size:12px;opacity:.75" data-zh="最后更新：{today.strftime('%Y-%m-%d')}">Last updated: {today.strftime('%Y-%m-%d')}</p>
 </div><p style="text-align:center;margin-top:10px;font-size:12px"><a href="privacy.html" data-zh="隐私政策">Privacy Policy</a> · <a href="terms.html" data-zh="服务条款">Terms &amp; Conditions</a></p>
 </footer>
 <a class="wa-float" href="https://wa.me/8619068984158" data-zh="💬 WhatsApp 咨询">💬 WhatsApp</a>
@@ -677,8 +677,8 @@ FOOTER = '''<footer><div class="container">
       <li><a href="process.html" data-zh="合作流程">Process</a></li><li><a href="quality.html" data-zh="品质管控">Quality</a></li><li><a href="shipping.html" data-zh="包装物流">Shipping</a></li></ul></div>
     <div><h4 data-zh="法律">Legal</h4><ul><li data-zh="运营主体：深圳森亚实业有限公司（Shenzhen Senya Industrial Co., Ltd.）">Operator: 深圳森亚实业有限公司 (Shenzhen Senya Industrial Co., Ltd.)</li><li data-zh="商标：Anchormere / Buyeex">Trade mark: Anchormere / Buyeex</li></ul></div>
   </div>
-  <p style="margin-top:20px;text-align:center;color:var(--on-dark2)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>
-  <p style="margin-top:6px;text-align:center;color:var(--on-dark2);font-size:12px;opacity:.75" data-zh="最后更新：{LAST}">Last updated: {LAST}</p>
+  <p style="margin-top:20px;text-align:center;color:var(--surface)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>
+  <p style="margin-top:6px;text-align:center;color:var(--surface);font-size:12px;opacity:.75" data-zh="最后更新：{LAST}">Last updated: {LAST}</p>
 </div><p style="text-align:center;margin-top:10px;font-size:12px"><a href="privacy.html" data-zh="隐私政策">Privacy Policy</a> · <a href="terms.html" data-zh="服务条款">Terms &amp; Conditions</a></p>
 </footer>
 <a class="wa-float" href="https://wa.me/8619068984158" data-zh="💬 WhatsApp 咨询">💬 WhatsApp</a>'''
@@ -836,7 +836,7 @@ def card_html(art):
                 if briefing else ZH_BLURB)
     return (
         '    <div class="card">\n'
-        '      <div style="font-size:12px;color:var(--brass-text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px" data-zh="'
+        '      <div style="font-size:12px;color:var(--ink-soft);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px" data-zh="'
         + label_zh + ' · ' + art["date"] + '">' + label_en + ' · ' + art["date"] + '</div>\n'
         '      <h3 data-zh="' + headline_zh + '">' + headline + '</h3>\n'
         '      <p data-zh="' + blurb_zh + '">' + blurb_en + '</p>\n'

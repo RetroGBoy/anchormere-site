@@ -1,4 +1,6 @@
-/* Anchormere — cookie consent banner */
+/* Anchormere — cookie consent banner
+   配色遵循品牌美学与全终端 UI 执行规范 FINAL（单一墨蓝色相 + 火红强调）。
+   仅调整视觉令牌，行为逻辑 / 合规文本 / id / class 全部保持不变。 */
 #anm-consent {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
   background: rgba(22, 40, 60, 0.97);
@@ -11,13 +13,13 @@
   gap: 14px; flex-wrap: wrap;
 }
 .anm-cc-inner p { margin: 0; flex: 1; min-width: 240px; }
-.anm-cc-inner a { color: #C9A227; text-decoration: underline; }
+.anm-cc-inner a { color: #F7F9FB; text-decoration: underline; }
 .anm-cc-btn {
-  background: #C9A227; color: #16283C; border: none;
+  background: #C4401F; color: #FFFFFF; border: none;
   padding: 8px 18px; border-radius: 6px; cursor: pointer; font-weight: 600;
 }
 .anm-cc-btn.secondary {
-  background: transparent; color: #E6ECF3; border: 1px solid #5B6B7C;
+  background: transparent; color: #E6ECF3; border: 1px solid #8291A0;
 }
 @media (max-width: 600px) {
   .anm-cc-inner { padding: 12px 14px; }

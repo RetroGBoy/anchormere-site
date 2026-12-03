@@ -1,3 +1,16 @@
+## 2026-12-03｜按资料库《品牌美学与全终端UI执行规范》FINAL 全新重构 UI
+- 依据：资料库 FINAL 终极执行版（四合一：美学哲学/行业标准/全分辨率UI/可执行文案），取代上一版《UI最佳配色方案》。核心：单一冷墨蓝色相阶梯(212°) + 唯一火红强调色(12°，面积<5%)，层级靠字重/字号/留白/明度，不靠颜色。
+- 令牌体系重写：style.css :root 收敛为 9 令牌(--ink/--ink-soft/--slate/--line/--line-soft/--surface/--bg/--accent/--accent-hover)，新增断点(576/768/992/1200/1400)、容器1200px、字号clamp；彻底删除 brass/paper/warm-ink/绿。home-v2.css 不再重复声明色值。
+- 令牌迁移：233 HTML + 7 生成器模板 var(--旧)→var(--新)（paper→bg/paper2→surface/brass*→ink-soft或bg/on-dark*→bg或surface/fire*→accent/warm-ink→accent/wa→accent）。禁词 grep(brass/paper令牌/warm-ink/25d366)=0；硬编码旧色(#C9A227/#EFEADD/#FFF4E5 等)全部清零。
+- 全终端 UI 硬规范：触控 44px 起/主按钮 48px、信任条 flex-wrap 防溢出(≤480px 由横向滚动改为换行不裁切)、h1 clamp(手机≥28px)、图片响应式、安全区 env(safe-area-inset)、容器 padding 16/24px。6 档分辨率(375/390/414/744/820/1440)实测：横向溢出 0、信任条裁切 0、触控<44px 0、CTA 可见 3。
+- consent.css：仅改视觉色(黄铜→火红 CTA、链接→浅底)，行为逻辑/合规文本/id/class 完全不动。
+- CTA 统一：4 篇遗留新闻的 Get a quote → Request a Quote；Send inquiry/Quote this line/A accountable=0。
+- 邮箱：按用户决定暂不替换(保持 Anchormere@gmail.com)，待提供真实企业邮箱后单独处理。
+- 对比度：verify_contrast.py 重写为新令牌，10 组全 PASS(ink/bg 14.18 / ink-soft/bg 9.27 / slate/bg 5.18 / accent白字 5.12 / line 3.23 / 深底 surface/ink 13.19)。
+- 核心目标不变：Product/Offer=0、tracking 核心页存在、CTA 路径与询盘表单未动、sitemap/新闻生成流程未动。
+
+VERIFY: assets/style.css assets/home-v2.css assets/consent.css scripts/verify_contrast.py index.html contact.html
+
 ## 2026-12-03｜按资料库《UI最佳配色方案》落地全站 WCAG AA 配色
 - 依据：资料库文档 v1.0（实时抓取 CSS 实测），目标全站 WCAG 2.1 AA 达标，不改 CTA/ tracking / 结构。
 - 令牌层（style.css + home-v2.css）：:root 补齐 --fire-hover/--brass-text/--brass-lt/--line-strong/--wa/--success/--error；保留 --fire-deep 兼容别名（模板仍在用）。

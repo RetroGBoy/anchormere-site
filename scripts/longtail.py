@@ -55,8 +55,8 @@ FOOTER = ('<footer><div class="container"><div class="cols">'
           '<div><h4 data-zh="法律">Legal</h4><ul>'
           '<li data-zh="运营主体：深圳森亚实业有限公司（Shenzhen Senya Industrial Co., Ltd.）">Operator: 深圳森亚实业有限公司 (Shenzhen Senya Industrial Co., Ltd.)</li>'
           '<li data-zh="商标：Anchormere / Buyeex">Trade mark: Anchormere / Buyeex</li></ul></div>'
-          '</div><p style="margin-top:20px;text-align:center;color:var(--on-dark2)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>'
-          '<p style="margin-top:6px;text-align:center;color:var(--on-dark2);font-size:12px;opacity:.75" data-zh="最后更新：2026-11-07">Last updated: 2026-11-07</p></div>'
+          '</div><p style="margin-top:20px;text-align:center;color:var(--surface)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>'
+          '<p style="margin-top:6px;text-align:center;color:var(--surface);font-size:12px;opacity:.75" data-zh="最后更新：2026-11-07">Last updated: 2026-11-07</p></div>'
           '<p style="text-align:center;margin-top:10px;font-size:12px"><a href="privacy.html" data-zh="隐私政策">Privacy Policy</a> · <a href="terms.html" data-zh="服务条款">Terms &amp; Conditions</a></p></footer>')
 
 FAQS = [
@@ -462,10 +462,10 @@ def build_page(seed, all_seeds):
 {related_section}
 {buyer_guide_section}
 <section class="dark"><div class="container" style="text-align:center">
-  <div class="eyebrow" style="color:var(--brass-text)" data-zh="下一步">Next step</div>
+  <div class="eyebrow" style="color:var(--ink-soft)" data-zh="下一步">Next step</div>
   <h2 style="color:#fff" data-zh="发一张照片或一个料号，48 小时内工程师回复">Send a photo or a part number — an engineer replies within 48h</h2>
   <p class="cn">发一张照片或一个料号，48 小时内工程师回复</p>
-  <p style="color:var(--on-dark2);max-width:620px;margin:14px auto 0" data-zh="或先回到母品类页，看清我们能整合的全部范围。">Or return to the parent category page to see the full scope we integrate.</p>
+  <p style="color:var(--surface);max-width:620px;margin:14px auto 0" data-zh="或先回到母品类页，看清我们能整合的全部范围。">Or return to the parent category page to see the full scope we integrate.</p>
   <p style="margin-top:16px"><a class="btn-primary" href="contact.html" data-zh="获取报价">Request a Quote</a> <a class="btn-ghost" href="{mother_href}" data-zh="查看母品类">{html.escape(mother_label)} →</a></p>
 </div></section>
 {FOOTER}

@@ -62,8 +62,8 @@ FOOTER = '''<footer><div class="container">
     <li><a href="process.html" data-zh="合作流程">Process</a></li><li><a href="quality.html" data-zh="品质管控">Quality</a></li><li><a href="shipping.html" data-zh="包装物流">Shipping</a></li></ul></div>
     <div><h4 data-zh="法律">Legal</h4><ul><li data-zh="运营主体：深圳森亚实业有限公司（Shenzhen Senya Industrial Co., Ltd.）">Operator: 深圳森亚实业有限公司 (Shenzhen Senya Industrial Co., Ltd.)</li><li data-zh="商标：Anchormere / Buyeex">Trade mark: Anchormere / Buyeex</li></ul></div>
   </div>
-  <p style="margin-top:20px;text-align:center;color:var(--on-dark2)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>
-  <p style="margin-top:6px;text-align:center;color:var(--on-dark2);font-size:12px;opacity:.75" data-zh="最后更新：DATE">Last updated: DATE</p>
+  <p style="margin-top:20px;text-align:center;color:var(--surface)" data-zh="© 2026 Anchormere · 由深圳森亚实业有限公司运营">© 2026 Anchormere · Operated by 深圳森亚实业有限公司</p>
+  <p style="margin-top:6px;text-align:center;color:var(--surface);font-size:12px;opacity:.75" data-zh="最后更新：DATE">Last updated: DATE</p>
 </div><p style="text-align:center;margin-top:10px;font-size:12px"><a href="privacy.html" data-zh="隐私政策">Privacy Policy</a> · <a href="terms.html" data-zh="服务条款">Terms &amp; Conditions</a></p>
 </footer>
 <a class="wa-float" href="https://wa.me/8619068984158" data-zh="💬 WhatsApp 咨询">💬 WhatsApp</a>
@@ -72,7 +72,7 @@ FOOTER = '''<footer><div class="container">
 
 URL_STYLE = ("font-size:12px;color:var(--slate);word-break:break-all;"
              "font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace")
-TERM_STYLE = ("background:var(--paper2);border-left:3px solid var(--brass);"
+TERM_STYLE = ("background:var(--surface);border-left:3px solid var(--ink-soft);"
               "padding:10px 14px;margin:10px 0;border-radius:0 6px 6px 0")
 POINT_STYLE = "border-bottom:1px solid rgba(0,0,0,.06);padding:14px 0"
 
@@ -331,7 +331,7 @@ def render(b):
 {sources_html}  </ol>
   <p class="review-note" style="color:var(--slate);font-size:13px;margin-top:18px" data-zh="由 Anchormere 采购编辑组复核 · {PUBLISHED}">Reviewed by the Anchormere sourcing desk · {PUBLISHED}</p>
   <p style="color:var(--slate);font-size:12px" data-zh="外部链接归属原发布方，Anchormere 与其无隶属关系，亦不主张其背书；名词释义为买家参考摘要，具体规格与适用标准请以 RFQ 阶段的现行官方文本为准。">External links remain the property of their publishers; Anchormere is not affiliated with, nor endorsed by, any cited body. Definitions are buyer-facing summaries — confirm current official texts and final specifications at RFQ.</p>
-  <div style="background:var(--paper2);border-left:4px solid var(--brass);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0">
+  <div style="background:var(--surface);border-left:4px solid var(--ink-soft);padding:14px 18px;margin:18px 0;border-radius:0 8px 8px 0">
     <b data-zh="需要一份对应你产品的规格与合规清单？">Need a spec and compliance checklist for your product?</b> <span data-zh="发送品类与目的市场，我们将在 48 小时内返回整合报价与单证清单。">Send the category and destination market and we'll return a consolidated quote and document checklist within 48h.</span> <a href="contact.html" data-zh="获取报价 →">Request a Quote →</a>
   </div>
 </div></section>
