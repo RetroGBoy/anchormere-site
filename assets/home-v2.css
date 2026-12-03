@@ -99,19 +99,39 @@ footer ul{list-style:none} footer li{margin:5px 0}
 .pullquote::before{content:"\201C";display:block;font-size:64px;line-height:.7;color:var(--bg);margin-bottom:6px}
 .pullquote-by{font-size:13.5px;color:var(--surface);margin-top:14px}
 
-/* ===== 主屏 ===== */
-.hero{background:linear-gradient(rgba(22,40,60,.90),rgba(22,40,60,.96)),url("img/port-containers.webp") center/cover no-repeat;
-  color:var(--bg);text-align:center;padding:32px 0 28px;position:relative}
-.hero h1{color:#fff;font-size:var(--fs-h1);max-width:28ch;margin:0 auto 10px;line-height:1.18}
-.hero .empathy{color:#fff;font-size:17px;max-width:68ch;margin:0 auto 8px;line-height:1.52}
-.hero .empathy .hl{color:var(--bg)}
-.hero p.lead-en{color:var(--surface);max-width:70ch;margin:0 auto 14px;font-size:14.8px;line-height:1.6}
+/* ===== 主屏 · 重构：真实制造图显现 + 一句话价值主张 + 硬数字 =====
+   冲击力来自：超大字重排 / 具体数字锚点 / 真实图透出；不靠情绪化形容词或额外配色。
+   遮罩由 .90–.96（图几乎全被盖住）改为分层渐变：左侧深保证白字 ≥4.5:1，
+   右侧透出集装箱实拍——极限美学下仍只有冷墨蓝一个色相。 */
+.hero{background:
+    linear-gradient(90deg, rgba(11,22,36,.94) 0%, rgba(11,22,36,.88) 42%, rgba(11,22,36,.58) 100%),
+    url("img/port-containers.webp") right center/cover no-repeat;
+  color:var(--bg);text-align:center;padding:60px 0 46px;position:relative}
+.hero .eyebrow{color:var(--surface);letter-spacing:3px;margin-bottom:20px}
+.hero h1{color:#fff;font-weight:800;letter-spacing:-1.2px;
+  font-size:clamp(38px,5.6vw,68px);line-height:1.08;max-width:16ch;margin:0 auto 22px}
+.hero h1 span{display:block}
+.hero h1 span + span{color:var(--surface)}
+.hero .hero-sub{color:#fff;font-size:clamp(16px,1.5vw,18.5px);
+  max-width:58ch;margin:0 auto 26px;line-height:1.55;
+  text-shadow:0 1px 12px rgba(6,14,24,.85),0 1px 3px rgba(6,14,24,.9)}
 .btn-primary{background:var(--accent);color:var(--cta-fg);font-weight:700;padding:12px 28px;
   border-radius:8px;display:inline-block;font-size:15px}
 .btn-link{color:#fff;font-size:14px;text-decoration:underline;white-space:nowrap}
 .hero .cta.lean{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
-.microcopy{font-size:13px;color:var(--surface);margin-top:7px}
-.hero-divider{border:0;border-top:1px solid rgba(255,255,255,.18);margin:18px auto 14px;max-width:960px}
+.microcopy{font-size:13px;color:var(--surface);margin-top:10px}
+
+/* 硬数字条：全屏信任锚点，白字在深底上，数字用最大字重承担层级 */
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  max-width:920px;margin:38px auto 0;border-top:1px solid rgba(255,255,255,.22);
+  border-bottom:1px solid rgba(255,255,255,.22)}
+.hero-stats .stat{padding:20px 10px 16px;position:relative}
+.hero-stats .stat + .stat::before{content:"";position:absolute;left:0;top:22%;height:56%;
+  width:1px;background:rgba(255,255,255,.18)}
+.hero-stats .stat b{display:block;color:#fff;font-weight:800;letter-spacing:-1px;
+  font-size:clamp(28px,3.4vw,42px);line-height:1}
+.hero-stats .stat span{display:block;color:var(--surface);font-size:12.5px;
+  margin-top:7px;letter-spacing:.2px}
 .talks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:0 auto;text-align:left}
 @media(max-width:760px){.talks{grid-template-columns:1fr}}
 .talk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);
@@ -194,11 +214,12 @@ footer ul{list-style:none} footer li{margin:5px 0}
 }
 @media(max-width:760px){
   section{padding:38px 0}
-  .hero{padding:26px 0 22px}
-  .hero h1{font-size:clamp(28px,5vw,34px);max-width:100%}
-  .hero .empathy{font-size:15.5px}
-  .hero p.lead-en{font-size:14px}
-  .talks{grid-template-columns:1fr}
+  .hero{padding:44px 0 32px;background:linear-gradient(rgba(11,22,36,.90),rgba(11,22,36,.94)),url("img/port-containers.webp") center/cover no-repeat}
+  .hero h1{font-size:clamp(32px,7vw,44px);max-width:100%}
+  .hero .hero-sub{font-size:15.5px}
+  .hero-stats{grid-template-columns:1fr 1fr;max-width:420px;margin-top:30px}
+  .hero-stats .stat{padding:16px 8px 12px}
+  .hero-stats .stat:nth-child(3)::before{display:none}
   .talk{min-height:0}
   .say{font-size:19px}
   .pullquote{font-size:22px}
@@ -215,7 +236,8 @@ footer ul{list-style:none} footer li{margin:5px 0}
 }
 @media(max-width:480px){
   section{padding:30px 0}
-  .hero h1{font-size:28px}
+  .hero h1{font-size:32px;letter-spacing:-.8px}
+  .hero-stats .stat b{font-size:28px}
   .hero .cta.lean{gap:10px}
   .btn-primary{padding:12px 20px;font-size:14.5px}
   .btn-link{white-space:normal}
