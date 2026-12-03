@@ -76,32 +76,9 @@
       <div class="field"><label for="rfq-name" data-zh="姓名 *">Name *</label><input id="rfq-name" type="text" name="name" data-zh-attrs='{"placeholder":"您的姓名"}' placeholder="Your name" required></div>
       <div class="field"><label for="rfq-company" data-zh="公司 *">Company *</label><input id="rfq-company" type="text" name="company" data-zh-attrs='{"placeholder":"公司名称"}' placeholder="Company" required></div>
       <div class="field"><label for="rfq-email" data-zh="邮箱 *">Email *</label><input id="rfq-email" type="email" name="email" data-zh-attrs='{"placeholder":"you@company.com"}' placeholder="you@company.com" required></div>
-      <div class="field"><label for="rfq-phone" data-zh="电话 / WhatsApp（选填）">Phone / WhatsApp (optional)</label><input id="rfq-phone" type="text" name="phone" data-zh-attrs='{"placeholder":"选填 · 含国际区号，如 +1 / +86"}' placeholder="Optional · +1 555 000 0000"></div>
-      <div class="field"><label for="rfq-product-line" data-zh="产品线">Product line</label>
-        <select id="rfq-product-line" name="product_line">
-          <option value="Rack Accessories" data-zh="机柜配件">Rack Accessories</option>
-          <option value="Cable Management" data-zh="线缆管理">Cable Management</option>
-          <option value="Installation Consumables" data-zh="安装耗材">Installation Consumables</option>
-          <option value="Consumer &amp; Smart Electronics" data-zh="消费与智能电子">Consumer &amp; Smart Electronics</option>
-          <option value="Smart Toys &amp; Devices" data-zh="智能玩具与设备">Smart Toys &amp; Devices</option>
-          <option value="Smart Home &amp; IoT" data-zh="智能家居与物联网">Smart Home &amp; IoT</option>
-          <option value="Sourcing / procurement" data-zh="采购 / 寻源">Sourcing / procurement</option>
-          <option value="OEM / build-to-print" data-zh="OEM / 按图加工">OEM / build-to-print</option>
-          <option value="Joint manufacturing" data-zh="联合制造">Joint manufacturing</option>
-          <option value="Other (tell us your category)" data-zh="其他（请告知您的品类）">Other (tell us your category)</option>
-        </select>
-      </div>
       <div class="field"><label for="rfq-qty" data-zh="预估数量">Estimated qty</label><input id="rfq-qty" type="text" name="qty" data-zh-attrs='{"placeholder":"如 1000 件 / 1×40HQ"}' placeholder="e.g. 1000 pcs / 1×40HQ"></div>
-      <div class="field"><label for="rfq-market" data-zh="目标市场（选填 · 帮我们算物流关税）">Target market (optional · for landed cost)</label>
-        <select id="rfq-market" name="target_market"><option value="" data-zh="请选择">Select…</option><option value="US">United States</option><option value="EU">Europe (EU)</option><option value="Middle East">Middle East</option><option value="SE Asia">Southeast Asia</option><option value="Other">Other</option></select></div>
-      <div class="field"><label for="rfq-timeline" data-zh="采购时间（选填 · 定跟进优先级）">Timeline (optional · follow-up priority)</label>
-        <select id="rfq-timeline" name="timeline"><option value="" data-zh="请选择">Select…</option><option value="Exploring" data-zh="先了解">Exploring</option><option value="1-3 months" data-zh="1–3 个月">1–3 months</option><option value="ASAP" data-zh="尽快">ASAP</option></select></div>
-      <div class="field"><label for="rfq-value" data-zh="预估订单额（选填 · 定投入深度）">Order value (optional · effort level)</label>
-        <select id="rfq-value" name="order_value"><option value="" data-zh="请选择">Select…</option><option value="<$5k">&lt; $5k</option><option value="$5k-50k">$5k – $50k</option><option value="$50k+">$50k+</option></select></div>
-      <div class="field"><label for="rfq-role" data-zh="您的角色（选填 · 定沟通方式）">Your role (optional)</label>
-        <select id="rfq-role" name="your_role"><option value="" data-zh="请选择">Select…</option><option value="Procurement" data-zh="采购">Procurement</option><option value="Engineer" data-zh="工程师">Engineer</option><option value="Founder" data-zh="创始人 / 负责人">Founder / Owner</option><option value="Other" data-zh="其他">Other</option></select></div>
-      <div class="field full"><label for="rfq-message" data-zh="您的需求？（照片链接 / 料号 / 规格）*">What do you need? (photo link / model no. / spec) *</label>
-        <textarea id="rfq-message" name="message" data-zh-attrs='{"placeholder":"请告知产品、规格、数量与交期要求。可粘贴图纸/图片链接（Google Drive、WeTransfer 等）。"}' placeholder="Tell us the product, spec, qty and timing. Paste a drawing/photo link (Google Drive, WeTransfer, etc.) if you have one." required></textarea></div>
+      <div class="field full"><label for="rfq-message" data-zh="您的需求？（产品 / 规格 / 数量 / 目标港口）*">What do you need? (product / spec / qty / target port) *</label>
+        <textarea id="rfq-message" name="message" data-zh-attrs='{"placeholder":"请告知产品、规格、数量、目标港口与交期要求。可粘贴图纸/图片链接（Google Drive、WeTransfer 等）。"}' placeholder="Tell us the product, spec, qty, target port and timing. Paste a drawing/photo link (Google Drive, WeTransfer, etc.) if you have one." required></textarea></div>
       <div class="field full"><button class="submit" type="submit" data-zh="提交询盘">Send Request</button>
         <span style="font-size:12.5px;color:var(--slate);margin-top:8px;display:block" data-zh="提交后我们会在 <b>48 小时</b> 内回复交期与贸易条款。"><b>48-hour</b> reply with lead time and trade terms.</span></div>
     </div>
@@ -136,36 +113,27 @@
 <script>
   try {
     var q = new URLSearchParams(location.search);
-    // Pre-fill product line from ?category= / ?product_line= (e.g. category-page CTAs, deep links).
-    // Accepts the visible English option text or a common slug; case-insensitive.
-    (function prefillProductLine() {
+    // Pre-fill product category from ?category= / ?product_line= into the message field
+    // (e.g. category-page CTAs, deep links). Form is intentionally short — 5 visible fields.
+    (function prefillCategory() {
       var raw = q.get('category') || q.get('product_line');
       if (!raw) return;
-      var sel = document.getElementById('rfq-product-line');
-      if (!sel) return;
+      var ta = document.getElementById('rfq-message');
+      if (!ta || ta.value) return;
       var want = decodeURIComponent(raw).toLowerCase();
-      // slug -> visible option text fallback
       var aliases = {
-        'rack-accessories': 'rack accessories', 'rack': 'rack accessories',
-        'cable-management': 'cable management', 'cable': 'cable management',
-        'installation-consumables': 'installation consumables',
-        'consumer-smart-electronics': 'consumer & smart electronics', 'consumer': 'consumer & smart electronics',
-        'smart-toys-devices': 'smart toys & devices', 'toys': 'smart toys & devices',
-        'smart-home-iot': 'smart home & iot', 'smart-home': 'smart home & iot',
-        'sourcing': 'sourcing / procurement', 'procurement': 'sourcing / procurement',
-        'oem': 'oem / build-to-print', 'build-to-print': 'oem / build-to-print',
-        'joint-manufacturing': 'joint manufacturing',
-        'pcb': 'consumer & smart electronics', 'pcb-supply-chain': 'consumer & smart electronics'
+        'rack-accessories': 'Rack Accessories', 'rack': 'Rack Accessories',
+        'cable-management': 'Cable Management', 'cable': 'Cable Management',
+        'installation-consumables': 'Installation Consumables',
+        'consumer-smart-electronics': 'Consumer & Smart Electronics', 'consumer': 'Consumer & Smart Electronics',
+        'smart-toys-devices': 'Smart Toys & Devices', 'toys': 'Smart Toys & Devices',
+        'smart-home-iot': 'Smart Home & IoT', 'smart-home': 'Smart Home & IoT',
+        'sourcing': 'Sourcing / procurement', 'procurement': 'Sourcing / procurement',
+        'oem': 'OEM / build-to-print', 'build-to-print': 'OEM / build-to-print',
+        'joint-manufacturing': 'Joint manufacturing',
+        'pcb': 'Consumer & Smart Electronics', 'pcb-supply-chain': 'Consumer & Smart Electronics'
       };
-      var target = aliases[want] || want;
-      // Match against option.value (fixed English, never changed by lang.js) — not visible text,
-      // which becomes Chinese when the page defaults to zh.
-      for (var i = 0; i < sel.options.length; i++) {
-        var v = (sel.options[i].value || '').toLowerCase();
-        if (v === target || v.indexOf(target) !== -1 || target.indexOf(v) !== -1) {
-          sel.selectedIndex = i; break;
-        }
-      }
+      ta.value = 'Product category: ' + (aliases[want] || decodeURIComponent(raw)) + '\n';
     })();
     // B4: 来源透传 —— 读取 UTM + referrer + 落地页写入隐藏字段（不改任何 tracking）
     (function captureSource() {
@@ -180,19 +148,17 @@
         if (el) el.value = pair[1];
       });
     })();
-    // C2: 线索评分前缀 —— 按完整度标 HOT/WARM/COLD 注入 subject，销售可按前缀过滤
+    // C2: 线索评分前缀 —— 精简表单后按 qty + 需求描述完整度标 HOT/WARM/COLD
     function scoreSubject() {
       var subj = form.querySelector('input[name="subject"]');
       if (!subj) return;
-      var phone = (document.getElementById('rfq-phone') || {}).value || '';
-      var qty = (document.getElementById('rfq-qty') || {}).value || '';
-      var market = (document.getElementById('rfq-market') || {}).value || '';
-      var timeline = (document.getElementById('rfq-timeline') || {}).value || '';
+      var qty = ((document.getElementById('rfq-qty') || {}).value || '').trim();
+      var msg = ((document.getElementById('rfq-message') || {}).value || '').trim();
       var company = ((document.getElementById('rfq-company') || {}).value || 'RFQ').trim() || 'RFQ';
-      var hot = !!qty.trim() && !!phone.trim() && !!market && timeline === 'ASAP';
-      var warm = !!(qty.trim() || phone.trim() || market || timeline);
+      var hot = !!qty && msg.length >= 40;
+      var warm = !!(qty || msg.length >= 15);
       var tag = hot ? '⚡HOT' : (warm ? 'WARM' : 'COLD');
-      subj.value = tag + ' RFQ | ' + company + (market ? ' | ' + market : '');
+      subj.value = tag + ' RFQ | ' + company + (qty ? ' | ' + qty : '');
     }
     var form = document.getElementById('rfq-form');
     if (form) form.addEventListener('submit', scoreSubject, true);

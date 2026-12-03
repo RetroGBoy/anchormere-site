@@ -71,8 +71,10 @@
           a.classList.contains('btn-primary')) {
         track('contact_click', { event_category: 'cta', event_label: href });
       }
-      if (a.classList.contains('wa-float')) {
-        track('whatsapp_click', { event_category: 'cta' });
+      // 匹配所有 WhatsApp 链接（悬浮按钮 / 页脚 / 正文 CTA），不限定 class
+      if (href.indexOf('wa.me') > -1 || href.indexOf('api.whatsapp.com') > -1 ||
+          a.classList.contains('wa-float')) {
+        track('whatsapp_click', { event_category: 'cta', event_label: location.pathname });
       }
     });
   }
