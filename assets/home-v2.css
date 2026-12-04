@@ -103,31 +103,34 @@ footer ul{list-style:none} footer li{margin:5px 0}
    冲击力来自：超大字重排 / 具体数字锚点 / 真实图透出；不靠情绪化形容词或额外配色。
    遮罩由 .90–.96（图几乎全被盖住）改为分层渐变：左侧深保证白字 ≥4.5:1，
    右侧透出集装箱实拍——极限美学下仍只有冷墨蓝一个色相。 */
+/* 首屏 v3：左对齐版式 + 单一深墨蓝底 + 焊接火花从右侧透出。
+   旧版俯拍集装箱图色彩杂乱（红蓝白），压深蓝遮罩仍抢戏、与白字打架；
+   改 metal-fabrication（深色车间+橙色焊花）——色相与火红强调色同源，
+   遮罩左深右浅：左侧文字区保证白字 ≥4.5:1，右侧火花提供制造质感与冲击力。 */
 .hero{background:
-    linear-gradient(90deg, rgba(11,22,36,.94) 0%, rgba(11,22,36,.88) 42%, rgba(11,22,36,.58) 100%),
-    url("img/port-containers.webp") right center/cover no-repeat;
-  color:var(--bg);text-align:center;padding:60px 0 46px;position:relative}
-.hero .eyebrow{color:var(--surface);letter-spacing:3px;margin-bottom:20px}
-.hero h1{color:#fff;font-weight:800;letter-spacing:-1.2px;
-  font-size:clamp(38px,5.6vw,68px);line-height:1.08;max-width:16ch;margin:0 auto 22px}
+    linear-gradient(90deg, rgba(11,22,36,.97) 0%, rgba(11,22,36,.94) 34%, rgba(11,22,36,.72) 68%, rgba(11,22,36,.46) 100%),
+    url("img/metal-fabrication.webp") right center/cover no-repeat;
+  color:var(--bg);text-align:left;padding:78px 0 60px;position:relative}
+.hero .container{max-width:1120px}
+.hero .eyebrow{color:var(--surface);letter-spacing:3px;margin-bottom:24px}
+.hero h1{color:#fff;font-weight:800;letter-spacing:-2px;
+  font-size:clamp(40px,5.6vw,68px);line-height:1.06;max-width:15ch;margin:0 0 24px}
 .hero h1 span{display:block}
 .hero h1 span + span{color:var(--surface)}
 .hero .hero-sub{color:#fff;font-size:clamp(16px,1.5vw,18.5px);
-  max-width:58ch;margin:0 auto 26px;line-height:1.55;
+  max-width:56ch;margin:0 0 30px;line-height:1.55;
   text-shadow:0 1px 12px rgba(6,14,24,.85),0 1px 3px rgba(6,14,24,.9)}
-.btn-primary{background:var(--accent);color:var(--cta-fg);font-weight:700;padding:12px 28px;
+.btn-primary{background:var(--accent);color:var(--cta-fg);font-weight:700;padding:13px 30px;
   border-radius:8px;display:inline-block;font-size:15px}
 .btn-link{color:#fff;font-size:14px;text-decoration:underline;white-space:nowrap}
-.hero .cta.lean{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap}
-.microcopy{font-size:13px;color:var(--surface);margin-top:10px}
+.hero .cta.lean{display:flex;gap:20px;justify-content:flex-start;align-items:center;flex-wrap:wrap}
+.microcopy{font-size:13px;color:var(--surface);margin-top:12px}
 
-/* 硬数字条：全屏信任锚点，白字在深底上，数字用最大字重承担层级 */
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
-  max-width:920px;margin:38px auto 0;border-top:1px solid rgba(255,255,255,.22);
-  border-bottom:1px solid rgba(255,255,255,.22)}
-.hero-stats .stat{padding:20px 10px 16px;position:relative}
-.hero-stats .stat + .stat::before{content:"";position:absolute;left:0;top:22%;height:56%;
-  width:1px;background:rgba(255,255,255,.18)}
+/* 硬数字条：去竖线与上下边框，改为一条细顶线 + 等距横排，工具感降为品牌感 */
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;
+  max-width:920px;margin:52px 0 0;border-top:1px solid rgba(255,255,255,.18)}
+.hero-stats .stat{padding:22px 40px 0 0;position:relative;min-width:150px}
+.hero-stats .stat + .stat::before{content:none}
 .hero-stats .stat b{display:block;color:#fff;font-weight:800;letter-spacing:-1px;
   font-size:clamp(28px,3.4vw,42px);line-height:1}
 .hero-stats .stat span{display:block;color:var(--surface);font-size:12.5px;
@@ -217,12 +220,13 @@ footer ul{list-style:none} footer li{margin:5px 0}
 }
 @media(max-width:760px){
   section{padding:38px 0}
-  .hero{padding:44px 0 32px;background:linear-gradient(rgba(11,22,36,.90),rgba(11,22,36,.94)),url("img/port-containers.webp") center/cover no-repeat}
-  .hero h1{font-size:clamp(32px,7vw,44px);max-width:100%}
+  .hero{padding:52px 0 38px;background:
+      linear-gradient(rgba(11,22,36,.94),rgba(11,22,36,.88) 55%,rgba(11,22,36,.72)),
+      url("img/metal-fabrication.webp") center/cover no-repeat;text-align:left}
+  .hero h1{font-size:clamp(32px,7vw,44px);max-width:100%;letter-spacing:-1px}
   .hero .hero-sub{font-size:15.5px}
-  .hero-stats{grid-template-columns:1fr 1fr;max-width:420px;margin-top:30px}
-  .hero-stats .stat{padding:16px 8px 12px}
-  .hero-stats .stat:nth-child(3)::before{display:none}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:420px;margin-top:34px}
+  .hero-stats .stat{padding:16px 8px 12px 0;min-width:0}
   .talk{min-height:0}
   .say{font-size:19px}
   .pullquote{font-size:22px}
