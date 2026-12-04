@@ -14,8 +14,9 @@
   --accent:#C4401F;     /* 唯一强调色 CTA，白字 5.12:1 */
   --accent-hover:#A83316; /* CTA hover，白字 6.67:1 */
 
-  /* —— 断点与容器（移动优先）—— */
-  --bp-sm:576px; --bp-md:768px; --bp-lg:992px; --bp-xl:1200px; --bp-xxl:1400px;
+  /* —— 容器（移动优先）——
+     断点变量已移除：原定义 5 个 --bp-* 全站零引用，且与实际媒体查询
+     （760/480/1024/600/900px）数值体系不一致，属死代码。断点直接在 @media 中声明。 */
   --container:1200px;
 
   /* —— 字号阶梯（clamp）—— */
@@ -27,6 +28,8 @@
   --on-dark:var(--bg);      /* 深底主文字，14.18:1 */
   --on-dark2:var(--surface);/* 深底次要文字，13.19:1 */
   --success:#1B7A3D; --error:#B3261E;
+  --error-bg:#FDECEC;   /* 错误提示浅底 */
+  --error-ink:#7A1F17;  /* 错误提示深红文字（统一大小写，原 #7a1f17/#7A1F17 并存） */
   --cta-fg:#FFF4E5;         /* 获取报价按钮字体（米白），火红底 4.71:1 */
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -228,8 +231,8 @@ footer li{margin:5px 0}
 
 /* 询单成功提示 */
 .banner-success{background:var(--surface);border-left:4px solid var(--ink-soft);color:var(--ink);padding:14px 18px;margin:0 0 18px;border-radius:0 8px 8px 0;font-weight:600}
-.banner-error{background:#fdecec;border-left:4px solid #c0392b;color:#7a1f17;padding:14px 18px;margin:0 0 18px;border-radius:0 8px 8px 0;font-weight:600}
-.banner-error a{color:#7a1f17;text-decoration:underline}
+.banner-error{background:var(--error-bg);border-left:4px solid var(--error);color:var(--error-ink);padding:14px 18px;margin:0 0 18px;border-radius:0 8px 8px 0;font-weight:600}
+.banner-error a{color:var(--error-ink);text-decoration:underline}
 
 /* 首页 FAQ 区 */
 .faq .qa{border-top:1px solid var(--line);padding:16px 0}

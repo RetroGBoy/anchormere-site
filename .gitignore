@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# 部署包备份（本地保留，不入库）
+anchormere-deploy.zip
