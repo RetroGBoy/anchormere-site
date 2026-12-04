@@ -1,8 +1,8 @@
 {
   "version": "1.0",
   "note": "全站主导航单一数据源。primary 外露并视觉加权；其余入口收进原生 <details>/<summary>。折叠项在 DOM 中仍是真实 <a href>，爬虫可见、入链不减、孤儿页检测照常通过。改这里即可，不要手改各生成器里的 NAV 常量——注入器会幂等兜底。 2026-12-03: CTA 统一 Request a Quote；more 补 Process/Quality/Shipping 决策入口。",
-  "brand_en": "Anchormere <small>锚泊 · 中国采购合作伙伴</small>",
-  "brand_zh": "Anchormere <small>锚泊 · 中国采购合作伙伴</small>",
+  "brand_en": "Anchormere",
+  "brand_zh": "Anchormere",
   "primary": [
     {
       "href": "/",

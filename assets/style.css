@@ -62,11 +62,12 @@ section{padding:48px 0}
 .topbar > *{min-width:0}
 @media(max-width:600px){.topbar{font-size:12px}.topbar > *{flex:1 1 45%}}
 
-/* 吸顶信任条 */
+/* 吸顶信任条：统一节奏——每项等距、垂直居中、分隔点弱化，避免挤成一条「蚂蚁线」 */
 .topbar{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--bg);
-  display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:9px 16px;
-  font-size:12.5px;border-bottom:2px solid var(--ink-soft)}
-.topbar b{color:var(--bg)}
+  display:flex;gap:26px;flex-wrap:wrap;justify-content:center;align-items:center;
+  padding:11px 20px;font-size:13px;line-height:1.5;border-bottom:2px solid var(--ink-soft)}
+.topbar > span{opacity:.92;white-space:nowrap}
+.topbar b{color:var(--bg);font-weight:700}
 
 /* 主导航 */
 .mainnav{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:38px;z-index:55}
@@ -335,6 +336,17 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
     gap:16px;padding:9px 14px;font-size:12px}
   .topbar::-webkit-scrollbar{display:none}
   .topbar > *{flex:0 0 auto;min-width:0;white-space:nowrap;text-align:left}
+  /* 主导航：与信任条同构——单行横向滚动。此前 flex-wrap 会按语言把菜单折成
+     2~4 行且语言切换独占末行，视觉零散；统一横滑后每行恒为一条、左右一致，
+     CTA 与 EN/中文 同处一行尾随，用户左右滑动即可触达全部入口。 */
+  .mainnav .container{flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;
+    width:100%;max-width:100vw;box-sizing:border-box;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    gap:12px;padding:8px 14px}
+  .mainnav .container::-webkit-scrollbar{display:none}
+  .mainnav .container > *{flex:0 0 auto;min-width:0}
+  .brand{margin-right:0}
+  .lang-switch{margin-left:0;flex:0 0 auto}
   .container{padding:0 14px}
   h1{font-size:28px} h2{font-size:21px}
   .hero h1{font-size:28px}
@@ -344,7 +356,14 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
   .page-banner img{height:150px}
   .card-img{height:120px}
   .crumb{font-size:12px}
-  .wa-float{right:10px;bottom:10px;padding:10px 14px}
+  /* WhatsApp 悬浮入口：压缩为圆形图标，固定在右下角。相比原先的大胶囊，
+     首屏数字条末格(1:1)不再被文字按钮遮挡；触达面积仍 ≥44px。
+     用 a.wa-float 提高特异性，覆盖首页 home-v2.css 后置加载的 font-size:14px。 */
+  a.wa-float{right:12px;bottom:12px;
+    width:50px;height:50px;padding:0;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:0;line-height:1;overflow:hidden}
+  a.wa-float::before{content:"\1F4AC";font-size:24px;line-height:1}
 }
 
 /* 5) 动态效果偏好 / 无障碍设备 */
