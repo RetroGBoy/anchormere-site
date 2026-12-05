@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "effective": "2026-12-05",
+  "theme_zh": "中国供应链专业服务商",
+  "theme_en": "Your China Supply Chain Partner",
+  "brand": "Anchormere",
+  "scope": [
+    "代采寻源 Sourcing",
+    "OEM 代工",
+    "ODM 开发",
+    "批量采购",
+    "多 SKU 集采拼柜 Consolidation"
+  ],
+  "title": "Anchormere | Your China Supply Chain Partner — GBA OEM",
+  "title_zh": "Anchormere 锚泊 | 您的中国供应链专业服务商 — 大湾区 OEM",
+  "description": "Your China supply chain partner — sourcing, OEM, ODM and multi-SKU consolidation from the Greater Bay Area. 48h quote, 500 pcs MOQ, full export docs.",
+  "description_zh": "Anchormere 是面向海外买家的中国供应链专业服务商——提供代采寻源、OEM 代工、ODM 开发与多 SKU 集采拼柜，覆盖大湾区制造集群。48 小时书面报价，500 件起订，完整出口单证。",
+  "org_description": "Your China supply chain partner in the Greater Bay Area — sourcing, OEM, ODM and multi-SKU consolidation for global buyers.",
+  "org_slogan": "Your China supply chain partner in the Greater Bay Area",
+  "keep_terms": ["China sourcing partner", "GBA OEM"],
+  "note": "网站主题唯一事实源。所有对外主题表述（首页 title/description/title-zh/desc-zh/OG/Twitter、Organization schema description/slogan）必须从此派生。China sourcing partner 作为核心业务词保留，不得删除（SEO 排名资产）。"
+}

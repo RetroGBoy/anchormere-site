@@ -984,6 +984,8 @@ if not os.path.exists(os.path.join('scripts', 'verify_device.py')):
     _resp_bad.append(('scripts/verify_device.py', '缺硬件参数闸门'))
 if not os.path.exists(os.path.join('scripts', 'verify_copy.py')):
     _resp_bad.append(('scripts/verify_copy.py', '缺内容垂直化闸门'))
+if not os.path.exists(os.path.join('scripts', 'verify_theme.py')):
+    _resp_bad.append(('scripts/verify_theme.py', '缺网站主题一致性闸门'))
 if _resp_bad:
     fail("多终端兼容 %d 项不合规: " % len(_resp_bad)
          + ", ".join("%s(%s)" % x for x in _resp_bad[:4]))

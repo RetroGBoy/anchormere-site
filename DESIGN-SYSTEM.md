@@ -1,8 +1,8 @@
 # Anchormere 网站开发与维护技术规范（强制）
 
-**版本**：v1.3　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
+**版本**：v1.4　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
 **地位**：本文件是 Anchormere 网站的**最高技术契约**。与既往任何口头约定、旧文档冲突时，以本文件为准。
-**配套**：`COLOR-TOKENS.md`（色值唯一事实源）、`scripts/device_meta.json`（硬件参数唯一事实源）、`scripts/nav_source.json`（导航唯一源）、`scripts/verify_device.py`（硬件闸门）、`scripts/verify_copy.py`（内容垂直化闸门）、`scripts/verify_responsive.py`（多形态实测）
+**配套**：`COLOR-TOKENS.md`（色值唯一事实源）、`scripts/theme.json`（网站主题唯一事实源）、`scripts/org_entity.json`（Organization 唯一源）、`scripts/device_meta.json`（硬件参数唯一事实源）、`scripts/nav_source.json`（导航唯一源）、`scripts/verify_theme.py`（主题闸门）、`scripts/verify_device.py`（硬件闸门）、`scripts/verify_copy.py`（内容垂直化闸门）、`scripts/verify_responsive.py`（多形态实测）
 
 ---
 
@@ -19,7 +19,8 @@
 
 ## 0.2 强制检查清单（每次维护必过）
 
-- [ ] 已完整阅读本规范 + `COLOR-TOKENS.md` + `scripts/device_meta.json`
+- [ ] 已完整阅读本规范 + `COLOR-TOKENS.md` + `scripts/theme.json` + `scripts/device_meta.json`
+- [ ] 网站主题表述只从 `scripts/theme.json` 派生，禁止手写改 title/description/slogan
 - [ ] 颜色只用色号令牌，禁止硬编码 HEX / 近似色
 - [ ] 字号只用字号阶梯令牌，禁止新造像素值
 - [ ] 布局只用约定断点与网格，禁止新造断点
@@ -27,25 +28,45 @@
 - [ ] 导航只从 `scripts/nav_source.json` 派生，服务优先（代采/OEM/ODM/集采拼柜），品类入 More
 - [ ] 新增文案聚焦核心业务，含业务定位锚，禁用业绩暗示 / 品类当主业 / 促销语气
 - [ ] 新增内容复用现有组件类，不另起一套
-- [ ] 改完跑五闸门（内容 / 硬件 / SEO / 响应式 / 对比度）全绿
+- [ ] 改完跑六闸门（主题 / 内容 / 硬件 / SEO / 响应式 / 对比度）全绿
 - [ ] 约定如需变更，已先改本文件并升版本
 
 ## 0.3 模型无关执行契约（换模型 / 换开发者必须遵守）
 
 本规范刻意写成**不依赖任何历史对话、不依赖特定模型记忆**的强制契约。任何新模型或开发者接手时，唯一合法工作路径：
 
-1. **先读文档**：本文件全文 + `COLOR-TOKENS.md` + `scripts/device_meta.json`。不读就动手属违规。
-2. **只认脚本产物**：导航、色值、硬件 meta、双语、分析、sitemap 均由脚本生成；禁止手写覆盖脚本产物。
+1. **先读文档**：本文件全文 + `COLOR-TOKENS.md` + `scripts/theme.json` + `scripts/device_meta.json`。不读就动手属违规。
+2. **只认脚本产物**：主题表述、导航、色值、硬件 meta、双语、分析、sitemap 均由脚本生成；禁止手写覆盖脚本产物。
 3. **先改事实源，后改代码**：
+   - 网站主题 → 改 `theme.json` + `org_entity.json` + §0.4 表 → 跑 `inject_theme.py` → 跑 `verify_theme.py`；
    - 硬件参数 → 改 `device_meta.json` 与 §4.6 表 → 跑 `inject_device_meta.py` → 跑 `verify_device.py`；
    - 色值 → 改 `COLOR-TOKENS.md` → 改 `:root` → 跑对比度闸门；
    - 断点 / 组件 / 结构 → 先升本规范版本，再改代码。
-4. **四闸门全绿才算完成**：`verify_device.py`（22 项）、`verify_seo.py --gate`（54/0/0）、`verify_responsive.py`（208/208）、`verify_contrast.py`（全 PASS）。任一红不得提交。
+4. **六闸门全绿才算完成**：`verify_theme.py`（5 项）、`verify_copy.py`（4 项）、`verify_device.py`（22 项）、`verify_seo.py --gate`（54/0/0）、`verify_responsive.py`（208/208）、`verify_contrast.py`（全 PASS）。任一红不得提交。
 5. **实测优先于记忆**：任何“应该没问题”的判断必须跑脚本证明；闸门输出是唯一验收依据。
 6. **无变更不落盘**：生成器统一走 `io_util.write_final`，字节相同不写盘；禁止绕过。
 7. **回滚有路**：`inject_device_meta.py --rollback` 可字节级还原硬件 meta；其他生成器按各自 `--rollback` 执行。
 
-> 换模型的判定标准不是“它懂不懂设计”，而是**四闸门是否全绿、diff 是否符合本规范**。做到这一点，即模型无关。
+> 换模型的判定标准不是“它懂不懂设计”，而是**六闸门是否全绿、diff 是否符合本规范**。做到这一点，即模型无关。
+
+## 0.4 网站主题唯一定义（v1.4）
+
+**网站主题是最高层定位，一切对外表述必须由它派生，禁止各自措辞。**
+
+| 项 | 值（唯一事实源 `scripts/theme.json`） |
+|---|---|
+| 中文主题 | **中国供应链专业服务商** |
+| 英文主题 | **Your China Supply Chain Partner** |
+| 业务范围 | 代采寻源 Sourcing · OEM 代工 · ODM 开发 · 批量采购 · 多 SKU 集采拼柜 Consolidation |
+| 首页 title | Anchormere \| Your China Supply Chain Partner — GBA OEM |
+| Organization slogan | Your China supply chain partner in the Greater Bay Area |
+| 保留业务词 | China sourcing partner、GBA OEM（SEO 排名资产，不得删除） |
+
+**派生规则**：
+1. 改主题 → 先改 `theme.json` 与 `org_entity.json` → 跑 `inject_theme.py` 全站注入 → 跑 `verify_theme.py`；
+2. 首页 title / title-zh / description / desc-zh / OG / Twitter、全站 Organization JSON-LD 均为**脚本产物**，禁止逐页手写；
+3. 中文主题通过 `data-zh` 与 title-zh/desc-zh 落地，不新增独立中文 URL（见 SEO 闸门语言权威规则）；
+4. 主题升级不得删除 `China sourcing partner` 与 `GBA OEM` 两个核心业务词。
 
 ---
 
@@ -123,10 +144,11 @@ python3 scripts/workarea.py handoff                # 打印交接状态
 - `modules.json` 是模块划分唯一事实源；`module_state.json`（纳入 git）跨机器继承基线。
 - 提交后基线落后正好 1 个 commit 属正常，不得据此判定异常。
 
-## 2.2 五验证闸门（全部必过）
+## 2.2 六验证闸门（全部必过）
 
 | 闸门 | 命令 | 基线（必须达到） |
 |---|---|---|
+| 网站主题 | `python3 scripts/verify_theme.py` | PASS=5 / FAIL=0（主题派生一致 + 首页对齐 + 中文主题 + 保留词） |
 | 内容垂直化 | `python3 scripts/verify_copy.py` | PASS=4 / FAIL=0（导航服务优先 + 定位锚 + 禁用措辞 + 服务页） |
 | 硬件适配 | `python3 scripts/verify_device.py` | PASS=22 / FAIL=0（218 页 head + CSS 硬件规则） |
 | SEO | `python3 scripts/verify_seo.py --gate` | PASS=54 / WARN=0 / FAIL=0（已内含硬件参数最小闭环） |
@@ -321,6 +343,8 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 **核心业务 = 面向海外采购商 / 品牌商 / 贸易商的：代采寻源（Sourcing）· OEM 代工 · ODM 开发 · 批量采购 · 多 SKU 集采拼柜（Consolidation）。**
 
+> 核心业务是**做什么**，网站主题（§0.4「中国供应链专业服务商 / Your China Supply Chain Partner」）是**我们是谁**。主题统摄核心业务，一切对外表述由主题事实源派生。
+
 - 交付形态：一名具名工程师端到端负责，从寻源、报价、签样、生产、质检到拼柜出运。
 - 硬数字证据：48h 书面报价、500 pcs MOQ、9 座产业带城市、1:1 具名工程师。
 - 文案主角：买家痛点与可核验做法；品类是交付对象，**服务与责任**才是主体。
@@ -379,9 +403,9 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 ## 9.1 每次维护的标准动作
 
-1. **读规范**：本文件 + `COLOR-TOKENS.md` + `scripts/device_meta.json` + `scripts/nav_source.json`。
+1. **读规范**：本文件 + `COLOR-TOKENS.md` + `scripts/theme.json` + `scripts/device_meta.json` + `scripts/nav_source.json`。
 2. **走工作流**：`workarea.py plan → apply → verify`。
-3. **跑五闸门**：内容 / 硬件 / SEO / 响应式 / 对比度全绿。
+3. **跑六闸门**：主题 / 内容 / 硬件 / SEO / 响应式 / 对比度全绿。
 4. **截图复验**：涉及 UI 改动须桌面 + 移动 + 中英多端截图。
 5. **提交推送**：验证全绿方可提交；推送失败按第八章诊断。
 6. **写交付记录**：`anchormere-audit/上线交付记录.md` 追加本轮记录（改动/验证/提交号）。
@@ -390,14 +414,16 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 任何色值、字号、断点、结构、组件约定的变更：
 1. 先改本规范对应章节 + 升版本号 + 写变更日志；
-2. 同步代码与配套文档；硬件参数还须先改 `scripts/device_meta.json` 并跑 `inject_device_meta.py`；导航变更须改 `scripts/nav_source.json` 并跑 `inject_nav.py`；
-3. 跑五闸门全量验证；
+2. 同步代码与配套文档；主题变更须先改 `scripts/theme.json` + `org_entity.json` 并跑 `inject_theme.py`；硬件参数还须先改 `scripts/device_meta.json` 并跑 `inject_device_meta.py`；导航变更须改 `scripts/nav_source.json` 并跑 `inject_nav.py`；
+3. 跑六闸门全量验证；
 4. 更新 `module_state.json` 基线（`workarea.py init`）。
 
 ## 9.3 禁止事项（红线）
 
 - ❌ 不读规范就动手
 - ❌ 硬编码 HEX / 新造字号 / 新造断点
+- ❌ 逐页手写主题表述 / 绕过 `inject_theme.py` 与 `theme.json`
+- ❌ 删除核心业务保留词 China sourcing partner / GBA OEM
 - ❌ 手写导航 / 绕过双语 data-zh
 - ❌ 逐页手写硬件 meta / 绕过 `inject_device_meta.py`
 - ❌ 品类页放回一级导航 / 文案偏离核心业务 / 业绩暗示或促销语气
@@ -412,6 +438,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.4 | 2026-12-05 | 新增 §0.4「网站主题唯一定义」：中文主题「中国供应链专业服务商」/ 英文「Your China Supply Chain Partner」为最高层定位；新增 `theme.json` 主题唯一事实源 + `inject_theme.py` 幂等注入器 + `verify_theme.py` 主题闸门（5 项）；全站 217 页 Organization 主题对齐、首页 title/desc/OG/Twitter 8 项对齐；保留核心业务词；闸门体系升为六闸门；0.2/0.3/2.2/9.x 与红线同步。 |
 | v1.3 | 2026-12-05 | 新增第六章 6.1–6.4「全站内容垂直化强制契约」：核心业务唯一定义、导航服务优先、全站文案垂直规则、禁用措辞、定位锚；新增 `verify_copy.py` 闸门（4 项）并纳入五闸门；0.2 清单与 2.2 闸门表更新为五闸门。全站导航 v2.0 已注入 218 页。 |
 | v1.2.1 | 2026-12-05 | 第三章导航规则更新为 v2.0 服务优先（代采/OEM/ODM/集采拼柜一级，品类入 More），对应 `nav_source.json` v2.0 全站注入。 |
 | v1.2 | 2026-12-05 | 新增 §0.3 模型无关执行契约（换模型/换开发者照跑）；新增 §4.6 硬件适配参数强制契约（head 元信息 + CSS 硬件规则 + 多形态验收矩阵）；四闸门新增 `verify_device.py`（22 项）；新增 `device_meta.json` 唯一事实源与 `inject_device_meta.py` 幂等注入器；SEO 闸门 4i 内含硬件参数最小闭环。218 页全站注入，四闸门全绿。 |
