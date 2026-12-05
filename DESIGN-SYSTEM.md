@@ -61,12 +61,14 @@
 | 首页 title | Anchormere \| Your China Supply Chain Partner — GBA OEM |
 | Organization slogan | Your China supply chain partner in the Greater Bay Area |
 | 保留业务词 | China sourcing partner、GBA OEM（SEO 排名资产，不得删除） |
+| 可见主题锚 | 门面页 + 长尾页 hero eyebrow 首行（主题必须让买家在正文第一眼看到，不只是 title/结构化数据） |
 
 **派生规则**：
-1. 改主题 → 先改 `theme.json` 与 `org_entity.json` → 跑 `inject_theme.py` 全站注入 → 跑 `verify_theme.py`；
-2. 首页 title / title-zh / description / desc-zh / OG / Twitter、全站 Organization JSON-LD 均为**脚本产物**，禁止逐页手写；
+1. 改主题 → 先改 `theme.json` 与 `org_entity.json` → 跑 `inject_theme.py`（title/desc/OG + Organization）与 `inject_theme_anchor.py`（可见 eyebrow 锚）→ 跑 `verify_theme.py`；
+2. 首页 title / title-zh / description / desc-zh / OG / Twitter、全站 Organization JSON-LD、门面页与长尾页 eyebrow 锚均为**脚本产物**，禁止逐页手写；
 3. 中文主题通过 `data-zh` 与 title-zh/desc-zh 落地，不新增独立中文 URL（见 SEO 闸门语言权威规则）；
-4. 主题升级不得删除 `China sourcing partner` 与 `GBA OEM` 两个核心业务词。
+4. 主题升级不得删除 `China sourcing partner` 与 `GBA OEM` 两个核心业务词；
+5. 长尾 eyebrow 锚同时写入生成器 `longtail.py`（从 theme.json 派生），重跑生成器不回退；简报页 / 法律页 / 产品线页 eyebrow 语义为区块名，豁免主题锚。
 
 ---
 
@@ -438,6 +440,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.4.1 | 2026-12-05 | 全盘审验后新增「可见主题锚」：主题此前只在 title/结构化数据，买家长文看不到；新增 `inject_theme_anchor.py` 把主题锚落到门面页 + 44 长尾页 hero eyebrow（54/54 覆盖），`longtail.py` 模板从 theme.json 派生防重跑回退；`verify_theme.py` 增至 6 项含可见锚覆盖检查；简报/法律/产品线页豁免。 |
 | v1.4 | 2026-12-05 | 新增 §0.4「网站主题唯一定义」：中文主题「中国供应链专业服务商」/ 英文「Your China Supply Chain Partner」为最高层定位；新增 `theme.json` 主题唯一事实源 + `inject_theme.py` 幂等注入器 + `verify_theme.py` 主题闸门（5 项）；全站 217 页 Organization 主题对齐、首页 title/desc/OG/Twitter 8 项对齐；保留核心业务词；闸门体系升为六闸门；0.2/0.3/2.2/9.x 与红线同步。 |
 | v1.3 | 2026-12-05 | 新增第六章 6.1–6.4「全站内容垂直化强制契约」：核心业务唯一定义、导航服务优先、全站文案垂直规则、禁用措辞、定位锚；新增 `verify_copy.py` 闸门（4 项）并纳入五闸门；0.2 清单与 2.2 闸门表更新为五闸门。全站导航 v2.0 已注入 218 页。 |
 | v1.2.1 | 2026-12-05 | 第三章导航规则更新为 v2.0 服务优先（代采/OEM/ODM/集采拼柜一级，品类入 More），对应 `nav_source.json` v2.0 全站注入。 |

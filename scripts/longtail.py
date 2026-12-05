@@ -9,6 +9,9 @@ _wa_sys.path.insert(0, _wa_os.path.dirname(_wa_os.path.abspath(__file__)))
 import io_util  # workarea: write_if_changed / selected
 
 ORG_LD = open(os.path.join(os.path.dirname(__file__), "org_entity.json"), encoding="utf-8").read().strip()
+_THEME = json.load(open(os.path.join(os.path.dirname(__file__), "theme.json"), encoding="utf-8"))
+THEME_EN = _THEME["theme_en"]   # 网站主题唯一事实源（§0.4）
+THEME_ZH = _THEME["theme_zh"]
 
 # Per-page substantive depth content (single source of truth). Loaded once at
 # import time; missing entries are tolerated so a newly added seed never breaks
@@ -425,7 +428,7 @@ def build_page(seed, all_seeds):
 {NAV}
 <section class="l1"><div class="container">
   <div class="crumb"><a href="index.html" data-zh="首页">Home</a> / <a href="supply-base.html" data-zh="供应基地">Products</a> / <span>{html.escape(en_t)}</span></div>
-  <div class="eyebrow" data-zh="大湾区 OEM 采购">Greater Bay Area OEM sourcing</div>
+  <div class="eyebrow" data-zh="{THEME_ZH} · 大湾区 OEM 代采">{THEME_EN} · GBA OEM sourcing</div>
   <h1 data-zh="{html.escape(zh_t)}">{html.escape(en_t)}</h1>
   <p class="lead" data-zh="{html.escape(zh_lede)}">{html.escape(en_lede)}</p>
   <p class="cn">{html.escape(zh_lede)}</p>

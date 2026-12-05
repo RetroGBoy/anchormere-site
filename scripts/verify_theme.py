@@ -103,5 +103,29 @@ if missing:
 else:
     ok("核心业务保留词全部保留: %s" % ", ".join(keep))
 
+# 5) 可见主题锚覆盖（门面页 + 长尾页 eyebrow；简报/法律/产品线页豁免）
+anchor_pages = [
+    f for f in pages
+    if os.path.basename(f) != "404.html" and not os.path.basename(f).startswith("news-")
+]
+# 简报页 / 产品线 / 法律 / 编辑标准页豁免：eyebrow 语义为区块名，非服务定位
+EXEMPT_EYEBROW = ("Sector insight", "Sourcing guide", "Event insight", "Market brief",
+                  "Compliance brief", "Cluster profile", "Product line", "Certifications",
+                  "Legal", "Editorial standards", "How this content",
+                  "OEM marketplace guide", "PCB &amp; PCBA supply chain", "public case references")
+def is_exempt(f):
+    c = open(f, encoding="utf-8", errors="ignore").read()
+    m = re.search(r'<div class="eyebrow"[^>]*>(.*?)</div>', c, re.S)
+    first_eb = re.sub(r"<[^>]+>", "", m.group(1)) if m else ""
+    return any(kw in first_eb for kw in EXEMPT_EYEBROW)
+required_anchor = [f for f in anchor_pages if not is_exempt(f)]
+missing_anchor = [f for f in required_anchor
+                  if theme["theme_en"] not in open(f, encoding="utf-8", errors="ignore").read()]
+if missing_anchor:
+    fail("可见主题锚缺失 %d 页: %s" % (len(missing_anchor), ", ".join(missing_anchor[:6])))
+else:
+    ok("可见主题锚覆盖 %d/%d 门面页与长尾页（简报/法律/产品线页豁免）"
+       % (len(required_anchor), len(required_anchor)))
+
 print("\n[theme] PASS=%d FAIL=%d" % (PASS, FAIL))
 sys.exit(1 if FAIL else 0)
