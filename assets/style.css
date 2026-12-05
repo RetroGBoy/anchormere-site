@@ -25,6 +25,14 @@
   /* —— 字号阶梯（clamp）—— */
   --fs-h1:clamp(28px,5vw,44px); --fs-h2:clamp(22px,3.5vw,30px);
   --fs-h3:clamp(18px,2.5vw,22px); --fs-body:16px; --fs-small:14px; --lh-body:1.65;
+  /* —— 辅助字号（DESIGN-SYSTEM v1.1）—— 密集信息场景，禁止写死像素 */
+  --fs-2xs:11px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px; --fs-lg:15px;
+  --fs-xl:18px; --fs-2xl:20px;
+  /* —— 间距令牌（DESIGN-SYSTEM v1.1）—— */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --sp-8:32px; --sp-10:40px; --sp-12:48px;
+  /* —— 圆角令牌（DESIGN-SYSTEM v1.1）—— */
+  --radius-sm:6px; --radius:8px; --radius-lg:10px; --radius-pill:999px; --radius-circle:50%;
 
   /* —— 语义别名（非旧色名，供深底/纯白/状态使用）—— */
   --white:#FFFFFF;          /* 卡片纯白底 */
@@ -48,9 +56,8 @@ img{max-width:100%;height:auto;display:block}
 
 /* ===== 全终端 UI 硬规范（FINAL）：移动优先 + 触控 + 信任条防溢出 =====
    层级靠字重/字号/留白/明度，不靠颜色；触控 44px 起、主按钮 48px、间距≥8px。 */
-h1{font-size:var(--fs-h1)}
-h2{font-size:var(--fs-h2)}
-h3{font-size:var(--fs-h3)}
+/* h1/h2/h3 固定阶梯见本节下方唯一生效定义（内页 34/24/17px）；
+   --fs-h1/h2/h3 clamp 令牌供首屏等响应式专用场景使用。 */
 section{padding:48px 0}
 @media(min-width:992px){section{padding:72px 0}}
 
@@ -66,24 +73,24 @@ section{padding:48px 0}
 /* 信任条：允许换行，杜绝窄屏溢出裁切；每项可收缩、不撑破容器 */
 .topbar{flex-wrap:wrap;gap:8px 12px}
 .topbar > *{min-width:0}
-@media(max-width:600px){.topbar{font-size:12px}.topbar > *{flex:1 1 45%}}
+@media(max-width:600px){.topbar{font-size:var(--fs-xs)}.topbar > *{flex:1 1 45%}}
 
 /* 吸顶信任条：统一节奏——每项等距、垂直居中、分隔点弱化，避免挤成一条「蚂蚁线」 */
 .topbar{position:sticky;top:0;z-index:60;background:var(--ink);color:var(--bg);
   display:flex;gap:26px;flex-wrap:wrap;justify-content:center;align-items:center;
-  padding:11px 20px;font-size:13px;line-height:1.5;border-bottom:2px solid var(--ink-soft)}
+  padding:11px 20px;font-size:var(--fs-sm);line-height:1.5;border-bottom:2px solid var(--ink-soft)}
 .topbar > span{opacity:.92;white-space:nowrap}
 .topbar b{color:var(--bg);font-weight:700}
 
 /* 主导航 */
 .mainnav{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:38px;z-index:55}
 .mainnav .container{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 20px}
-.brand{font-weight:800;font-size:18px;color:var(--ink);margin-right:auto;display:flex;align-items:baseline;gap:6px}
-.brand small{font-size:11px;color:var(--slate);font-weight:600}
-.subbrand{font-size:11px;color:var(--ink-soft);border:1px solid var(--ink-soft);border-radius:4px;padding:1px 6px}
-.mainnav a.nav{color:var(--ink);font-size:13.5px;padding:6px 9px;border-radius:6px}
+.brand{font-weight:800;font-size:var(--fs-xl);color:var(--ink);margin-right:auto;display:flex;align-items:baseline;gap:6px}
+.brand small{font-size:var(--fs-2xs);color:var(--slate);font-weight:600}
+.subbrand{font-size:var(--fs-2xs);color:var(--ink-soft);border:1px solid var(--ink-soft);border-radius:4px;padding:1px 6px}
+.mainnav a.nav{color:var(--ink);font-size:var(--fs-md);padding:6px 9px;border-radius:6px}
 .mainnav a.nav:hover{background:var(--surface)}
-.btn-quote{background:var(--accent);color:var(--cta-fg);font-weight:700;font-size:13.5px;padding:8px 16px;border-radius:6px}
+.btn-quote{background:var(--accent);color:var(--cta-fg);font-weight:700;font-size:var(--fs-md);padding:8px 16px;border-radius:6px}
 /* 导航内按钮同时带 .nav，需更高优先级覆盖 .mainnav a.nav 的墨蓝色 */
 .mainnav a.btn-quote{color:var(--cta-fg)}
 .btn-quote:hover{opacity:.9}
@@ -92,11 +99,11 @@ section{padding:48px 0}
    More 面板内仍是真实 <a href>，只是默认收起；原生 details 零 JS、可访问、
    爬虫可见，站内入链与关键词覆盖零损失。主项与 CTA 外露加权，非核心入口降权。 */
 .nav-more{position:relative}
-.nav-more>summary{list-style:none;cursor:pointer;color:var(--ink);font-size:13.5px;
+.nav-more>summary{list-style:none;cursor:pointer;color:var(--ink);font-size:var(--fs-md);
   padding:6px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:5px;
   white-space:nowrap;font-weight:600}
 .nav-more>summary::-webkit-details-marker{display:none}
-.nav-more>summary::after{content:"\25BE";font-size:11px;color:var(--slate);line-height:1}
+.nav-more>summary::after{content:"\25BE";font-size:var(--fs-2xs);color:var(--slate);line-height:1}
 .nav-more[open]>summary{background:var(--surface)}
 .nav-more>summary:hover{background:var(--surface)}
 .nav-more-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:70;
@@ -116,18 +123,18 @@ section{padding:48px 0}
 
 /* 区块 */
 section{padding:44px 0;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:8px}
+.eyebrow{font-size:var(--fs-xs);letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:8px}
 .dark .eyebrow,.hero .eyebrow{color:var(--bg)}
 h1{font-size:34px;font-weight:800;line-height:1.2}
 h2{font-size:24px;font-weight:800;margin-bottom:8px}
 h3{font-size:17px;font-weight:700;margin:14px 0 6px}
-.lead{color:var(--slate);font-size:15.5px;margin-bottom:18px;max-width:760px}
+.lead{color:var(--slate);font-size:var(--fs-body);margin-bottom:18px;max-width:760px}
 .value-num{color:var(--ink-soft);font-weight:800}
 
 /* Hero（dark） */
 .hero{background:var(--ink);color:var(--bg);text-align:center;padding:60px 0 50px}
-.hero h1{color:#fff;margin-bottom:14px}
-.hero p{color:var(--surface);max-width:680px;margin:0 auto 22px;font-size:16px}
+.hero h1{color:var(--white);margin-bottom:14px}
+.hero p{color:var(--surface);max-width:680px;margin:0 auto 22px;font-size:var(--fs-body)}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn-primary{background:var(--accent);color:var(--cta-fg);font-weight:700;padding:12px 26px;border-radius:8px}
 .btn-ghost{border:1px solid var(--ink-soft);color:var(--ink-soft);font-weight:700;padding:12px 26px;border-radius:8px}
@@ -139,29 +146,29 @@ h3{font-size:17px;font-weight:700;margin:14px 0 6px}
 @media(max-width:760px){.grid-3,.grid-2{grid-template-columns:1fr}}
 .card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px}
 .card h3{margin-top:0}
-.card p{color:var(--slate);font-size:14.5px}
+.card p{color:var(--slate);font-size:var(--fs-md)}
 
 /* 远程验厂替代方案 */
 .showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 @media(max-width:760px){.showcase{grid-template-columns:1fr}}
 .method{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:18px;border-left:4px solid var(--ink-soft)}
 .method h3{margin-top:0}
-.method p{color:var(--slate);font-size:14px}
+.method p{color:var(--slate);font-size:var(--fs-md)}
 /* 流程步骤 */
 .steps{counter-reset:step;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
 .step{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px;position:relative}
 .step::before{counter-increment:step;content:counter(step);position:absolute;top:-12px;left:16px;
-  background:var(--ink-soft);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
-.step h4{font-size:15px;margin:10px 0 4px}
-.step p{color:var(--slate);font-size:13px}
+  background:var(--ink-soft);color:var(--white);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:var(--fs-sm)}
+.step h4{font-size:var(--fs-lg);margin:10px 0 4px}
+.step p{color:var(--slate);font-size:var(--fs-sm)}
 /* 流程步骤两列布局 */
 .steps.cols2{grid-template-columns:repeat(2,1fr)}
 @media(max-width:760px){.steps.cols2{grid-template-columns:1fr}}
 /* 运营实景图卡 */
 .shot{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .shot .card-img{margin-bottom:0}
-.shot p{padding:12px 14px;margin:0;font-size:13.5px;color:var(--slate)}
+.shot p{padding:12px 14px;margin:0;font-size:var(--fs-md);color:var(--slate)}
 .shot p b{color:var(--ink);display:block;margin-bottom:3px}
 
 /* 信任三卡 */
@@ -171,7 +178,7 @@ h3{font-size:17px;font-weight:700;margin:14px 0 6px}
 /* FAQ */
 .faq-item{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:var(--white);overflow:hidden}
 .faq-q{padding:14px 18px;font-weight:700;cursor:pointer;background:var(--surface)}
-.faq-a{padding:14px 18px;color:var(--slate);font-size:14.5px;display:none}
+.faq-a{padding:14px 18px;color:var(--slate);font-size:var(--fs-md);display:none}
 .faq-item.open .faq-a{display:block}
 
 /* 表单 */
@@ -179,33 +186,33 @@ h3{font-size:17px;font-weight:700;margin:14px 0 6px}
 @media(max-width:760px){.form-grid{grid-template-columns:1fr}}
 .field{display:flex;flex-direction:column;gap:5px}
 .field.full{grid-column:1/-1}
-.field label{font-size:13px;color:var(--slate);font-weight:600}
-.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:14px;font-family:inherit;background:var(--white)}
+.field label{font-size:var(--fs-sm);color:var(--slate);font-weight:600}
+.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:7px;padding:10px 12px;font-size:var(--fs-md);font-family:inherit;background:var(--white)}
 .field textarea{min-height:90px}
-.submit{background:var(--accent);color:#fff;font-weight:700;border:none;padding:13px 28px;border-radius:8px;font-size:15px;cursor:pointer}
+.submit{background:var(--accent);color:var(--white);font-weight:700;border:none;padding:13px 28px;border-radius:8px;font-size:var(--fs-lg);cursor:pointer}
 
 /* 页脚 */
-footer{background:var(--ink);color:var(--surface);padding:36px 0 30px;font-size:13px}
+footer{background:var(--ink);color:var(--surface);padding:36px 0 30px;font-size:var(--fs-sm)}
 footer a{color:var(--bg)}
 footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 @media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
-footer h4{color:var(--bg);font-size:13px;margin-bottom:8px}
+footer h4{color:var(--bg);font-size:var(--fs-sm);margin-bottom:8px}
 footer ul{list-style:none}
 footer li{margin:5px 0}
 
 /* WhatsApp 浮窗 */
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--accent);color:#fff;
-  font-weight:700;padding:12px 18px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:14px}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--accent);color:var(--white);
+  font-weight:700;padding:12px 18px;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:var(--fs-md)}
 
 /* 面包屑 */
-.crumb{font-size:12.5px;color:var(--slate);margin-bottom:10px}
+.crumb{font-size:var(--fs-sm);color:var(--slate);margin-bottom:10px}
 .crumb a{color:var(--slate)}
-.spec-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--white)}
+.spec-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:var(--fs-md);background:var(--white)}
 .spec-table th,.spec-table td{border:1px solid var(--line);padding:9px 12px;text-align:left}
 .spec-table th{background:var(--surface)}
 
 /* ===== 中英双语副标 ===== */
-.cn{font-size:13.5px;color:var(--slate);font-weight:600;margin:2px 0 10px;letter-spacing:.5px}
+.cn{font-size:var(--fs-md);color:var(--slate);font-weight:600;margin:2px 0 10px;letter-spacing:.5px}
 .dark .cn,.hero .cn{color:var(--surface)}
 /* 纯英文市场：英文模式隐藏中文注解行；中文模式主标题已译为汉字且 lang.js 会处理，同样隐藏 */
 .cn{display:none}
@@ -223,10 +230,10 @@ footer li{margin:5px 0}
 .hero.hero-bg{background:linear-gradient(rgba(22,40,60,.87),rgba(22,40,60,.92)),url("img/port-containers.webp") center/cover no-repeat}
 
 /* ===== 语言切换器（按访问区域自动提示，手动可切换） ===== */
-.lang-switch{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:13px;color:var(--slate);user-select:none;white-space:nowrap}
-.lang-switch button{background:none;border:1px solid var(--line);color:var(--slate);font-family:inherit;font-size:12.5px;padding:4px 9px;border-radius:6px;cursor:pointer;line-height:1;transition:.15s}
+.lang-switch{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:var(--fs-sm);color:var(--slate);user-select:none;white-space:nowrap}
+.lang-switch button{background:none;border:1px solid var(--line);color:var(--slate);font-family:inherit;font-size:var(--fs-sm);padding:4px 9px;border-radius:6px;cursor:pointer;line-height:1;transition:.15s}
 .lang-switch button:hover{border-color:var(--ink-soft);color:var(--ink)}
-.lang-switch button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lang-switch button.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
 .lang-switch .sep{opacity:.4}
 /* 手机端语言切换跟随导航流，不再独占整行（原 width:100% 多占 ~52px 首屏）。
    桌面端 margin-left:auto 靠右；窄屏下自然换行到导航末行，靠左紧凑排布。 */
@@ -246,26 +253,26 @@ footer li{margin:5px 0}
 /* 跨平台关联检索词（LSI / 长尾词云） */
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .tag{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
-  background:var(--surface);color:var(--slate);font-size:13.5px;line-height:1.3;transition:.15s}
+  background:var(--surface);color:var(--slate);font-size:var(--fs-md);line-height:1.3;transition:.15s}
 .tag:hover{border-color:var(--ink-soft);color:var(--ink);transform:translateY(-1px)}
-.rel-note{margin-top:14px;color:var(--slate);font-size:14px;opacity:.9}
+.rel-note{margin-top:14px;color:var(--slate);font-size:var(--fs-md);opacity:.9}
 .rel-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px}
-.rel-topic{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;transition:border-color .15s,box-shadow .15s}
+.rel-topic{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--fs-lg);line-height:1.3;transition:border-color .15s,box-shadow .15s}
 .rel-topic:hover{border-color:var(--ink-soft);box-shadow:0 2px 10px rgba(22,40,60,.08)}
 
 /* 案例分享 · 头部品牌/型号参考（专有名词锚点） */
 .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
 @media(max-width:760px){.cases{grid-template-columns:1fr}}
 .cases .card{padding:18px}
-.cases .card .brand{font-weight:700;color:var(--ink);margin-bottom:6px;font-size:15px}
-.cases .card p{color:var(--slate);font-size:14px;margin:0}
+.cases .card .brand{font-weight:700;color:var(--ink);margin-bottom:6px;font-size:var(--fs-lg)}
+.cases .card p{color:var(--slate);font-size:var(--fs-md);margin:0}
 
 /* 资讯归档分页器 */
-.pager{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:14px}
+.pager{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;font-size:var(--fs-md)}
 .pager .pg{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--surface)}
 .pager .pg:hover{border-color:var(--ink-soft);color:var(--ink)}
 .pager .pg-cur{font-weight:600;color:var(--slate)}
-.pager .pg-disabled{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;color:#bbb;background:#fafafa}
+.pager .pg-disabled{display:inline-block;padding:7px 14px;border:1px solid var(--line);border-radius:8px;color:var(--line);background:var(--bg)}
 
 /* ============================================================
    多终端 / 多分辨率适配层（2026-11-16，全站 165 页）
@@ -305,7 +312,8 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
   .nav-more-panel{position:static;box-shadow:none;min-width:0;
     width:100%;max-width:100%;margin-top:6px;
     border:1px solid var(--line)}
-  /* iOS / iPad Safari：输入框 ≥16px，避免聚焦时自动放大整个视口 */
+  /* iOS / iPad Safari：输入框 ≥16px，避免聚焦时自动放大整个视口。
+     此处保留 16px 字面量（不令牌化），供 verify_seo 闸门直接校验这条功能硬要求。 */
   .field input,.field textarea,.field select{font-size:16px}
   /* 平板下 3~5 列网格过挤 */
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -326,7 +334,7 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
   .steps,.steps.cols2{grid-template-columns:1fr}
   .hero{padding:36px 0 32px}
   .page-banner img{height:180px}
-  .wa-float{right:12px;bottom:12px;padding:11px 16px;font-size:13.5px}
+  .wa-float{right:12px;bottom:12px;padding:11px 16px;font-size:var(--fs-md)}
   /* 表格列内长文本可换行，避免 min-content 撑破 320px */
   .spec-table{table-layout:fixed}
 }
@@ -339,7 +347,7 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
   .topbar{flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;
     width:100%;max-width:100vw;box-sizing:border-box;overflow-x:auto;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
-    gap:16px;padding:9px 14px;font-size:12px}
+    gap:16px;padding:9px 14px;font-size:var(--fs-xs)}
   .topbar::-webkit-scrollbar{display:none}
   .topbar > *{flex:0 0 auto;min-width:0;white-space:nowrap;text-align:left}
   /* 主导航：与信任条同构——单行横向滚动。此前 flex-wrap 会按语言把菜单折成
@@ -356,15 +364,15 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
   .container{padding:0 14px}
   h1{font-size:28px} h2{font-size:21px}
   .hero h1{font-size:28px}
-  .lead,.hero p{font-size:15px}
+  .lead,.hero p{font-size:var(--fs-lg)}
   .card,.method,.step,.ask,.plain{padding:16px}
   footer .cols{grid-template-columns:1fr}
   .page-banner img{height:150px}
   .card-img{height:120px}
-  .crumb{font-size:12px}
+  .crumb{font-size:var(--fs-xs)}
   /* WhatsApp 悬浮入口：压缩为圆形图标，固定在右下角。相比原先的大胶囊，
      首屏数字条末格(1:1)不再被文字按钮遮挡；触达面积仍 ≥44px。
-     用 a.wa-float 提高特异性，覆盖首页 home-v2.css 后置加载的 font-size:14px。 */
+     用 a.wa-float 提高特异性，覆盖首页 home-v2.css 后置加载的 font-size:var(--fs-md)。 */
   a.wa-float{right:12px;bottom:12px;
     width:50px;height:50px;padding:0;border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;
