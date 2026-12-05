@@ -512,3 +512,86 @@ viewport、首页专用样式零污染等规则。
 ## 14. 一句话总结
 
 **按板块声明改动 → 依赖闭包定范围 → 内容相同不写盘 → 只校验脏模块 → 状态写回仓库 → 换模型照章接手。** 全站页面不再因为改一个词而整体重跑；没有问题的板块永远保持原样。
+
+---
+
+## 15. 专业性内容的技术规范（2026-12-05）
+
+用户要求：**凡涉及技术型 / 专业型的内容改动，都要抽象成规则纳入本开发说明**，供换模型、换会话后照章执行，而不是每次重新判断。以下是把近期几轮专业型改动提炼后的固化规范。
+
+### 15.1 专业术语规范（中英对照，强制）
+
+涉及工艺、质量、贸易的名词，**一律用行业标准术语的中英对照**，禁止口语化自造说法。写内容前先对照本表：
+
+| 中文 | 英文（标准写法） | 使用场景 |
+|---|---|---|
+| 单点责任 | Single Point of Accountability | 具名工程师端到端负责 |
+| 专属项目工程师 | Dedicated Project Engineer | 对接人 |
+| 金样 / 签样 | Golden Sample (sign-off) | 冻结规格的确认样 |
+| 首件检验 | First Article Inspection (FAI) | 量产前首件 |
+| 抽样检验 | AQL sampling (ISO 2859 / ANSI Z1.4, Level II 2.5) | 质量判定标准 |
+| 来料/首件/过程/终检 | IQC / FAI / IPQC / FQC | 检验节点 |
+| 可制造性/可测试性设计 | DFM / DFT | 报价前设计评审 |
+| 应本分析 / 同规格比价 | Should-cost analysis / like-for-like quotation | 寻源比价 |
+| 拼箱集运 | LCL Consolidation | 多 SKU 合货 |
+| 贸易条款 | Incoterms 2020 (FOB / CIF / DDP…) | 报价与 PO |
+| 服务时效 | SLA (Service Level) | 流程时效 |
+| 出口单证包 | Commercial Invoice / Packing List / B/L / Certificate of Origin | 出运交付 |
+| 注塑缺陷 | draft angle / wall thickness / sink mark | 塑胶壳结构 |
+| CNC 工艺 | tolerance fit / tool path / surface finishing | 结构件 |
+
+规则：术语出现在正文与 `data-zh` 中文态两处；Schema 用 `knowsAbout` 收录同类专业领域，强化实体识别（GEO）。
+
+### 15.2 无客户案例时的"能力证据"叙事规范
+
+新领域 / 无真实案例时，**只用正向能力内容建立信任，禁止以自曝方式表述**（血泪教训：曾用"不展示客户名单""没有案例"等声明，被用户判定为自曝弱点并要求全部回滚）。
+
+- ✅ 允许：讲"您拿到什么交付物、谁负责、质量怎么控、风险怎么兜"，让买家自己形成判断。
+- ❌ 禁止：任何"我们没案例 / 不展示名单 / 无法验证 / no client list"字眼。
+- 落地载体固定为四类：**交付物矩阵**（Deliverable Matrix）、**过程 SLA 表**、**检验报告字段结构**、**买家保护 / 风险控制机制**。
+- 每轮相关改动后必须跑自曝词全站扫描，命中数必须为 0。
+
+### 15.3 身份层（L2）建设规范
+
+专业性 = 术语层（L1）+ 身份层（L2）+ 第三方层（L3）。身份层的可信信号来源**只允许**：
+
+1. 运营主体实体（公司名、注册地）—— 如 `深圳森亚实业有限公司`。
+2. 真实团队构成：专业线 + 本领域经验年限（如 SMT 工艺 / PCBA 设计研发 / 塑胶壳与 CNC，15+ 年）。
+3. `Organization` Schema 的 `knowsAbout` 补专业领域。
+
+红线：**不编造人名、人数、照片、案例**；用户未提供的身份数据一律留空待确认，不得自行填充。
+
+### 15.4 内容来源边界规范（防张冠李戴）
+
+资料库中存在多套品牌资产（如 Baysmith / 湾匠 的 12,000㎡、±0.05mm、Recent Programs 等）。这些数字**属于另一品牌，默认不得混入本站**。只有在用户明确确认"同样适用于 Anchormere"后才可提炼使用。引用资料库内容前先确认归属品牌。
+
+### 15.5 社媒 / 站外内容规范
+
+- 平台分工：LinkedIn（主，个人号为主、公司页为辅）、YouTube（能力证据库）、微信视频号（国内）、WhatsApp（转化承接，已存在）。
+- 内容三支柱：教育型 50% / 证据型 30% / 观点型 20%。
+- 所有站外文案同样受 15.1 术语规范、15.2 自曝禁令、15.4 来源边界约束。
+- 社媒主页 URL 必须用户注册/确认后才写入 `sameAs`，不得预设不存在的账号。
+
+### 15.6 专业型改动的落地检查表（每次必跑）
+
+内容型改动（尤其能力/身份/社媒）提交前逐项确认：
+
+```bash
+# 1) 自曝词全站 = 0
+grep -oiE '客户名单|没有案例|无案例|不展示|无法验证|no client list|no case' *.html | wc -l
+# 2) Product/Offer schema = 0
+grep -oE '"@type"[[:space:]]*:[[:space:]]*"(Product|Offer)"' *.html | wc -l
+# 3) JSON-LD 全部可解析（脚本）
+# 4) tracking/CTA/表单/导航保留
+grep -l 'consent.js' *.html | wc -l
+grep -o 'href="/contact"' *.html | wc -l
+# 5) 多端无横向溢出（375/768/1440 实测）
+```
+
+### 15.7 部署与真相源（重申，专业型改动同样适用）
+
+- 线上渲染 HTML = GitHub 仓库文件 + Cloudflare 部署时自动注入的 beacon；**改动基于仓库真相源，不把 beacon 写回仓库**。
+- 本地工作区可能是旧版，**一律用 GitHub Git Data API `base_tree` 单 commit 只提交目标文件**，不覆盖线上其他内容。
+- CHANGELOG 顶部追加本轮说明 + `VERIFY:` 清单。
+- Protected 文件（见第 5 节）非显式授权不动；GA4 / Consent / CTA / 表单 / 导航 / sitemap / Gmail 一律不碰。
+
