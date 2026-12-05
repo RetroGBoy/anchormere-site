@@ -1,3 +1,17 @@
+## 2026-12-05｜交付物证据模块：用能力内容承接采购决策（主题：中国供应链合作服务商）
+- 需求：以正向能力内容支撑采购说服力，措辞不含任何自曝式表述。
+- index.html：首屏新增「买家三问」（谁负责/质量怎么控/条款单证），每题给出对应交付物；auto-fit 响应式。
+- about.html：新增 Service + ItemList schema；新增「能力档案：报价背后的能力看得见」（团队/网络/体系三卡 + 核验方式内链）。
+- capabilities.html：新增 Service + ItemList schema；新增「每项能力对应您拿到手的东西」交付物清单表（四项服务 × 过程节点 × 交付物）。
+- china-sourcing-agent.html：新增「采购代理靠什么保护您的订单」机制表（询价/准入/生产/质检/付款五环节）。
+- process.html：新增「每一步的交付物、责任人与时效」表（6 步四列）。
+- quality.html：新增「验货报告包含哪些字段」表（9 字段）。
+- 红线核验：自曝词全站=0；Product/Offer schema=0；JSON-LD 全有效（3/4/4/7/2/2）；consent/CTA/WhatsApp 全部保留。
+- 未动：GA4/Consent/tracking、CTA 路径与文案、询盘表单、导航、sitemap、新闻生成流程、Gmail。
+- 基于 GitHub 仓库真相源改动（线上=仓库+CF 注入 beacon），未将 beacon 写回仓库。
+
+VERIFY: index.html about.html capabilities.html china-sourcing-agent.html process.html quality.html
+
 ## 2026-12-03｜获取报价按钮字体色 纯白→米白（仅视觉微调）
 - 需求：仅调整「获取报价」按钮字体颜色，其他内容不变。用户选定米白 #FFF4E5。
 - 令牌：style.css :root 新增 --cta-fg:#FFF4E5（火红底 4.71:1，达 WCAG AA）。
