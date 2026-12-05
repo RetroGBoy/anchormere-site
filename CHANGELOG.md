@@ -1,17 +1,3 @@
-## 2026-12-05｜无案例信任建设：能力可核验+过程可追责+风险可逆转（主题：中国供应链合作服务商）
-- 需求：新开拓业务领域无真实案例证据，禁止编造客户/案例/费率/背书；用能力证据替代案例证据建立信任。
-- index.html：首屏 hero-stats 后新增「三支点证据条」（①找得到对的产能 ②控得住过程 ③兜得住风险），深底 var(--white)/var(--surface) 文字；grid auto-fit minmax(210px,1fr) 自动换行，无新增媒体查询；附「不展示无法验证的客户名单」说明。
-- about.html：新增 Service + ItemList schema（@id #supply-chain-service / #service-lines，item 用 Thing，provider 引用 organization @id）；新增「能力档案：不靠名单靠可核验能力」section（三卡+内链 process/quality）。
-- capabilities.html：同样新增 Service+ItemList schema；新增「三项能力三项可核验证据」section（寻源可审核/交付可留痕/质量可按AQL核验）+ 认证范围诚实声明。
-- china-sourcing-agent.html：案例段落新增「为什么这里没有一份客户名单」坦诚声明（blockquote）；原有公开报道案例与 rel-note 免责保留。
-- process.html：spec-table 后新增「每一步的交付物、责任人与时效」表（6 步四列）+ 说明「流程承诺非客户案例」。
-- quality.html：新增「验货报告字段示意（模板，非真实客户数据）」表（9 字段）+ 免责说明；示例图明确标注场景示意非实拍。
-- 红线核验：6 页 Product/Offer schema=0；consent.js/CTA(href=/contact)/WhatsApp 全部保留；JSON-LD 全有效（index3/about4/capabilities4/sourcing7/process2/quality2）；标签平衡通过。
-- 未动：GA4/Consent/tracking 脚本、CTA 路径与文案、询盘表单、导航、sitemap、新闻生成流程、Gmail 邮箱；未编造任何客户/案例/费率/背书。
-- 基于 GitHub 仓库真相源（线上=仓库+CF 自动注入 beacon）改动，未将 beacon 写回仓库。
-
-VERIFY: index.html about.html capabilities.html china-sourcing-agent.html process.html quality.html
-
 ## 2026-12-03｜获取报价按钮字体色 纯白→米白（仅视觉微调）
 - 需求：仅调整「获取报价」按钮字体颜色，其他内容不变。用户选定米白 #FFF4E5。
 - 令牌：style.css :root 新增 --cta-fg:#FFF4E5（火红底 4.71:1，达 WCAG AA）。
