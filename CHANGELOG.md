@@ -1,3 +1,17 @@
+## 2026-12-05｜专业术语与营销表达升级（承接交付物证据模块）
+- 需求：涉及专业名词改用行业标准中英术语；提升内容营销水准。
+- index.html：买家三问升级为「采购决策三问」——单点责任 (Single Point of Accountability)、质量保障 (Quality Assurance)、贸易合规 (Trade Compliance)；引入 Dedicated Project Engineer、Golden Sample、AQL (ISO 2859 / ANSI Z1.4 Level II 2.5)、IQC/FAI/IPQC/FQC、Incoterms 2020、Commercial Invoice / Packing List / B/L / Certificate of Origin。
+- about.html：「运营能力」(Operational Capability)——行业纵深 (Industry Tenure)、产业带覆盖 (Cluster Coverage)、文件化质量体系 (Documented QMS)；补 NPI / DFM、Audit & Credential Verification。
+- capabilities.html：「交付物矩阵」(Deliverable Matrix)——四条服务线配 Should-cost Analysis、Vendor Qualification File、DFM report、Golden Sample、FAI、Frozen Spec、Packing List / Commercial Invoice / CO；ISO 17025 第三方检测限定。
+- china-sourcing-agent.html：「五道风险控制」(Five Risk Controls)——RFQ / Vendor Qualification / Production / QA & QC / Payment，补 Dual-sourcing、配置漂移、资金风险、设计 IP 保护。
+- process.html：「流程、交付物、责任人与时效 (SLA)」——六阶段明确 Deliverable / Owner / SLA，统一 Dedicated Project Engineer、Incoterms 2020、IPQC/FQC 术语。
+- quality.html：「一份检验报告的构成」(Anatomy of an Inspection Report)——九字段改用 QMS、ISO 2859 / ANSI Z1.4、IQC/FAI/IPQC/FQC、CR/MAJ/MIN、Concession、ISO 17025 术语。
+- 红线核验：自曝词全站=0；Product/Offer schema=0；JSON-LD 全有效（3/4/4/7/2/2）；consent/CTA/WhatsApp 全部保留。
+- 未动：GA4/Consent/tracking、CTA 路径与文案、询盘表单、导航、sitemap、新闻流程、Gmail；未编造任何客户/案例/费率/背书。
+- 基于 GitHub 仓库真相源改动，未将 CF beacon 写回仓库。
+
+VERIFY: index.html about.html capabilities.html china-sourcing-agent.html process.html quality.html
+
 ## 2026-12-05｜交付物证据模块：用能力内容承接采购决策（主题：中国供应链合作服务商）
 - 需求：以正向能力内容支撑采购说服力，措辞不含任何自曝式表述。
 - index.html：首屏新增「买家三问」（谁负责/质量怎么控/条款单证），每题给出对应交付物；auto-fit 响应式。
