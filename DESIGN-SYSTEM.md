@@ -153,7 +153,7 @@ python3 scripts/workarea.py handoff                # 打印交接状态
 
 # 第三章 HTML 开发规范（强制）
 
-1. **导航**：由 `scripts/nav_source.json` + `inject_nav.py` 统一注入，禁止手写；5 项一级 + More 折叠 + CTA。
+1. **导航**：由 `scripts/nav_source.json` + `inject_nav.py` 统一注入，禁止手写；v2.0 起一级导航为**核心业务服务优先**（Home + Sourcing/OEM/ODM/Consolidation + More 折叠品类 + CTA），品类页入 More 但保持真实入链。
 2. **双语**：所有可见文本须有 `data-zh` 中文对应（现有 20,201 处覆盖 218 页）；新增文本必须同步 `data-zh`。
 3. **结构**：`nav` > `header.hero`（首页）或 `.page-banner`（内页）> `section.l1/.l2` 交替 > `footer`；所有内容包在 `.container` 内。
 4. **可访问性**：图片有 alt、按钮有可访问名、表单有 label、语义标签优先。
@@ -371,6 +371,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.2.1 | 2026-12-05 | 第三章导航规则更新为 v2.0 服务优先（代采/OEM/ODM/集采拼柜一级，品类入 More），对应 `nav_source.json` v2.0 全站注入。 |
 | v1.2 | 2026-12-05 | 新增 §0.3 模型无关执行契约（换模型/换开发者照跑）；新增 §4.6 硬件适配参数强制契约（head 元信息 + CSS 硬件规则 + 多形态验收矩阵）；四闸门新增 `verify_device.py`（22 项）；新增 `device_meta.json` 唯一事实源与 `inject_device_meta.py` 幂等注入器；SEO 闸门 4i 内含硬件参数最小闭环。218 页全站注入，四闸门全绿。 |
 | v1.1 | 2026-12-05 | 新增辅助字号令牌 7 个、间距令牌 10 个、圆角令牌 5 个（4.3/4.4 节），为 P1 令牌化整改提供依据；迁移须视觉等价。 |
 | v1.0 | 2026-12-04 | 首次成文：技术路线、构建验证、HTML/CSS/JS、内容诚信、SEO/GEO、部署缓存、维护流程，全部标注强制性；整合配色规范 v1.0 与 UI 规范 v1.0。 |
