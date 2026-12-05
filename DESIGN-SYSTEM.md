@@ -1,8 +1,8 @@
 # Anchormere 网站开发与维护技术规范（强制）
 
-**版本**：v1.2　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
+**版本**：v1.3　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
 **地位**：本文件是 Anchormere 网站的**最高技术契约**。与既往任何口头约定、旧文档冲突时，以本文件为准。
-**配套**：`COLOR-TOKENS.md`（色值唯一事实源）、`scripts/device_meta.json`（硬件参数唯一事实源）、`scripts/verify_device.py`（硬件闸门）、`scripts/verify_responsive.py`（多形态实测）
+**配套**：`COLOR-TOKENS.md`（色值唯一事实源）、`scripts/device_meta.json`（硬件参数唯一事实源）、`scripts/nav_source.json`（导航唯一源）、`scripts/verify_device.py`（硬件闸门）、`scripts/verify_copy.py`（内容垂直化闸门）、`scripts/verify_responsive.py`（多形态实测）
 
 ---
 
@@ -24,8 +24,10 @@
 - [ ] 字号只用字号阶梯令牌，禁止新造像素值
 - [ ] 布局只用约定断点与网格，禁止新造断点
 - [ ] 硬件参数只从 `scripts/device_meta.json` 派生，由 `inject_device_meta.py` 注入，禁止手写
+- [ ] 导航只从 `scripts/nav_source.json` 派生，服务优先（代采/OEM/ODM/集采拼柜），品类入 More
+- [ ] 新增文案聚焦核心业务，含业务定位锚，禁用业绩暗示 / 品类当主业 / 促销语气
 - [ ] 新增内容复用现有组件类，不另起一套
-- [ ] 改完跑四闸门（硬件 / SEO / 响应式 / 对比度）全绿
+- [ ] 改完跑五闸门（内容 / 硬件 / SEO / 响应式 / 对比度）全绿
 - [ ] 约定如需变更，已先改本文件并升版本
 
 ## 0.3 模型无关执行契约（换模型 / 换开发者必须遵守）
@@ -121,10 +123,11 @@ python3 scripts/workarea.py handoff                # 打印交接状态
 - `modules.json` 是模块划分唯一事实源；`module_state.json`（纳入 git）跨机器继承基线。
 - 提交后基线落后正好 1 个 commit 属正常，不得据此判定异常。
 
-## 2.2 四验证闸门（全部必过）
+## 2.2 五验证闸门（全部必过）
 
 | 闸门 | 命令 | 基线（必须达到） |
 |---|---|---|
+| 内容垂直化 | `python3 scripts/verify_copy.py` | PASS=4 / FAIL=0（导航服务优先 + 定位锚 + 禁用措辞 + 服务页） |
 | 硬件适配 | `python3 scripts/verify_device.py` | PASS=22 / FAIL=0（218 页 head + CSS 硬件规则） |
 | SEO | `python3 scripts/verify_seo.py --gate` | PASS=54 / WARN=0 / FAIL=0（已内含硬件参数最小闭环） |
 | 响应式 | `python3 scripts/verify_responsive.py`（全量）/ `--quick` | 全量 208/208；quick 32/32 |
@@ -314,6 +317,43 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 3. **B2B 定位**：面向海外采购商/品牌方/贸易商，代采/OEM/ODM/批量集采拼柜；文案主角是买家痛点，硬数字做证据。
 4. **真实素材优先**：客户案例、产品页须基于业务方提供的真实素材；素材不足时如实标注，不得虚构。
 
+## 6.1 核心业务定义（唯一事实源，v1.3）
+
+**核心业务 = 面向海外采购商 / 品牌商 / 贸易商的：代采寻源（Sourcing）· OEM 代工 · ODM 开发 · 批量采购 · 多 SKU 集采拼柜（Consolidation）。**
+
+- 交付形态：一名具名工程师端到端负责，从寻源、报价、签样、生产、质检到拼柜出运。
+- 硬数字证据：48h 书面报价、500 pcs MOQ、9 座产业带城市、1:1 具名工程师。
+- 文案主角：买家痛点与可核验做法；品类是交付对象，**服务与责任**才是主体。
+
+## 6.2 导航服务优先（全站强制）
+
+- 一级导航由 `scripts/nav_source.json`（v2.0 起）定义：**Home + 四项核心业务服务（Sourcing / OEM / ODM / Consolidation）+ More + CTA**。
+- 品类页一律入 More，保持真实 `<a href>` 入链——关键词覆盖与孤儿页检测零损失。
+- **禁止**把品类页放回一级、禁止手写导航、禁止绕过 `inject_nav.py`。
+- 生成器（longtail / briefings / news）内嵌旧导航属历史包袱，**CI 的 Normalize 阶段由 `inject_nav.py` 全站兜底**；任何本地直接跑生成器的场景，必须随后手动跑一次 `inject_nav.py`。
+
+## 6.3 全站文案垂直化规则
+
+| 规则 | 要求 |
+|---|---|
+| 业务定位锚 | 每个核心静态页须含至少一个定位词（one engineer / accountable / sourcing partner / named engineer / 代采 / 集采 / 联合制造 / 端到端） |
+| 首屏聚焦 | hero / H1 / lead 须指向核心业务服务或买家痛点，不得把单一品类当主业 |
+| 禁用措辞 | ❌ 业绩暗示（category best-seller / #1 manufacturer）、❌ 品类当主业（we lead in data-center hardware）、❌ 促销语气（shop now / 下单立减）、❌ 未经证实的"世界领先" |
+| 转化钩子 | 服务页 / 长尾页保留 48h quote / 500 MOQ 钩子，与核心业务一致 |
+| 长尾页 | 品类关键词覆盖照常（SEO 资产），但须挂回核心业务定位与 CTA，不做成孤立产品目录 |
+
+> 新闻页（142 页，scheduled 自动生成）属外部资讯聚合，非业务介绍文案，不纳入定位锚检查；其原文权威性与来源锁定见 4h。
+
+## 6.4 内容垂直化闸门（`scripts/verify_copy.py`，v1.3 新增）
+
+四项全站静态不变量，换模型 / CI 均可零依赖自检：
+1. **导航服务优先**：218 页 NAV 块均含四项核心业务 href；
+2. **定位锚覆盖**：核心静态页（排除 legal/404/编辑标准页）均含业务定位词；
+3. **禁用措辞清零**：业绩暗示 / 品类当主业 / 促销语气全站 0 命中；
+4. **服务页可达**：四类服务落点文件存在。
+
+基线：PASS=4 / FAIL=0。失败时改 `nav_source.json` 或页面文案后，跑 `inject_nav.py` 重注入再复验。
+
 ---
 
 # 第七章 SEO / GEO 规范（强制）
@@ -339,9 +379,9 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 ## 9.1 每次维护的标准动作
 
-1. **读规范**：本文件 + `COLOR-TOKENS.md` + `scripts/device_meta.json`。
+1. **读规范**：本文件 + `COLOR-TOKENS.md` + `scripts/device_meta.json` + `scripts/nav_source.json`。
 2. **走工作流**：`workarea.py plan → apply → verify`。
-3. **跑四闸门**：硬件 / SEO / 响应式 / 对比度全绿。
+3. **跑五闸门**：内容 / 硬件 / SEO / 响应式 / 对比度全绿。
 4. **截图复验**：涉及 UI 改动须桌面 + 移动 + 中英多端截图。
 5. **提交推送**：验证全绿方可提交；推送失败按第八章诊断。
 6. **写交付记录**：`anchormere-audit/上线交付记录.md` 追加本轮记录（改动/验证/提交号）。
@@ -350,8 +390,8 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 任何色值、字号、断点、结构、组件约定的变更：
 1. 先改本规范对应章节 + 升版本号 + 写变更日志；
-2. 同步代码与配套文档；硬件参数还须先改 `scripts/device_meta.json` 并跑 `inject_device_meta.py`；
-3. 跑四闸门全量验证；
+2. 同步代码与配套文档；硬件参数还须先改 `scripts/device_meta.json` 并跑 `inject_device_meta.py`；导航变更须改 `scripts/nav_source.json` 并跑 `inject_nav.py`；
+3. 跑五闸门全量验证；
 4. 更新 `module_state.json` 基线（`workarea.py init`）。
 
 ## 9.3 禁止事项（红线）
@@ -360,6 +400,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 - ❌ 硬编码 HEX / 新造字号 / 新造断点
 - ❌ 手写导航 / 绕过双语 data-zh
 - ❌ 逐页手写硬件 meta / 绕过 `inject_device_meta.py`
+- ❌ 品类页放回一级导航 / 文案偏离核心业务 / 业绩暗示或促销语气
 - ❌ 编造案例 / 虚假背书
 - ❌ 闸门不绿仍提交
 - ❌ token 写入仓库
@@ -371,6 +412,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.3 | 2026-12-05 | 新增第六章 6.1–6.4「全站内容垂直化强制契约」：核心业务唯一定义、导航服务优先、全站文案垂直规则、禁用措辞、定位锚；新增 `verify_copy.py` 闸门（4 项）并纳入五闸门；0.2 清单与 2.2 闸门表更新为五闸门。全站导航 v2.0 已注入 218 页。 |
 | v1.2.1 | 2026-12-05 | 第三章导航规则更新为 v2.0 服务优先（代采/OEM/ODM/集采拼柜一级，品类入 More），对应 `nav_source.json` v2.0 全站注入。 |
 | v1.2 | 2026-12-05 | 新增 §0.3 模型无关执行契约（换模型/换开发者照跑）；新增 §4.6 硬件适配参数强制契约（head 元信息 + CSS 硬件规则 + 多形态验收矩阵）；四闸门新增 `verify_device.py`（22 项）；新增 `device_meta.json` 唯一事实源与 `inject_device_meta.py` 幂等注入器；SEO 闸门 4i 内含硬件参数最小闭环。218 页全站注入，四闸门全绿。 |
 | v1.1 | 2026-12-05 | 新增辅助字号令牌 7 个、间距令牌 10 个、圆角令牌 5 个（4.3/4.4 节），为 P1 令牌化整改提供依据；迁移须视觉等价。 |
