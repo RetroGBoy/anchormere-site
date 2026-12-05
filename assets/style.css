@@ -1,7 +1,8 @@
 /* ===== Anchormere 全站统一设计系统（唯一来源） =====
-   🔴 强制契约：仓库根目录 DESIGN-SYSTEM.md《网站开发与维护技术规范》v1.0
+   🔴 强制契约：仓库根目录 DESIGN-SYSTEM.md《网站开发与维护技术规范》v1.2
       任何开发/修改/维护前必须完整阅读并逐条对照（改前必读）。
-      色号唯一事实源：COLOR-TOKENS.md（v1.0）；UI 细则见同规范第 0/4 章。
+      色号唯一事实源：COLOR-TOKENS.md（v1.0）；硬件参数唯一源：scripts/device_meta.json。
+      UI 细则见同规范第 0/4/4.6 章。
    单一色相阶梯：冷墨蓝 212°；唯一强调色：火红 12°（仅 CTA/关键动作，<5%）。
    层级由字重/字号/留白/明度承担，不由颜色承担。
    禁止：硬编码 HEX / 自造像素字号 / 新造断点 / 绕过双语 data-zh / 编造案例。 */
@@ -395,4 +396,28 @@ footer a, .pager a{overflow-wrap:anywhere;word-break:break-word}
   .nav-more-panel a.nav{display:flex;align-items:center}
   .lang-switch button{padding:8px 14px}
   .wa-float{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* ===== 7) 多形态硬件适配（DESIGN-SYSTEM v1.2 §4.6 强制）=====
+   宽度断点管不到的硬件层：浏览器 chrome 配色、系统深色反色、移动地址栏
+   高度变化、刘海/手势条安全区、触屏粘滞 hover、横屏矮屏。
+   任何改动须先改规范 §4.6，禁止在此新增未约定参数。 */
+:root{color-scheme:light}
+html{min-height:100%}
+body{min-height:100vh;min-height:100dvh}
+a,button,summary,input,select,textarea,.tag,.pager .pg,.mainnav a.nav{touch-action:manipulation}
+a,button,summary,.mainnav a.nav,.btn-primary,.btn-quote,.wa-float,.pager .pg,
+.tag,.rel-topic{-webkit-tap-highlight-color:transparent}
+@supports(padding:max(0px)){
+  body .wa-float{bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(hover:hover) and (pointer:fine){
+  .btn-primary:hover,.btn-quote:hover{filter:brightness(.96)}
+}
+@media(pointer:coarse){
+  .tag:hover,.rel-topic:hover{transform:none}
+}
+@media(orientation:landscape) and (max-height:500px){
+  section{padding:24px 0}
+  .hero{padding:32px 0}
 }

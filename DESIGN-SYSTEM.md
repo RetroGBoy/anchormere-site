@@ -1,8 +1,8 @@
 # Anchormere 网站开发与维护技术规范（强制）
 
-**版本**：v1.1　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
+**版本**：v1.2　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
 **地位**：本文件是 Anchormere 网站的**最高技术契约**。与既往任何口头约定、旧文档冲突时，以本文件为准。
-**配套**：`网站配色规范-色号约定.md`（色值唯一事实源）、`网站结构与视觉规范-维护必读.md`（UI 细则）
+**配套**：`COLOR-TOKENS.md`（色值唯一事实源）、`scripts/device_meta.json`（硬件参数唯一事实源）、`scripts/verify_device.py`（硬件闸门）、`scripts/verify_responsive.py`（多形态实测）
 
 ---
 
@@ -19,13 +19,31 @@
 
 ## 0.2 强制检查清单（每次维护必过）
 
-- [ ] 已完整阅读本规范 + 配套两份文档
+- [ ] 已完整阅读本规范 + `COLOR-TOKENS.md` + `scripts/device_meta.json`
 - [ ] 颜色只用色号令牌，禁止硬编码 HEX / 近似色
 - [ ] 字号只用字号阶梯令牌，禁止新造像素值
 - [ ] 布局只用约定断点与网格，禁止新造断点
+- [ ] 硬件参数只从 `scripts/device_meta.json` 派生，由 `inject_device_meta.py` 注入，禁止手写
 - [ ] 新增内容复用现有组件类，不另起一套
-- [ ] 改完跑三闸门（SEO / 响应式 / 对比度）全绿
+- [ ] 改完跑四闸门（硬件 / SEO / 响应式 / 对比度）全绿
 - [ ] 约定如需变更，已先改本文件并升版本
+
+## 0.3 模型无关执行契约（换模型 / 换开发者必须遵守）
+
+本规范刻意写成**不依赖任何历史对话、不依赖特定模型记忆**的强制契约。任何新模型或开发者接手时，唯一合法工作路径：
+
+1. **先读文档**：本文件全文 + `COLOR-TOKENS.md` + `scripts/device_meta.json`。不读就动手属违规。
+2. **只认脚本产物**：导航、色值、硬件 meta、双语、分析、sitemap 均由脚本生成；禁止手写覆盖脚本产物。
+3. **先改事实源，后改代码**：
+   - 硬件参数 → 改 `device_meta.json` 与 §4.6 表 → 跑 `inject_device_meta.py` → 跑 `verify_device.py`；
+   - 色值 → 改 `COLOR-TOKENS.md` → 改 `:root` → 跑对比度闸门；
+   - 断点 / 组件 / 结构 → 先升本规范版本，再改代码。
+4. **四闸门全绿才算完成**：`verify_device.py`（22 项）、`verify_seo.py --gate`（54/0/0）、`verify_responsive.py`（208/208）、`verify_contrast.py`（全 PASS）。任一红不得提交。
+5. **实测优先于记忆**：任何“应该没问题”的判断必须跑脚本证明；闸门输出是唯一验收依据。
+6. **无变更不落盘**：生成器统一走 `io_util.write_final`，字节相同不写盘；禁止绕过。
+7. **回滚有路**：`inject_device_meta.py --rollback` 可字节级还原硬件 meta；其他生成器按各自 `--rollback` 执行。
+
+> 换模型的判定标准不是“它懂不懂设计”，而是**四闸门是否全绿、diff 是否符合本规范**。做到这一点，即模型无关。
 
 ---
 
@@ -61,7 +79,9 @@
 │   ├── modules.json        模块分区与依赖（唯一事实源）
 │   ├── module_state.json   内容哈希基线（纳入 git，跨机器继承）
 │   ├── nav_source.json     导航数据源（导航唯一源，禁止手写导航）
-│   ├── verify_*.py         三个验证闸门
+│   ├── device_meta.json    硬件参数唯一事实源（head 元信息，v1.2）
+│   ├── verify_*.py         四个验证闸门（含 verify_device.py 硬件闸门）
+│   ├── inject_device_meta.py  硬件 meta 注入器（幂等/可回滚，v1.2）
 │   ├── build_*.py / inject_*.py / govern_*.py  构建与治理脚本
 │   └── workarea.py         模块工作流入口（plan/apply/verify/init）
 ├── .github/workflows/      5 个自动化工作流
@@ -101,13 +121,16 @@ python3 scripts/workarea.py handoff                # 打印交接状态
 - `modules.json` 是模块划分唯一事实源；`module_state.json`（纳入 git）跨机器继承基线。
 - 提交后基线落后正好 1 个 commit 属正常，不得据此判定异常。
 
-## 2.2 三验证闸门（全部必过）
+## 2.2 四验证闸门（全部必过）
 
 | 闸门 | 命令 | 基线（必须达到） |
 |---|---|---|
-| SEO | `python3 scripts/verify_seo.py --gate` | PASS=54 / WARN=0 / FAIL=0 |
+| 硬件适配 | `python3 scripts/verify_device.py` | PASS=22 / FAIL=0（218 页 head + CSS 硬件规则） |
+| SEO | `python3 scripts/verify_seo.py --gate` | PASS=54 / WARN=0 / FAIL=0（已内含硬件参数最小闭环） |
 | 响应式 | `python3 scripts/verify_responsive.py`（全量）/ `--quick` | 全量 208/208；quick 32/32 |
 | 对比度 | `python3 scripts/verify_contrast.py` | 全 PASS（WCAG AA） |
+
+> 硬件闸门为静态零依赖检查，换模型 / CI 均可直接跑；浏览器实测仍由 `verify_responsive.py` 承担，两者不可互相替代。
 
 **响应式覆盖 12 个视口**：320×640、360×780、375×812、390×844、414×896、600×960、768×1024、834×1112、1024×768、1280×800、1440×900、1920×1080。
 
@@ -213,6 +236,65 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 主按钮 `.btn-primary`、报价按钮 `.btn-quote`、次按钮 `.btn-ghost/.btn-link`、卡片 `.card`、标签 `.card-label`、语言切换 `.lang-switch`（lang.js 注入）。新增组件优先复用，禁止另起一套。
 
+## 4.6 硬件适配参数强制契约（v1.2 新增）
+
+> **唯一事实源**：`scripts/device_meta.json`（head 元信息）与本节表格（CSS 规则）。
+> **注入器**：`scripts/inject_device_meta.py`（幂等、可回滚、遵守 `WORKAREA_FILES` 范围闸门）。
+> **闸门**：`scripts/verify_device.py`（22 项静态零依赖检查）。**禁止逐页手写 meta**。
+
+### 4.6.1 head 元信息（218 页全站一致）
+
+| 参数 | 固定值 | 作用 | 缺失后果 |
+|---|---|---|---|
+| `viewport` | `width=device-width, initial-scale=1.0` | 禁用桌面布局缩放，按设备宽度渲染 | 移动端按 980px 虚拟宽度渲染，字号虚小、按钮不可点 |
+| `theme-color` | `#16283C`（= `--ink`） | 浏览器地址栏 / Android 任务栏与 sticky 顶栏同色 | 深顶栏与白地址栏割裂，品牌色断裂 |
+| `format-detection` | `telephone=no, email=no, address=no` | 关闭 iOS 电话 / 邮箱 / 地址自动识别 | 邮箱、型号数字被误变蓝色电话链接，版式与 WhatsApp 追踪被破坏 |
+| `color-scheme` | `light` | 锁定浅色，禁止系统深色模式反色 | 深色偏好下表单 / 滚动条被反色，违反唯一配色契约 |
+| `apple-mobile-web-app-capable` | `yes` | 添加到主屏后全屏启动 | 顶屏残留 Safari 地址栏 |
+| `apple-mobile-web-app-status-bar-style` | `default` | 浅色状态栏配浅色底 | 状态栏文字不可读 |
+| `apple-mobile-web-app-title` | `Anchormere` | 主屏图标名称 | 显示被截断的页面 title |
+| `mobile-web-app-capable` | `yes` | Android PWA 独立窗口启动 | 以浏览器标签打开，无独立任务 |
+
+> `theme-color` 是全站唯一允许在 HTML 中出现字面量 HEX 的位置（浏览器不接受 `var()`）；其值必须等于 `--ink`，不得另造颜色。
+
+### 4.6.2 CSS 硬件规则（`assets/style.css` 第 7 段，固定）
+
+| 规则 | 固定值 | 作用 |
+|---|---|---|
+| `:root{color-scheme:light}` | 锁定浅色 | 阻止系统深色偏好篡改品牌配色 |
+| `body{min-height:100vh;min-height:100dvh}` | 动态视口回退 | 移动地址栏收起时不露底、不跳动 |
+| `.container` 左右 padding | `max(16px, env(safe-area-inset-left/right))` | 横屏刘海左右避让 |
+| `.wa-float` bottom | `max(12px, env(safe-area-inset-bottom))` | 底部手势条避让（用 `body .wa-float` 提高特异性，防首页样式覆盖） |
+| 交互控件 `touch-action` | `manipulation` | 消除 300ms 点击延迟，保留横向滑动 |
+| 交互控件 `-webkit-tap-highlight-color` | `transparent` | 去掉蓝色点击方块（与火红强调色冲突） |
+| `@media(pointer:coarse)` | 已实现 | 按**交互能力**而非仅宽度保证 44px 命中（iPad / 横屏 / 触屏笔记本） |
+| `@media(hover:hover) and (pointer:fine)` | 仅真鼠标保留 hover 效果 | 防止触屏点击后 hover 态粘滞 |
+| `@media(orientation:landscape) and (max-height:500px)` | 压缩 section / hero 留白 | 手机横屏矮屏首屏不被挤爆 |
+| `@media(prefers-reduced-motion:reduce)` | 已实现 | 尊重前庭障碍用户的减少动效偏好 |
+
+### 4.6.3 多形态验收矩阵
+
+| 形态 | 代表视口 / 设备 | 必过检查 |
+|---|---|---|
+| 小屏手机竖屏 | 320×640、375×812、iPhone SE DPR2 | 无横向滚动、触控 ≥44、主 CTA 在首屏内 |
+| 大屏手机竖屏 | 414×896、Pixel 8 412 DPR2.6、393 DPR3 | 输入 ≥16px、图片全加载 |
+| 手机横屏 | 852×393、915×412 | 横屏压缩规则生效、无溢出 |
+| 平板竖 / 横 | 768×1024、834×1112、1194×834 | 导航回流、More 面板不越界 |
+| 桌面 | 1024×768、1280×800、1440×900、1920×1080 | 导航 `top:38px`、hover 生效 |
+| 触屏笔记本 | `pointer:coarse` + 宽视口 | 44px 命中、无粘滞 hover |
+| 系统深色偏好 | `color_scheme=dark` | 页面仍为浅色品牌配色 |
+| 减少动效 | `reduced_motion=reduce` | 所有 transition / animation 关闭 |
+| 200% 缩放等效 | 640×800 | 内容不丢失 |
+| PWA 添加到主屏 | iOS / Android | 全屏启动、状态栏可读、图标名 `Anchormere` |
+
+### 4.6.4 变更流程（强制）
+
+1. 改 `scripts/device_meta.json` + 更新本节表格 + 升本规范版本；
+2. 跑 `python3 scripts/inject_device_meta.py`（幂等刷新 218 页）；
+3. 跑 `python3 scripts/verify_device.py`，须 PASS=22 / FAIL=0；
+4. 再跑 SEO / 响应式 / 对比度三个闸门，连同硬件闸门共四个，全部全绿方可提交；
+5. 回滚：`python3 scripts/inject_device_meta.py --rollback`（字节级还原）。
+
 ---
 
 # 第五章 JavaScript 规范（强制）
@@ -257,9 +339,9 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 ## 9.1 每次维护的标准动作
 
-1. **读规范**：本文件 + 配套两份文档。
+1. **读规范**：本文件 + `COLOR-TOKENS.md` + `scripts/device_meta.json`。
 2. **走工作流**：`workarea.py plan → apply → verify`。
-3. **跑三闸门**：SEO / 响应式 / 对比度全绿。
+3. **跑四闸门**：硬件 / SEO / 响应式 / 对比度全绿。
 4. **截图复验**：涉及 UI 改动须桌面 + 移动 + 中英多端截图。
 5. **提交推送**：验证全绿方可提交；推送失败按第八章诊断。
 6. **写交付记录**：`anchormere-audit/上线交付记录.md` 追加本轮记录（改动/验证/提交号）。
@@ -268,8 +350,8 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 任何色值、字号、断点、结构、组件约定的变更：
 1. 先改本规范对应章节 + 升版本号 + 写变更日志；
-2. 同步代码与配套文档；
-3. 跑全量验证；
+2. 同步代码与配套文档；硬件参数还须先改 `scripts/device_meta.json` 并跑 `inject_device_meta.py`；
+3. 跑四闸门全量验证；
 4. 更新 `module_state.json` 基线（`workarea.py init`）。
 
 ## 9.3 禁止事项（红线）
@@ -277,6 +359,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 - ❌ 不读规范就动手
 - ❌ 硬编码 HEX / 新造字号 / 新造断点
 - ❌ 手写导航 / 绕过双语 data-zh
+- ❌ 逐页手写硬件 meta / 绕过 `inject_device_meta.py`
 - ❌ 编造案例 / 虚假背书
 - ❌ 闸门不绿仍提交
 - ❌ token 写入仓库
@@ -288,6 +371,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.2 | 2026-12-05 | 新增 §0.3 模型无关执行契约（换模型/换开发者照跑）；新增 §4.6 硬件适配参数强制契约（head 元信息 + CSS 硬件规则 + 多形态验收矩阵）；四闸门新增 `verify_device.py`（22 项）；新增 `device_meta.json` 唯一事实源与 `inject_device_meta.py` 幂等注入器；SEO 闸门 4i 内含硬件参数最小闭环。218 页全站注入，四闸门全绿。 |
 | v1.1 | 2026-12-05 | 新增辅助字号令牌 7 个、间距令牌 10 个、圆角令牌 5 个（4.3/4.4 节），为 P1 令牌化整改提供依据；迁移须视觉等价。 |
 | v1.0 | 2026-12-04 | 首次成文：技术路线、构建验证、HTML/CSS/JS、内容诚信、SEO/GEO、部署缓存、维护流程，全部标注强制性；整合配色规范 v1.0 与 UI 规范 v1.0。 |
 

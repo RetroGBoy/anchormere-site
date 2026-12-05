@@ -939,7 +939,8 @@ else:
 # 减弱动效偏好；长引用 URL 只换行不截断；iOS 输入 ≥16px；≤1024 导航回
 # 文档流，避免与折行 topbar 的写死 top:38px 冲突；未展开折叠面板必须
 # display:none（否则残留 338px 几何尺寸、左边缘被判越界）。
-# 制度见 WORKFLOW.md §13；实测工具 scripts/verify_responsive.py。
+# 制度见 DESIGN-SYSTEM.md v1.2 §4.6；实测工具 scripts/verify_responsive.py，
+# 硬件参数静态闸门 scripts/verify_device.py。
 _resp_bad = []
 with open(os.path.join('assets', 'style.css'), encoding='utf-8') as _rsf:
     _rcss = _rsf.read()
@@ -965,15 +966,30 @@ _novp = [f for f in pages if 'name="viewport"' not in PAGE[f]
          or 'width=device-width' not in PAGE[f]]
 if _novp:
     _resp_bad.append(('viewport', '%d 页缺响应式 viewport' % len(_novp)))
+# v1.2 硬件适配参数（CI 级最小闭环；完整核对见 verify_device.py，换模型照跑）
+for _n in (':root{color-scheme:light}', 'min-height:100dvh',
+           'touch-action:manipulation', 'env(safe-area-inset-bottom)',
+           '@media(hover:hover) and (pointer:fine)',
+           '@media(orientation:landscape) and (max-height:500px)'):
+    if _n not in _rcss:
+        _resp_bad.append(('assets/style.css', '缺硬件参数 ' + _n))
+for _n in ('name="theme-color"', 'name="format-detection"',
+           'name="apple-mobile-web-app-capable"', 'name="color-scheme"'):
+    _miss = [f for f in pages if _n not in PAGE[f]]
+    if _miss:
+        _resp_bad.append(('head', '%d 页缺 %s' % (len(_miss), _n)))
 if not os.path.exists(os.path.join('scripts', 'verify_responsive.py')):
     _resp_bad.append(('scripts/verify_responsive.py', '缺可复跑实测工具'))
+if not os.path.exists(os.path.join('scripts', 'verify_device.py')):
+    _resp_bad.append(('scripts/verify_device.py', '缺硬件参数闸门'))
 if _resp_bad:
     fail("多终端兼容 %d 项不合规: " % len(_resp_bad)
          + ", ".join("%s(%s)" % x for x in _resp_bad[:4]))
 else:
     ok("多终端兼容：分层断点 ≤1024/760/480 + 触屏 pointer:coarse + 减弱动效 + "
-       "长 URL 换行不截断 + iOS 输入 ≥16px；%d 页 viewport 齐全，首页专用样式零污染"
-       "（浏览器实测见 verify_responsive.py）" % len(pages))
+       "长 URL 换行不截断 + iOS 输入 ≥16px + 硬件参数(theme-color/format-detection/"
+       "PWA/dvh/安全区/深色锁定/横屏)；%d 页 viewport 齐全，首页专用样式零污染"
+       "（浏览器实测 verify_responsive.py，硬件闸门 verify_device.py）" % len(pages))
 
 # ---- 汇总 ----
 print("\n================ SEO 验证闭环报告 ================")

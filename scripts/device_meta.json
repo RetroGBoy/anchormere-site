@@ -1,0 +1,9 @@
+{
+  "theme_color": "#16283C",
+  "format_detection": "telephone=no, email=no, address=no",
+  "apple_mobile_web_app_capable": "yes",
+  "apple_mobile_web_app_status_bar_style": "default",
+  "apple_mobile_web_app_title": "Anchormere",
+  "mobile_web_app_capable": "yes",
+  "color_scheme": "light"
+}
