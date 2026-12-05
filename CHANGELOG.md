@@ -1,3 +1,14 @@
+## 2026-12-05｜身份层：工程团队专业背景模块（AppArt 资料提炼）
+- 需求：补齐专业性 L2 身份层；依据用户授权的真实团队信息，从 AppArt/资料库提炼并专门呈现。
+- 真实内容（用户提供）：SMT 工程师、PCBA 设计研发、塑胶壳与 CNC 结构件专业团队，本领域均 15 年以上工作经验。
+- about.html：在 The team 与 The operator 之间新增「工程团队 / Engineering team」section——三条专业线卡片，各自 15+ 年本领域经验，配专业中英术语（stencil design / reflow profiling / AOI、schematic & stack-up / DFM / DFT、draft angle / sink-mark / CNC tolerance fit）；价值锚定报价前 DFM 评审，正向陈述。
+- Organization schema：knowsAbout 补充 SMT process engineering / reflow profiling / AOI / PCBA design and R&D / DFM and DFT / plastic enclosure design / CNC structural machining 等工程领域身份信号。
+- 红线核验：自曝词=0（未编造人名/人数/案例）；Product/Offer=0；JSON-LD 4 块全有效；标签平衡；consent.js/social-domains.js/CTA/WhatsApp 全部保留。
+- 未动：GA4/Consent/tracking、CTA 路径与文案、询盘表单、导航、sitemap、新闻流程、Gmail、其他页面。
+- 基于 GitHub 仓库真相源改动，未将 CF beacon 写回仓库。
+
+VERIFY: about.html
+
 ## 2026-12-05｜专业术语与营销表达升级（承接交付物证据模块）
 - 需求：涉及专业名词改用行业标准中英术语；提升内容营销水准。
 - index.html：买家三问升级为「采购决策三问」——单点责任 (Single Point of Accountability)、质量保障 (Quality Assurance)、贸易合规 (Trade Compliance)；引入 Dedicated Project Engineer、Golden Sample、AQL (ISO 2859 / ANSI Z1.4 Level II 2.5)、IQC/FAI/IPQC/FQC、Incoterms 2020、Commercial Invoice / Packing List / B/L / Certificate of Origin。
