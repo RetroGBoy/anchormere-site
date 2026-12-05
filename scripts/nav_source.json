@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "note": "全站主导航单一数据源。primary 外露并视觉加权；其余入口收进原生 <details>/<summary>。折叠项在 DOM 中仍是真实 <a href>，爬虫可见、入链不减、孤儿页检测照常通过。改这里即可，不要手改各生成器里的 NAV 常量——注入器会幂等兜底。 2026-12-03: CTA 统一 Request a Quote；more 补 Process/Quality/Shipping 决策入口。",
+  "version": "2.0",
+  "note": "全站主导航单一数据源。v2.0 起按核心业务重构：primary 由品类改为四项服务能力（代采/OEM/ODM/集采拼柜），品类页全部移入 more。折叠项仍是真实 <a href>，站内入链、关键词覆盖、孤儿页检测零损失。改这里即可，不要手改各生成器里的 NAV 常量——注入器会幂等兜底。",
   "brand_en": "Anchormere",
   "brand_zh": "Anchormere",
   "primary": [
@@ -9,6 +9,30 @@
       "en": "Home",
       "zh": "首页"
     },
+    {
+      "href": "/china-sourcing-agent",
+      "en": "Sourcing",
+      "zh": "代采寻源"
+    },
+    {
+      "href": "/oem-manufacturer-china",
+      "en": "OEM",
+      "zh": "OEM 代工"
+    },
+    {
+      "href": "/odm-factory-guangdong",
+      "en": "ODM",
+      "zh": "ODM 开发"
+    },
+    {
+      "href": "/shipping",
+      "en": "Consolidation",
+      "zh": "集采拼柜"
+    }
+  ],
+  "more_label_en": "More",
+  "more_label_zh": "更多",
+  "more": [
     {
       "href": "/rack-accessories",
       "en": "Rack Accessories",
@@ -28,11 +52,7 @@
       "href": "/pcb-supply-chain",
       "en": "PCB & AI Hardware",
       "zh": "PCB 与 AI 硬件"
-    }
-  ],
-  "more_label_en": "More",
-  "more_label_zh": "更多",
-  "more": [
+    },
     {
       "href": "/smart-toys-devices",
       "en": "Toys & Devices",
@@ -47,11 +67,6 @@
       "href": "/quality",
       "en": "Quality & Inspection",
       "zh": "品质管控"
-    },
-    {
-      "href": "/shipping",
-      "en": "Shipping & Docs",
-      "zh": "包装物流"
     },
     {
       "href": "/capabilities",
