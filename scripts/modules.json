@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-15",
+  "updated": "2026-12-07",
   "site": "https://anchormere.com",
   "description": "Anchormere 站点模块化工作区注册表。这是分区、增量与交接制度的唯一事实来源，任何模型/会话/机器接手工作前先读本文件，无需依赖聊天记录。匹配规则：modules 数组自上而下，第一个命中的模块即该文件归属；同一文件只归属一个模块。",
   "unassigned_is_error": true,
@@ -247,13 +247,29 @@
       "globs": [
         "news-20*.html"
       ],
-      "build": "python3 scripts/news_digest.py && python3 scripts/enhance_news_citations.py",
+      "build": null,
       "verify_default": false,
       "invalidates": [
         "news-index",
         "config"
       ],
-      "note": "默认不扫描：无新需求时历史新闻原样保留，只有 digest CI 或显式 --module 才处理。"
+      "note": "2026-12-07 新闻体系退役：存量页 noindex + sitemap 排除（NEWS_RETIRED=True）。保留模块定义以便回滚，verify_default=false 不扫描。"
+    },
+    {
+      "id": "knowledge",
+      "title": "业务知识板块（4类40条）",
+      "policy": "auto",
+      "paths": [],
+      "globs": [
+        "knowledge-*.html"
+      ],
+      "build": "python3 scripts/knowledge_digest.py",
+      "verify_default": true,
+      "invalidates": [
+        "news-index",
+        "config"
+      ],
+      "note": "2026-12-07 起取代消费科技新闻：knowledge_base.json 驱动、稳定 URL、每日焦点轮转。零编造。"
     },
     {
       "id": "news-index",
@@ -271,7 +287,7 @@
       "invalidates": [
         "config"
       ],
-      "note": "由 news_digest.py 顺带生成（含归档分页），随新闻板块联动。"
+      "note": "news.html 已转型为业务知识板块首页（由 knowledge_digest.py 生成）；news-archive.html 已 noindex 隔离。"
     },
     {
       "id": "cases-hub",
