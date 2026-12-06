@@ -80,6 +80,10 @@ FOOTER = '''<footer><div class="container">
 def head(title_en, title_zh, desc_en, desc_zh, url, og_image, page_type="article", last=None):
     return f'''<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#16283C">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>{esc(title_en)} | Anchormere</title>
 <meta name="title-zh" content="{esc(title_zh)} | Anchormere 锚泊">
 <meta name="card-title" content="{esc(title_en)}">
