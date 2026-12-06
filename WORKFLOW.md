@@ -595,3 +595,15 @@ grep -o 'href="/contact"' *.html | wc -l
 - CHANGELOG 顶部追加本轮说明 + `VERIFY:` 清单。
 - Protected 文件（见第 5 节）非显式授权不动；GA4 / Consent / CTA / 表单 / 导航 / sitemap / Gmail 一律不碰。
 
+### 15.8 业务知识板块规范（2026-12-07，取代消费科技新闻摘要）
+
+背景：`/news` 原为每晚从 TechCrunch/Verge/Wired/36氪 抓消费科技新闻的自动摘要，92 页进 sitemap，主题稀释、无 B2B 采购意图。用户指示改为核心业务知识板块，选题限于 4 类：采购流程与避坑 / 质量与检验 / 贸易合规与单证 / 产业带与供应链。
+
+- **内容源单一真相**：`scripts/knowledge_base.json`（4 类 × 10 条），每条含中英标题、要点、术语、buyer tip、内链；内容只基于本站真实能力与公开行业标准，**禁编造客户/案例/费率/背书**。
+- **生成器**：`scripts/knowledge_digest.py` 取代 `news_digest.py`。40 个知识点用稳定 URL `knowledge-{id}.html`，**不按日期新建**（避免 duplicate content）；每日按 `toordinal() % 40` 轮换 `/news` 首页的「今日知识」焦点，制造 freshness 信号。幂等写盘。
+- **CI**：`.github/workflows/news-auto.yml` 的 Generate 步骤改为 `knowledge_digest.py`；watchdog 复用同一工作流，无需改。
+- **新闻体系退役**：`scripts/news_theme.py` 新增 `NEWS_RETIRED = True`，`is_off_theme()` 一律返回 True → `build_sitemap.py` 排除全部 news-20*、`govern_news_theme.py` 注入 noindex（存量 URL 保留不删，避免 404 破坏入链）。设 False 可整体回滚。
+- **导航**：`scripts/nav_source.json` 的 `/news` 标签改为 Knowledge / 业务知识（否则 inject_nav 兜底会覆盖回 News）。
+- **Schema**：知识页用 Article + FAQPage + BreadcrumbList + Organization（**不用 Product/Offer**）；顶层 Organization 必须与 org_entity.json 单一数据源完全一致（1 个，不可重复）。
+- **红线**：consent.js / lang.js / CTA / WhatsApp / footer 与现有页面一致；tracking 不动。
+

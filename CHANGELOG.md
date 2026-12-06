@@ -1,3 +1,17 @@
+## 2026-12-07｜新闻板块转型业务知识板块（每日轮转，4 大类 40 条）
+- 需求：News 页改为核心业务知识/常识经验板块，更有利于 SEO；选题=采购流程与避坑 / 质量与检验 / 贸易合规与单证 / 产业带与供应链；机制=每日轮转业务知识。
+- 新增 scripts/knowledge_base.json：4 类 × 10 条 = 40 条业务知识，中英双语 + 要点 + 专业术语 + buyer tip + 内链；仅基于真实能力与公开标准，零编造。
+- 新增 scripts/knowledge_digest.py：从知识库产出 40 个稳定 URL 知识页 knowledge-{id}.html；每日按 toordinal()%40 轮换 /news 首页今日焦点；幂等写盘。
+- news.html：改造为业务知识板块首页（今日知识焦点 + 4 类 40 条卡片）；原科技新闻索引被取代。
+- .github/workflows/news-auto.yml：Generate 步骤 news_digest.py → knowledge_digest.py；commit message 改 daily business knowledge。
+- scripts/news_theme.py：新增 NEWS_RETIRED=True，is_off_theme 一律 True → 全部 news-20 页 sitemap 排除 + govern 注入 noindex（存量 URL 保留，避免 404）。False 可回滚。
+- scripts/nav_source.json：/news 标签 News/资讯动态 → Knowledge/业务知识（防 inject_nav 兜底覆盖）。
+- WORKFLOW.md 新增 15.8 业务知识板块规范。
+- 红线核验：自曝词=0；Product/Offer schema=0；JSON-LD 40页×4块+首页2块全有效；顶层 Organization 与 org_entity.json 完全一致（1个）；consent.js/lang.js/CTA/WhatsApp/footer 全保留。
+- 未动：GA4/Consent/tracking、CTA 路径与文案、询盘表单、其他页面、sitemap 生成逻辑（仅靠 news_theme 规则排除）、Gmail。
+
+VERIFY: scripts/knowledge_base.json scripts/knowledge_digest.py .github/workflows/news-auto.yml scripts/news_theme.py scripts/nav_source.json news.html WORKFLOW.md knowledge-sourcing-01.html knowledge-sourcing-02.html knowledge-sourcing-03.html knowledge-sourcing-04.html knowledge-sourcing-05.html knowledge-sourcing-06.html knowledge-sourcing-07.html knowledge-sourcing-08.html knowledge-sourcing-09.html knowledge-sourcing-10.html knowledge-quality-01.html knowledge-quality-02.html knowledge-quality-03.html knowledge-quality-04.html knowledge-quality-05.html knowledge-quality-06.html knowledge-quality-07.html knowledge-quality-08.html knowledge-quality-09.html knowledge-quality-10.html knowledge-trade-01.html knowledge-trade-02.html knowledge-trade-03.html knowledge-trade-04.html knowledge-trade-05.html knowledge-trade-06.html knowledge-trade-07.html knowledge-trade-08.html knowledge-trade-09.html knowledge-trade-10.html knowledge-clusters-01.html knowledge-clusters-02.html knowledge-clusters-03.html knowledge-clusters-04.html knowledge-clusters-05.html knowledge-clusters-06.html knowledge-clusters-07.html knowledge-clusters-08.html knowledge-clusters-09.html knowledge-clusters-10.html
+
 ## 2026-12-05｜开发说明新增第15节：专业性内容的技术规范
 - 用户要求：凡涉及技术型/专业型的内容改动，都抽象成规则纳入开发说明，供换模型/换会话照章执行。
 - WORKFLOW.md：新增「15. 专业性内容的技术规范」，7 个子节——15.1 专业术语中英对照表（强制）、15.2 无案例的能力证据叙事规范（禁自曝）、15.3 身份层建设规范（禁编造人名/人数/案例）、15.4 内容来源边界（防混入其他品牌数据）、15.5 社媒内容规范、15.6 专业型改动落地检查表、15.7 部署与真相源重申。

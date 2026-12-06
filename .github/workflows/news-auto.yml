@@ -1,4 +1,4 @@
-name: Daily news digest
+name: Daily business knowledge
 
 on:
   schedule:
@@ -23,10 +23,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate daily digest
-        env:
-          TRANSLATE_KEY: ${{ secrets.TRANSLATE_KEY }}
-        run: python3 scripts/news_digest.py
+      # 2026-12-07: 站点从消费科技新闻摘要转型为业务知识板块。
+      # knowledge_digest.py 从 knowledge_base.json 轮转产出，稳定 URL + 每日焦点更新。
+      - name: Generate business knowledge
+        run: python3 scripts/knowledge_digest.py
 
       # Generators now emit the final normalized state themselves, so this step
       # is an idempotent fallback: it writes 0 files when nothing drifted.
@@ -34,19 +34,19 @@ jobs:
         run: python3 scripts/site_normalize.py
 
       # 收敛式折叠导航是站点级不变量（单一数据源 scripts/nav_source.json）：
-      # news_digest.py 仍输出旧的平铺 NAV，需在此幂等兜底，避免每日新闻页回退。
+      # knowledge_digest.py 输出平铺 NAV，需在此幂等兜底，避免知识页与全站导航不一致。
       # 折叠项仍是真实 <a href>，站内入链与关键词覆盖零损失。
       - name: Inject collapsed nav (idempotent)
         run: python3 scripts/inject_nav.py
 
       # 新闻稿 / 引用页的原文权威性：默认英文 + 来源块永不置换。
-      # news_digest.py 生成的新页也需在此补齐，见 WORKFLOW.md §12。
+      # 知识页同样需补齐来源语言权威（默认英文），见 WORKFLOW.md §12。
       - name: Enforce source-language authority (idempotent)
         run: python3 scripts/inject_lang_authority.py
 
       # Brand-domain text is a site-wide invariant (verify_seo.py 4f, pages=[*]):
       # every *.html must carry the static footer link to https://anchormere.com/.
-      # news_digest.py renders its own footer, so newly generated news posts have
+      # knowledge_digest.py renders its own footer, so newly generated knowledge pages have
       # no domain block until this idempotent injector runs. Must be BEFORE the
       # verification gate and sitemap rebuild; writes 0 files when already clean.
       - name: Inject brand domain text (idempotent)
@@ -83,8 +83,8 @@ jobs:
           git config user.email "ops@anchormere.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "No new digest items today — no writes, no commit, no redeploy."
+            echo "No knowledge updates today — no writes, no commit, no redeploy."
           else
-            git commit -m "auto: daily news digest $(date -u +%F)"
+            git commit -m "auto: daily business knowledge $(date -u +%F)"
             git push
           fi

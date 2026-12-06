@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "version": "1.0",
+    "created": "2026-12-07",
+    "note": "业务知识库：4 大类业务知识，每日轮转产出。内容基于本站真实能力与公开行业标准，不含客户案例/费率/背书。"
+  },
+  "categories": [
+    {
+      "key": "sourcing",
+      "en": "Sourcing Process & Pitfalls",
+      "zh": "采购流程与避坑",
+      "target": "supply-base.html",
+      "topics": [
+        {
+          "id": "sourcing-01",
+          "en": "How to Write an RFQ That Gets Comparable Quotes",
+          "zh": "如何写一份能拿到可比报价的 RFQ",
+          "points_en": [
+            "Fix the specification before quoting: revision level, tolerances, material grade and surface finish must be frozen, or quotes are not like-for-like.",
+            "State the quantity break and target MOQ; a Should-cost breakdown is meaningless without a defined volume band.",
+            "Name the Incoterms 2020 rule and destination port so freight, insurance and duty are not silently baked into unit price.",
+            "Attach the inspection standard (AQL level) and whether a Golden Sample is required before production."
+          ],
+          "points_zh": [
+            "报价前先冻结规格：版本、公差、材料牌号与表面处理必须确定，否则报价无法横向比较。",
+            "写清数量阶梯与目标 MOQ；没有确定的量级，应本分析（Should-cost）就没有意义。",
+            "指定 Incoterms 2020 条款与目的港，避免运费、保险与关税被悄悄计入单价。",
+            "附上检验标准（AQL 等级）以及量产前是否需金样（Golden Sample）签核。"
+          ],
+          "term_en": "RFQ (Request for Quotation)",
+          "term_def_en": "A standardized buyer document that requests a priced offer against a frozen specification, quantity band and delivery terms, enabling like-for-like comparison.",
+          "term_def_zh": "买方向供应商发出的标准化询价文件，基于冻结的规格、数量区间与交付条款索取报价，以便进行同口径比价。",
+          "tip_en": "A vague RFQ invites a low-ball quote that later inflates via change orders. Freeze the spec first.",
+          "tip_zh": "模糊的 RFQ 会引来先低价中标、再通过变更单加价的报价。先冻结规格最关键。",
+          "links": ["supply-base.html", "process.html", "capabilities.html"]
+        },
+        {
+          "id": "sourcing-02",
+          "en": "Vendor Qualification: Five Files to Check Before PO",
+          "zh": "供应商准入：下 PO 前要核验的五份文件",
+          "points_en": [
+            "Business license and registered scope — confirm the entity on the invoice matches the contracting party.",
+            "Certificates and their scope; note whether the certificate is held by the factory or a third-party lab (ISO 17025).",
+            "Process capability evidence: equipment list, capacity and a recent First Article Inspection (FAI) record.",
+            "Quality system records: IQC/IPQC/FQC checkpoints and corrective-action (8D) history.",
+            "Export track record and reference shipments — documentation consistency, not just a claim."
+          ],
+          "points_zh": [
+            "营业执照与经营范围——确认开票主体与签约主体一致。",
+            "证书及其覆盖范围；注意证书由工厂持有还是第三方实验室（ISO 17025）出具。",
+            "工艺能力证据：设备清单、产能与近期首件检验（FAI）记录。",
+            "质量体系记录：IQC/IPQC/FQC 控制点与纠正措施（8D）历史。",
+            "出口实绩与参考出货——看单证一致性，而不只是口头声明。"
+          ],
+          "term_en": "Vendor Qualification",
+          "term_def_en": "The documented process of verifying a supplier's legal, technical and quality credentials before awarding a purchase order.",
+          "term_def_zh": "在下采购订单前，对供应商的法律、技术与质量资质进行书面核验的过程。",
+          "tip_en": "A low price cannot compensate for an unverified entity; ownership of the certificate matters as much as its existence.",
+          "tip_zh": "再低的价格也弥补不了主体未经核验的风险；证书归谁持有和证书是否存在同样重要。",
+          "links": ["certifications.html", "quality.html", "china-sourcing-agent.html"]
+        },
+        {
+          "id": "sourcing-03",
+          "en": "Should-cost Analysis: Separating Price from Cost",
+          "zh": "应本分析：把价格和成本分开看",
+          "points_en": [
+            "Break cost into material, conversion, tooling amortization, yield loss and margin — then challenge each line separately.",
+            "Compare like-for-like: same material grade, same tolerance, same surface finish, same Incoterms 2020.",
+            "Re-run the analysis when copper, resin or freight moves; a quote valid for 30 days is not a cost structure.",
+            "Use the result to negotiate process, not just unit price — e.g. relax a non-critical tolerance."
+          ],
+          "points_zh": [
+            "把成本拆成材料、加工、模具摊销、良率损耗与利润——逐项质疑，而不是只看总价。",
+            "同口径比较：相同材料牌号、公差、表面处理与 Incoterms 2020 条款。",
+            "铜、树脂或运费波动时重算；30 天有效的报价不是成本结构。",
+            "用分析结果谈工艺，而非只谈单价——例如放宽一处非关键公差。"
+          ],
+          "term_en": "Should-cost Analysis",
+          "term_def_en": "A bottom-up estimate of what a product should cost, built from material, process, yield and overhead inputs, used to benchmark supplier quotes.",
+          "term_def_zh": "自下而上估算产品应有成本的方法，由材料、工艺、良率与制造费用构成，用于给供应商报价设定基准。",
+          "tip_en": "If two quotes differ by 30% on an identical spec, the gap is usually scope or yield assumptions — ask, don't assume.",
+          "tip_zh": "同一规格两份报价相差 30%，差距通常来自范围或良率假设——要问清楚，不要猜。",
+          "links": ["capabilities.html", "china-sourcing-agent.html", "contact.html"]
+        },
+        {
+          "id": "sourcing-04",
+          "en": "Golden Sample Sign-off: Freezing the Spec",
+          "zh": "金样签核：把规格冻结下来",
+          "points_en": [
+            "The Golden Sample is the reference against which mass production is judged — sign and date it, keep a sealed copy at both sides.",
+            "Record the revision level and any accepted deviations (Concession) at sign-off, not later.",
+            "Tie the sample to the inspection standard (AQL level and defect classification CR/MAJ/MIN).",
+            "Control configuration drift: any component substitution after sign-off triggers a re-approval."
+          ],
+          "points_zh": [
+            "金样是量产判定基准——签字注明日期，双方各留存一份封样。",
+            "签核时记录版本与任何让步接收（Concession），不要事后补记。",
+            "把样品与检验标准（AQL 等级与缺陷分级 CR/MAJ/MIN）绑定。",
+            "控制配置漂移：签核后任何器件替代都需重新批准。"
+          ],
+          "term_en": "Golden Sample",
+          "term_def_en": "A signed, sealed reference unit against which incoming and production quality is compared; it defines the frozen specification.",
+          "term_def_zh": "经签字封存的基准样件，来料与量产质量以它为比对依据，代表已冻结的规格。",
+          "tip_en": "Without a signed Golden Sample, 'as per sample' is unenforceable when quality disputes arise.",
+          "tip_zh": "没有签核的金样，一旦发生质量争议，\"按样品\"这种说法无法作为依据。",
+          "links": ["quality.html", "process.html"]
+        },
+        {
+          "id": "sourcing-05",
+          "en": "MOQ Negotiation and Small-Batch Trial Orders",
+          "zh": "MOQ 谈判与小批量试单",
+          "points_en": [
+            "MOQ is driven by setup cost, material minimums and yield — ask which constraint actually binds before pushing back.",
+            "For a new product, propose a trial order with a tooling or setup fee instead of accepting a high unit MOQ.",
+            "Consolidate multiple SKUs via LCL Consolidation to reach an economic shipment without inflating each SKU's MOQ.",
+            "Agree the acceptance criteria and inspection level for the trial before placing it."
+          ],
+          "points_zh": [
+            "MOQ 由开机成本、材料起订量与良率决定——压价前先弄清是哪一项在约束。",
+            "新品可用试单加模具/开机费的方式，而不是接受高单价 MOQ。",
+            "通过拼箱集运（LCL Consolidation）合并多个 SKU，在不抬高单 SKU MOQ 的前提下达到经济出货量。",
+            "试单前先约定验收标准与检验水平。"
+          ],
+          "term_en": "MOQ (Minimum Order Quantity)",
+          "term_def_en": "The smallest order a supplier will accept, typically set by setup cost, raw-material minimums and process yield.",
+          "term_def_zh": "供应商接受的最小订单量，通常由开机成本、原材料起订量与工艺良率决定。",
+          "tip_en": "A negotiable MOQ is often a setup-cost question in disguise — solve the setup cost, not the number.",
+          "tip_zh": "可谈的 MOQ 往往是开机成本问题的伪装——解决开机成本，而不是纠缠数字。",
+          "links": ["shipping.html", "process.html", "contact.html"]
+        },
+        {
+          "id": "sourcing-06",
+          "en": "Reading a Quote: What's Included and What Isn't",
+          "zh": "读懂报价：包含什么、不包含什么",
+          "points_en": [
+            "Confirm whether tooling, fixtures and test jigs are one-off or amortized into unit price.",
+            "Check packaging, labeling and export documentation line items — these are common hidden charges.",
+            "Verify the quoted yield assumption and who pays for rework or scrap above the agreed AQL.",
+            "Read the validity window and raw-material price adjustment clause before comparing."
+          ],
+          "points_zh": [
+            "确认模具、治具与测试夹具是一次性收费还是摊销进单价。",
+            "检查包装、标签与出口单证是否单列——这些是常见的隐性收费。",
+            "核实报价的良率假设，以及超过约定 AQL 后的返工或报废由谁承担。",
+            "比价前先看报价有效期与原材料价格调整条款。"
+          ],
+          "term_en": "Quotation Scope",
+          "term_def_en": "The defined boundary of what a price covers — deliverables, exclusions, assumptions and validity — that must be identical across quotes to compare them.",
+          "term_def_zh": "价格所覆盖的范围边界，含交付物、排除项、假设与有效期；比价时各报价必须口径一致。",
+          "tip_en": "The cheapest quote is often the one with the most exclusions. Compare scope first, number second.",
+          "tip_zh": "最便宜的报价往往排除项最多。先比范围，再比数字。",
+          "links": ["capabilities.html", "contact.html"]
+        },
+        {
+          "id": "sourcing-07",
+          "en": "Dual-sourcing Without Double Risk",
+          "zh": "双源采购而不 doubling 风险",
+          "points_en": [
+            "Qualify the second source against the same frozen spec and Golden Sample — not a 'close enough' substitute.",
+            "Split volume by a defined ratio and keep both lines warm; an inactive second source is not a backup.",
+            "Check for shared sub-tier dependencies — two assemblers using the same chip vendor are one point of failure.",
+            "Standardize test and inspection so a switch does not require re-validation of the whole design."
+          ],
+          "points_zh": [
+            "第二供应商必须按同一冻结规格与金样认证，而不是\"差不多\"的替代品。",
+            "按既定比例分配订单并保持两条线都在生产；停摆的第二供应商不算备份。",
+            "检查二级供应依赖——两家组装厂共用同一芯片供应商，仍是单点故障。",
+            "统一测试与检验方法，切换时无需重新验证整个设计。"
+          ],
+          "term_en": "Dual-sourcing",
+          "term_def_en": "Qualifying two suppliers for the same part to reduce supply disruption risk, provided both meet the same frozen specification.",
+          "term_def_zh": "为同一物料认证两家供应商以降低断供风险，前提是二者均符合同一冻结规格。",
+          "tip_en": "Two suppliers sharing one sub-tier vendor is single-sourcing with extra paperwork.",
+          "tip_zh": "两家供应商共用同一二级供应商，本质上仍是单一来源，只是多了些文书。",
+          "links": ["china-sourcing-agent.html", "supply-base.html"]
+        },
+        {
+          "id": "sourcing-08",
+          "en": "Prototyping to Production: Bridging the Gap",
+          "zh": "从打样到量产：跨过中间那道坎",
+          "points_en": [
+            "A prototype built by engineers is not a production unit; demand a pilot run on the production line before mass production.",
+            "Run DFM/DFT review at the prototype stage to catch features that cannot hold tolerance in volume.",
+            "Freeze the spec (Frozen Spec) only after the pilot run confirms yield, then sign the Golden Sample.",
+            "Agree the escalation path for deviations found during the pilot (Concession vs. rejection)."
+          ],
+          "points_zh": [
+            "工程师做的样件不等于量产件；量产前要求在生产线上做一次试产（pilot run）。",
+            "在打样阶段做 DFM/DFT 评审，找出无法在量产中稳定保持公差的设计。",
+            "试产确认良率后再冻结规格（Frozen Spec）并签核金样。",
+            "事先约定试产中偏差的升级路径：让步接收还是判退。"
+          ],
+          "term_en": "Pilot Run",
+          "term_def_en": "A limited production run on the actual production line, used to validate yield and process capability before full mass production.",
+          "term_def_zh": "在实际产线上进行的小批量试产，用于量产前验证良率与工艺能力。",
+          "tip_en": "Skipping the pilot run is the most common cause of 'the sample was fine but mass production failed'.",
+          "tip_zh": "跳过试产是\"样品没问题但量产出问题\"最常见的原因。",
+          "links": ["process.html", "capabilities.html", "quality.html"]
+        },
+        {
+          "id": "sourcing-09",
+          "en": "Protecting Design IP During Sourcing",
+          "zh": "采购过程中的设计 IP 保护",
+          "points_en": [
+            "Sign an NDA before sharing drawings; define the scope, term and permitted use of the design data.",
+            "Share only what is needed per stage — a vendor-qualification drawing need not be the full production package.",
+            "Mark drawings with revision and ownership; keep a record of who received which revision.",
+            "Clarify tooling ownership and IP clauses in the PO, not verbally."
+          ],
+          "points_zh": [
+            "提供图纸前先签 NDA，明确设计数据的范围、期限与许可用途。",
+            "按阶段只提供必要信息——供应商准入图纸不必是完整生产包。",
+            "图纸标注版本与所有权，记录哪个版本发给了谁。",
+            "模具归属与 IP 条款写进 PO，不要口头约定。"
+          ],
+          "term_en": "NDA (Non-Disclosure Agreement)",
+          "term_def_en": "A contract that binds the recipient to keep shared design and commercial information confidential and limits its use.",
+          "term_def_zh": "约束接收方对共享的设计与商业信息保密并限制其用途的合同。",
+          "tip_en": "An NDA that doesn't specify the permitted use protects very little.",
+          "tip_zh": "没有写明许可用途的 NDA，保护作用非常有限。",
+          "links": ["china-sourcing-agent.html", "contact.html"]
+        },
+        {
+          "id": "sourcing-10",
+          "en": "Logistics Cost in the Quote: Incoterms decoded",
+          "zh": "报价里的物流成本：读懂 Incoterms",
+          "points_en": [
+            "FOB, CIF and DDP shift cost and risk at different points — compare quotes only under the same rule.",
+            "Under FOB, the buyer books freight and insurance; under DDP the seller bears import duty, which must be itemized.",
+            "Confirm the named port or place, not just the three-letter rule; 'FOB Shenzhen' and 'FOB Shanghai' differ.",
+            "Request a full document set — Commercial Invoice, Packing List, B/L and Certificate of Origin — regardless of term."
+          ],
+          "points_zh": [
+            "FOB、CIF 与 DDP 在不同节点转移费用与风险——只有同一条款下才能比价。",
+            "FOB 由买方订舱并投保；DDP 由卖方承担进口关税，须单列清楚。",
+            "确认指定港口或地点，而不只是三个字母；\"FOB 深圳\"与\"FOB 上海\"不同。",
+            "无论何种条款，都要求完整单证包：Commercial Invoice、Packing List、B/L 与 Certificate of Origin。"
+          ],
+          "term_en": "Incoterms 2020",
+          "term_def_en": "ICC rules defining the point at which cost and risk transfer from seller to buyer in international trade; always state the named place.",
+          "term_def_zh": "国际商会规则，界定国际贸易中费用与风险从卖方转移到买方的节点；必须同时注明指定地点。",
+          "tip_en": "A 'cheap' FOB quote with no named port can become expensive once freight and insurance are added.",
+          "tip_zh": "未注明指定港口的\"便宜\" FOB 报价，在加上运费与保险后可能并不便宜。",
+          "links": ["shipping.html", "process.html"]
+        }
+      ]
+    },
+    {
+      "key": "quality",
+      "en": "Quality & Inspection",
+      "zh": "质量与检验",
+      "target": "quality.html",
+      "topics": [
+        {
+          "id": "quality-01",
+          "en": "AQL Sampling Explained: Level II and 2.5",
+          "zh": "AQL 抽样详解：Level II 与 2.5",
+          "points_en": [
+            "AQL (ISO 2859 / ANSI Z1.4) defines the maximum acceptable defect percentage, not a guarantee of zero defects.",
+            "General Inspection Level II is the default; tightening to Level III increases sample size and cost.",
+            "Critical, Major and Minor defects carry separate AQL limits — CR is typically zero acceptance.",
+            "AQL applies to a defined lot size; splitting or merging lots changes the sample plan."
+          ],
+          "points_zh": [
+            "AQL（ISO 2859 / ANSI Z1.4）定义可接受的最大缺陷比例，并非零缺陷保证。",
+            "一般检验水平 II 是默认；收紧到 Level III 会加大样本量与成本。",
+            "Critical、Major、Minor 缺陷分别设定 AQL 限值——CR 通常为零接收。",
+            "AQL 针对确定的批量；拆批或并批会改变抽样方案。"
+          ],
+          "term_en": "AQL (Acceptable Quality Limit)",
+          "term_def_en": "The worst tolerable average defect level in a sampling plan; under ISO 2859 / ANSI Z1.4 a lot is accepted or rejected based on sample results.",
+          "term_def_zh": "抽样方案中可接受的最差平均缺陷水平；依据 ISO 2859 / ANSI Z1.4，批量据样本结果判定接收或拒收。",
+          "tip_en": "Agree the AQL level and defect classification before production — not after a failed inspection.",
+          "tip_zh": "在生产前约定 AQL 等级与缺陷分级，而不是检验失败后再谈。",
+          "links": ["quality.html", "faq.html"]
+        },
+        {
+          "id": "quality-02",
+          "en": "IQC / FAI / IPQC / FQC: The Four Checkpoints",
+          "zh": "IQC / FAI / IPQC / FQC：四个检验节点",
+          "points_en": [
+            "IQC inspects incoming material before it enters production — catching defects here is cheapest.",
+            "FAI (First Article Inspection) validates the first produced unit against the drawing before the run continues.",
+            "IPQC monitors the process during production to detect drift before it becomes scrap.",
+            "FQC inspects finished goods before shipment against the Golden Sample and AQL plan."
+          ],
+          "points_zh": [
+            "IQC 在材料投产前检验来料——在此发现缺陷成本最低。",
+            "FAI（首件检验）在批量继续前验证首件是否符合图纸。",
+            "IPQC 在生产过程中监控工艺，在变成报废前发现漂移。",
+            "FQC 在出货前按金样与 AQL 方案检验成品。"
+          ],
+          "term_en": "FAI (First Article Inspection)",
+          "term_def_en": "A complete dimensional and material verification of the first unit produced, confirming the setup before mass production.",
+          "term_def_zh": "对生产的第一件产品进行完整的尺寸与材料验证，在量产前确认工艺设定正确。",
+          "tip_en": "Skipping IQC pushes defect cost downstream; the same defect costs progressively more at each later stage.",
+          "tip_zh": "跳过 IQC 会把缺陷成本推向下游；同一缺陷越往后代价越高。",
+          "links": ["quality.html", "process.html"]
+        },
+        {
+          "id": "quality-03",
+          "en": "Anatomy of an Inspection Report",
+          "zh": "一份检验报告的构成",
+          "points_en": [
+            "A usable report states the lot size, sample size, AQL level and the exact defect classification used.",
+            "It records findings per CR/MAJ/MIN category with counts and the accept/reject decision.",
+            "Photos of defects and the measured values — not just pass/fail — make the report auditable.",
+            "It names the inspector, date, location and the Golden Sample revision used for comparison."
+          ],
+          "points_zh": [
+            "可用的报告会写明批量、样本量、AQL 等级与所用的缺陷分级标准。",
+            "按 CR/MAJ/MIN 分类记录缺陷数量与接收/拒收判定。",
+            "缺陷照片与实测值（而不只是合格/不合格）让报告可追溯。",
+            "注明检验员、日期、地点以及比对所用金样的版本。"
+          ],
+          "term_en": "Inspection Report",
+          "term_def_en": "A documented record of a lot inspection stating sample plan, findings by defect class and the acceptance decision.",
+          "term_def_zh": "记载抽样方案、按缺陷分类的结果与接收判定的批量检验书面记录。",
+          "tip_en": "A report with only a pass/fail stamp and no sample plan cannot be independently verified.",
+          "tip_zh": "只有合格印章、没有抽样方案的报告无法被独立核验。",
+          "links": ["quality.html"]
+        },
+        {
+          "id": "quality-04",
+          "en": "Critical, Major and Minor: Defect Classification",
+          "zh": "Critical / Major / Minor：缺陷分级",
+          "points_en": [
+            "Critical defects affect safety or legal compliance — typically zero acceptance in any sample.",
+            "Major defects affect function or saleability; Minor defects are cosmetic deviations within tolerance.",
+            "Classification belongs in the agreed specification, not in the inspector's discretion at the last minute.",
+            "Different classes carry different AQL limits; mixing them hides the true quality level."
+          ],
+          "points_zh": [
+            "Critical 缺陷影响安全或法规符合性——样本中通常零接收。",
+            "Major 缺陷影响功能或销售；Minor 缺陷是公差范围内的外观偏差。",
+            "缺陷分级应写入约定规格，而不是检验员临时自行判断。",
+            "不同等级对应不同 AQL 限值；混在一起会掩盖真实质量水平。"
+          ],
+          "term_en": "Defect Classification (CR/MAJ/MIN)",
+          "term_def_en": "The grouping of defects by severity — Critical, Major, Minor — each with its own acceptance limit in the sampling plan.",
+          "term_def_zh": "按严重程度将缺陷分为 Critical、Major、Minor，抽样方案对每类设定不同的接收限值。",
+          "tip_en": "If classification is left undefined, a functional failure can be argued down to a cosmetic nit.",
+          "tip_zh": "分级未事先定义时，功能性失效可能被争辩成外观小瑕疵。",
+          "links": ["quality.html", "faq.html"]
+        },
+        {
+          "id": "quality-05",
+          "en": "When ISO 17025 Testing Actually Matters",
+          "zh": "什么时候需要 ISO 17025 检测",
+          "points_en": [
+            "ISO 17025 accredits the competence of a testing laboratory; it is a lab credential, not a product certificate.",
+            "Use an accredited lab when the buyer needs third-party evidence for material composition, RoHS/REACH or safety tests.",
+            "Check the lab's scope of accreditation — a certificate only covers tests listed in that scope.",
+            "An in-house factory report is not equivalent to an accredited third-party report for compliance files."
+          ],
+          "points_zh": [
+            "ISO 17025 认可的是检测实验室的能力，属于实验室资质，不是产品证书。",
+            "当买家需要材料成分、RoHS/REACH 或安全测试的第三方证据时，应使用认可实验室。",
+            "核查实验室的认可范围——证书只覆盖范围内列出的测试项目。",
+            "工厂内部报告在合规文件中不等同于认可的第三方报告。"
+          ],
+          "term_en": "ISO 17025",
+          "term_def_en": "The international standard for the competence of testing and calibration laboratories; accreditation is scoped to specific test methods.",
+          "term_def_zh": "检测与校准实验室能力的国际标准；认可范围限定于特定测试方法。",
+          "tip_en": "A lab certificate without a matching scope line is not evidence for your test.",
+          "tip_zh": "实验室证书若没有对应的认可范围条目，就不能作为该项测试的证据。",
+          "links": ["certifications.html", "quality.html"]
+        },
+        {
+          "id": "quality-06",
+          "en": "Concession: Accepting a Deviation Responsibly",
+          "zh": "让步接收（Concession）：负责任地接受偏差",
+          "points_en": [
+            "A Concession is a documented acceptance of a non-conforming unit for a specific use — it is not permission to ignore the spec.",
+            "Record the deviation, the quantity affected, the approving authority and the expiry of the concession.",
+            "Restrict the concession to the affected lot; it must not silently become the new normal for future lots.",
+            "Feed the root cause into corrective action (8D) so the deviation does not recur."
+          ],
+          "points_zh": [
+            "让步接收是对特定用途下不合格品的书面接受，不是无视规格的许可。",
+            "记录偏差、受影响数量、批准权限与让步的有效期。",
+            "让步仅限受影响批次，不得悄悄变成后续批次的常态。",
+            "把根因纳入纠正措施（8D），避免偏差再次发生。"
+          ],
+          "term_en": "Concession",
+          "term_def_en": "A documented authorization to accept a non-conforming product for a defined use, normally time- and lot-limited.",
+          "term_def_zh": "对不合格品用于特定用途的书面授权，通常限定批次与有效期。",
+          "tip_en": "A concession without a root-cause action is just a deferred quality problem.",
+          "tip_zh": "没有根因措施的让步接收，只是把质量问题推迟。",
+          "links": ["quality.html", "process.html"]
+        },
+        {
+          "id": "quality-07",
+          "en": "Corrective Action with 8D",
+          "zh": "用 8D 做纠正措施",
+          "points_en": [
+            "8D starts with containment — isolate affected stock before chasing the root cause.",
+            "The root cause must be verified by data, not guessed; 'operator error' is rarely a complete cause.",
+            "Permanent corrective action should remove the cause, then a validation run confirms effectiveness.",
+            "Close the loop with preventive action and update the control plan / FMEA accordingly."
+          ],
+          "points_zh": [
+            "8D 从围堵开始——在追根因前先隔离受影响库存。",
+            "根因必须用数据验证而非猜测；\"操作失误\"很少是完整原因。",
+            "永久性纠正措施应消除根因，再通过验证运行确认有效性。",
+            "以预防措施闭环，并相应更新控制计划 / FMEA。"
+          ],
+          "term_en": "8D (Eight Disciplines)",
+          "term_def_en": "A structured problem-solving method for containing, analyzing and permanently eliminating a quality problem.",
+          "term_def_zh": "用于围堵、分析并永久消除质量问题的结构化问题解决方法。",
+          "tip_en": "If corrective action is 'be more careful', the root cause was never found.",
+          "tip_zh": "如果纠正措施是\"以后小心点\"，那根因根本没找到。",
+          "links": ["quality.html", "china-sourcing-agent.html"]
+        },
+        {
+          "id": "quality-08",
+          "en": "Pre-shipment Inspection: What to Verify On-site",
+          "zh": "出货前验货：现场要核对什么",
+          "points_en": [
+            "Confirm quantity, packaging, labeling and marking against the Packing List before loading.",
+            "Verify a sample against the Golden Sample and the approved spec, applying the agreed AQL plan.",
+            "Check carton drop/compression evidence and that export documents match the goods actually packed.",
+            "Record findings with photos; the inspection is only useful if it can be reviewed after you leave."
+          ],
+          "points_zh": [
+            "装柜前按 Packing List 核对数量、包装、标签与唛头。",
+            "按约定的 AQL 方案抽取样品，对照金样与批准规格核验。",
+            "检查纸箱跌落/抗压证据，并确认出口单证与实际装箱货物一致。",
+            "用照片记录发现；检验若不能事后复核，等于没有价值。"
+          ],
+          "term_en": "Pre-shipment Inspection (PSI)",
+          "term_def_en": "An on-site inspection of finished goods before loading, verifying quantity, quality, packaging and documentation against the order.",
+          "term_def_zh": "装柜前对成品进行的现场检验，按订单核对数量、质量、包装与单证。",
+          "tip_en": "The best inspection is the one whose report you can audit without being physically present.",
+          "tip_zh": "最好的验货，是其报告在你不在场时也能被独立复核。",
+          "links": ["quality.html", "shipping.html", "process.html"]
+        },
+        {
+          "id": "quality-09",
+          "en": "Traceability and Batch Records",
+          "zh": "可追溯性与批次记录",
+          "points_en": [
+            "A traceable lot links finished goods back to material batches, process parameters and inspection results.",
+            "Define the lot/batch identifier at the start — retrofitting traceability after a problem is impossible.",
+            "Keep records for a defined retention period aligned with warranty and regulatory requirements.",
+            "Traceability is what turns a recall into a targeted lot action instead of a blanket write-off."
+          ],
+          "points_zh": [
+            "可追溯批次把成品与材料批次、工艺参数及检验结果关联起来。",
+            "一开始就定义批次标识——出问题后再补追溯是不可能的。",
+            "按质保与法规要求确定记录保存期限。",
+            "可追溯性让召回变成针对特定批次的处理，而不是整批报废。"
+          ],
+          "term_en": "Traceability",
+          "term_def_en": "The ability to trace a product's history, application and location through recorded identifiers from material to finished lot.",
+          "term_def_zh": "通过记录标识追溯产品从材料到成品批次的历史、应用与位置的能力。",
+          "tip_en": "Without batch identifiers, a single defect can force you to treat every unit as suspect.",
+          "tip_zh": "没有批次标识，一个缺陷就可能迫使你把每一件产品都视为可疑。",
+          "links": ["quality.html", "certifications.html"]
+        },
+        {
+          "id": "quality-10",
+          "en": "Quality Agreement: Setting Expectations in Writing",
+          "zh": "质量协议：把期望写进文件",
+          "points_en": [
+            "Define the inspection standard, AQL level and defect classification before the first order, not in a dispute.",
+            "State who owns the Golden Sample, how revisions are controlled and how deviations are approved.",
+            "Agree the corrective-action timeline and the evidence required to close a quality issue.",
+            "Specify record retention and the right to audit — these matter most when something goes wrong."
+          ],
+          "points_zh": [
+            "在第一笔订单前定义检验标准、AQL 等级与缺陷分级，而不是争议发生时才谈。",
+            "写明金样归属、版本控制方式与偏差批准流程。",
+            "约定纠正措施的时限与关闭质量问题所需的证据。",
+            "明确记录保存期限与审核权——出问题时这些条款最关键。"
+          ],
+          "term_en": "Quality Agreement",
+          "term_def_en": "A written contract defining quality responsibilities, acceptance criteria, deviation control and corrective-action obligations between buyer and supplier.",
+          "term_def_zh": "界定买卖双方质量责任、验收标准、偏差控制与纠正措施义务的书面协议。",
+          "tip_en": "A quality agreement is cheap to write before an order and expensive to negotiate after a failure.",
+          "tip_zh": "质量协议在下单前写很便宜，在出问题后谈很昂贵。",
+          "links": ["quality.html", "process.html", "contact.html"]
+        }
+      ]
+    },
+    {
+      "key": "trade",
+      "en": "Trade Compliance & Documentation",
+      "zh": "贸易合规与单证",
+      "target": "shipping.html",
+      "topics": [
+        {
+          "id": "trade-01",
+          "en": "Commercial Invoice: More Than a Price List",
+          "zh": "Commercial Invoice：不只是价格清单",
+          "points_en": [
+            "It must state seller and buyer legal entities, Incoterms 2020 rule, currency and a full itemized description.",
+            "HS codes, country of origin and declared value must match the Packing List and B/L to avoid customs holds.",
+            "Incoherent descriptions ('parts' or 'samples') are a common cause of clearance delay.",
+            "Keep the invoice consistent with the PO and the actual goods — customs may request reconciliation."
+          ],
+          "points_zh": [
+            "必须载明买卖双方主体、Incoterms 2020 条款、币种与完整逐项品名。",
+            "HS 编码、原产国与申报价值须与 Packing List 和 B/L 一致，避免清关扣留。",
+            "描述含糊（如\"零件\"或\"样品\"）是清关延误的常见原因。",
+            "发票须与 PO 及实际货物一致——海关可能要求对账。"
+          ],
+          "term_en": "Commercial Invoice",
+          "term_def_en": "The customs document declaring the sale's parties, goods, value, currency and delivery terms, used to assess duty.",
+          "term_def_zh": "申报交易双方、货物、价值、币种与交付条款的海关文件，用于核定关税。",
+          "tip_en": "Three documents that disagree are worse than three documents that are merely incomplete.",
+          "tip_zh": "三份单证互相矛盾，比三份单证只是不完整更麻烦。",
+          "links": ["shipping.html", "process.html"]
+        },
+        {
+          "id": "trade-02",
+          "en": "Packing List: Making the Cartons Findable",
+          "zh": "Packing List：让每一箱都可查",
+          "points_en": [
+            "List carton by carton: contents, quantity, net/gross weight and dimensions — this is what a warehouse actually uses.",
+            "Number the cartons and show the same marks on the physical cartons as on the list.",
+            "Flag mixed-SKU cartons explicitly; LCL Consolidation shipments live or die by accurate packing data.",
+            "Reconcile total quantity and weight with the Commercial Invoice before shipment."
+          ],
+          "points_zh": [
+            "逐箱列明：内容物、数量、净重/毛重与尺寸——仓库实际按此操作。",
+            "箱号连续编号，实物唛头与清单保持一致。",
+            "明确标注混装 SKU 的箱子；拼箱集运（LCL）的成败取决于装箱数据的准确性。",
+            "出货前将总数量与重量同 Commercial Invoice 对账。"
+          ],
+          "term_en": "Packing List",
+          "term_def_en": "A document itemizing each package's contents, quantity, weight and dimensions, used for cargo handling and customs verification.",
+          "term_def_zh": "逐项列明每包内容、数量、重量与尺寸的文件，用于货物交接与海关核验。",
+          "tip_en": "An accurate Packing List is the difference between a fast LCL delivery and a warehouse search.",
+          "tip_zh": "准确的 Packing List 决定了拼箱货物是快速交付还是在仓库里翻箱倒柜。",
+          "links": ["shipping.html", "supply-base.html"]
+        },
+        {
+          "id": "trade-03",
+          "en": "Bill of Lading: Title, Carrier and Release",
+          "zh": "Bill of Lading：物权、承运与放货",
+          "points_en": [
+            "The B/L is a receipt, a contract of carriage and a document of title — whoever holds it controls release.",
+            "Check the shipper, consignee and notify party carefully; amendments after issuance are costly.",
+            "Origin B/L, telex release and express release differ in how the cargo is released — agree which is used.",
+            "Reconcile the B/L description with the Commercial Invoice before the carrier issues the final copy."
+          ],
+          "points_zh": [
+            "B/L 同时是收据、运输合同与物权凭证——谁持有它谁控制放货。",
+            "仔细核对托运人、收货人与通知方；签发后修改成本高。",
+            "正本提单、电放与海运单的放货方式不同——事先约定采用哪种。",
+            "承运人签发最终版本前，将 B/L 描述与 Commercial Invoice 对账。"
+          ],
+          "term_en": "B/L (Bill of Lading)",
+          "term_def_en": "A carrier-issued document that serves as a receipt for goods, evidence of the contract of carriage and a document of title.",
+          "term_def_zh": "承运人签发的文件，兼具货物收据、运输合同证明与物权凭证三种功能。",
+          "tip_en": "A misstated consignee on a B/L can hold your cargo at the destination port indefinitely.",
+          "tip_zh": "B/L 上收货人写错，可能让货物无限期滞留在目的港。",
+          "links": ["shipping.html"]
+        },
+        {
+          "id": "trade-04",
+          "en": "Certificate of Origin: Proving Where It Was Made",
+          "zh": "Certificate of Origin：证明产地",
+          "points_en": [
+            "A CO states the country of origin; preferential COs (e.g. Form E) can reduce duty if the origin rules are met.",
+            "Eligibility depends on rules of origin — substantial transformation, not simply where goods were shipped from.",
+            "Issuing bodies vary (chamber of commerce or customs authority); confirm what the destination customs accepts.",
+            "The description and HS code on the CO must align with the Commercial Invoice and B/L."
+          ],
+          "points_zh": [
+            "CO 声明原产国；优惠原产地证（如 Form E）在满足原产地规则时可降低关税。",
+            "资格取决于原产地规则——看是否发生实质改变，而不只是货物从哪发出。",
+            "签发机构不同（商会或海关），需确认目的国海关接受哪一种。",
+            "CO 上的品名与 HS 编码须与 Commercial Invoice 和 B/L 一致。"
+          ],
+          "term_en": "Certificate of Origin (CO)",
+          "term_def_en": "A document certifying the country in which goods were produced, used for customs duty assessment and trade-measure application.",
+          "term_def_zh": "证明货物生产国的文件，用于海关估价与贸易措施适用。",
+          "tip_en": "'Shipped from China' is not the same as 'made in China' — origin rules decide the CO.",
+          "tip_zh": "\"从中国发货\"不等于\"中国制造\"——原产地规则决定 CO 怎么签。",
+          "links": ["shipping.html", "certifications.html"]
+        },
+        {
+          "id": "trade-05",
+          "en": "HS Codes: Getting the Classification Right",
+          "zh": "HS 编码：归类要准确",
+          "points_en": [
+            "The HS code drives duty rate, regulatory checks and trade-statistics treatment — an error is not cosmetic.",
+            "Classify by the product's objective characteristics and use, supported by a reasoned basis.",
+            "Codes can differ by destination against a common six-digit international base; verify the local digits.",
+            "Keep a written classification rationale; it is your defence if customs queries the code."
+          ],
+          "points_zh": [
+            "HS 编码决定税率、监管条件与贸易统计口径——错误归类不是小事。",
+            "按产品的客观特征与用途归类，并保留合理的归类依据。",
+            "国际通用六位基础上，各国后续位数可能不同；核实目的国本地编码。",
+            "保留书面归类依据——海关质疑编码时这是你的抗辩材料。"
+          ],
+          "term_en": "HS Code",
+          "term_def_en": "A standardized product classification number used by customs worldwide to determine duty and regulatory treatment.",
+          "term_def_zh": "全球海关通用的商品分类编号，用于确定关税与监管待遇。",
+          "tip_en": "Copying a competitor's HS code is not a classification basis; document your own reasoning.",
+          "tip_zh": "照抄同行的 HS 编码不构成归类依据；要写下自己的归类理由。",
+          "links": ["shipping.html", "faq.html"]
+        },
+        {
+          "id": "trade-06",
+          "en": "Document Consistency: The Customs Red-flag Checklist",
+          "zh": "单证一致性：海关警示清单",
+          "points_en": [
+            "Product description, quantity, weight, value and origin must agree across Invoice, Packing List, B/L and CO.",
+            "Currency and Incoterms 2020 rule must be stated identically wherever they appear.",
+            "Dates should be logically ordered: invoice before shipment, B/L at or after loading.",
+            "Reconcile before submission; a mismatch discovered by customs is a delay and possibly a penalty."
+          ],
+          "points_zh": [
+            "品名、数量、重量、价值与原产国在 Invoice、Packing List、B/L 与 CO 间必须一致。",
+            "币种与 Incoterms 2020 条款在所有出现处写法相同。",
+            "日期逻辑要通顺：发票早于出货，B/L 在装柜时或之后。",
+            "提交前对账；由海关发现不符会导致延误甚至处罚。"
+          ],
+          "term_en": "Document Reconciliation",
+          "term_def_en": "The cross-check that all shipment documents state the same goods, values, parties and terms before submission to customs.",
+          "term_def_zh": "在报关前交叉核对所有货运单证所载货物、价值、当事方与条款是否一致的过程。",
+          "tip_en": "Most customs holds are not fraud — they are four documents telling four slightly different stories.",
+          "tip_zh": "多数海关扣关并非欺诈——只是四份单证讲了四个略有出入的故事。",
+          "links": ["shipping.html", "process.html"]
+        },
+        {
+          "id": "trade-07",
+          "en": "FOB vs CIF vs DDP: Choosing the Right Term",
+          "zh": "FOB / CIF / DDP：选对贸易条款",
+          "points_en": [
+            "FOB: seller loads on board at the named port; buyer takes over freight, insurance and risk from that point.",
+            "CIF: seller pays freight and insurance to the named port, but risk transfers at shipment — insurance is still the buyer's concern in practice.",
+            "DDP: seller delivers to the named destination, including import clearance and duty — verify the seller can lawfully act as importer.",
+            "Always append the named port or place; the three letters alone are incomplete."
+          ],
+          "points_zh": [
+            "FOB：卖方在指定港口装船，买方从此承担运费、保险与风险。",
+            "CIF：卖方支付至指定港的运费与保险，但风险在装运时转移——实务上保险仍需买方关注。",
+            "DDP：卖方送达指定目的地，含进口清关与关税——确认卖方能否合法作为进口方。",
+            "务必附上指定港口或地点；只有三个字母的条款是不完整的。"
+          ],
+          "term_en": "Incoterms 2020",
+          "term_def_en": "ICC rules allocating cost, risk and obligations between buyer and seller; the named place is mandatory.",
+          "term_def_zh": "国际商会分配买卖双方费用、风险与义务的规则；必须注明指定地点。",
+          "tip_en": "DDP looks simplest, but only if the seller can actually clear goods in your country.",
+          "tip_zh": "DDP 看似最省事，但前提是卖方确实能在你的国家完成清关。",
+          "links": ["shipping.html", "contact.html"]
+        },
+        {
+          "id": "trade-08",
+          "en": "LCL Consolidation: Sharing a Container Safely",
+          "zh": "拼箱集运（LCL）：安全共享一个柜",
+          "points_en": [
+            "LCL lets multiple SKUs share a container, lowering the shipment threshold without raising each SKU's MOQ.",
+            "Accurate packing data and carton marking are critical — your goods travel alongside other shippers' cargo.",
+            "Confirm the consolidation point, deconsolidation fee and destination handling charges in advance.",
+            "Insure the cargo; LCL handling has more touchpoints than a full container."
+          ],
+          "points_zh": [
+            "拼箱让多个 SKU 共用一个柜，降低出货门槛而不必抬高每个 SKU 的 MOQ。",
+            "装箱数据与唛头必须准确——你的货与其他发货人的货同柜运输。",
+            "事先确认集拼点、拆箱费与目的港操作费。",
+            "务必投保；拼箱比整柜有更多装卸环节。"
+          ],
+          "term_en": "LCL Consolidation",
+          "term_def_en": "Combining less-than-container loads from multiple shippers into one container, with costs and handling shared.",
+          "term_def_zh": "将多个发货人的不足整箱货物合并装入一个集装箱，共享费用与装卸环节。",
+          "tip_en": "The savings of LCL are real, but so are the handling charges at both ends — ask for them upfront.",
+          "tip_zh": "拼箱确实省钱，但两端的操作费也真实存在——要提前问清。",
+          "links": ["shipping.html", "supply-base.html"]
+        },
+        {
+          "id": "trade-09",
+          "en": "Export Document Pack: What Should Ship With the Goods",
+          "zh": "出口单证包：货走时该带什么",
+          "points_en": [
+            "Core set: Commercial Invoice, Packing List, B/L (or airway bill) and Certificate of Origin.",
+            "Add test reports or compliance declarations when the product category requires them (e.g. RoHS, REACH).",
+            "Provide copies to the buyer ahead of arrival so their broker can pre-clear.",
+            "Keep a complete archive — the same documents support future warranty and audit needs."
+          ],
+          "points_zh": [
+            "核心件套：Commercial Invoice、Packing List、B/L（或空运单）与 Certificate of Origin。",
+            "品类有要求时补充检测报告或符合性声明（如 RoHS、REACH）。",
+            "到货前先把副本发给买家，便于其报关行预清关。",
+            "保留完整归档——同一套单证也支撑后续的质保与审核需要。"
+          ],
+          "term_en": "Export Documentation",
+          "term_def_en": "The set of documents required to legally move goods across borders and clear them at destination customs.",
+          "term_def_zh": "合法跨境运输货物并在目的国清关所需的一套文件。",
+          "tip_en": "Documents that arrive after the cargo do not speed up clearance — send them ahead.",
+          "tip_zh": "比货晚到的单证不会加快清关——要提前发送。",
+          "links": ["shipping.html", "certifications.html", "process.html"]
+        },
+        {
+          "id": "trade-10",
+          "en": "Payment Terms and Risk Allocation",
+          "zh": "付款条款与风险分配",
+          "points_en": [
+            "T/T, L/C and open account allocate risk differently — match the term to the relationship stage.",
+            "A deposit funds material purchase; the balance against B/L copy or inspection report protects the buyer.",
+            "State the currency, bank charges and any price-adjustment clause explicitly.",
+            "Keep payment milestones tied to verifiable deliverables (FAI report, inspection, shipment) rather than dates alone."
+          ],
+          "points_zh": [
+            "T/T、L/C 与赊销的风险分配不同——条款要与合作阶段匹配。",
+            "定金用于材料采购；尾款凭 B/L 副本或检验报告支付，保护买方。",
+            "明确币种、银行费用与价格调整条款。",
+            "付款节点绑定可核验的交付物（FAI 报告、检验、出货），而不只是日期。"
+          ],
+          "term_en": "T/T (Telegraphic Transfer)",
+          "term_def_en": "An electronic wire transfer between banks, commonly split into a deposit and a balance payment in international trade.",
+          "term_def_zh": "银行间的电汇方式，国际贸易中通常分为定金与尾款两笔支付。",
+          "tip_en": "Payment terms are a risk tool, not just a negotiation lever — align them with inspection milestones.",
+          "tip_zh": "付款条款是风险工具，不只是谈判筹码——要把它与检验节点对齐。",
+          "links": ["process.html", "contact.html"]
+        }
+      ]
+    },
+    {
+      "key": "clusters",
+      "en": "Industrial Clusters & Supply Chain",
+      "zh": "产业带与供应链",
+      "target": "supply-base.html",
+      "topics": [
+        {
+          "id": "clusters-01",
+          "en": "Greater Bay Area: Why One Day's Logistics Radius Matters",
+          "zh": "大湾区：一天物流半径意味着什么",
+          "points_en": [
+            "Shenzhen, Dongguan, Huizhou, Foshan, Guangzhou, Zhongshan, Zhuhai and Jiangmen form a dense manufacturing corridor.",
+            "PCBA, enclosures, display modules and cabling can sit within a single day's logistics, compressing iteration cycles.",
+            "Proximity makes face-to-face audit and joint problem-solving practical, not theoretical.",
+            "Cluster density reduces the cost of dual-sourcing and of moving a pilot run to volume."
+          ],
+          "points_zh": [
+            "深圳、东莞、惠州、佛山、广州、中山、珠海与江门构成密集的制造走廊。",
+            "PCBA、外壳、显示模组与线缆可在一天物流半径内覆盖，大幅压缩迭代周期。",
+            "地理接近让现场审核与联合解决问题从理论变为可行。",
+            "集群密度降低了双源采购与试产转量成的成本。"
+          ],
+          "term_en": "Industrial Cluster",
+          "term_def_en": "A geographic concentration of interconnected manufacturers, suppliers and service providers in a related industry.",
+          "term_def_zh": "相关产业内相互关联的制造商、供应商与服务提供者在地理上的集中。",
+          "tip_en": "Map the cluster by process capability, not by city name alone — the right city depends on your product.",
+          "tip_zh": "按工艺能力而非 только 城市名来梳理产业带——合适的城市取决于你的产品。",
+          "links": ["supply-base.html", "guangdong-manufacturing-clusters.html", "greater-bay-area-by-numbers.html"]
+        },
+        {
+          "id": "clusters-02",
+          "en": "Shenzhen: Electronics and Prototyping Depth",
+          "zh": "深圳：电子与打样纵深",
+          "points_en": [
+            "Shenzhen concentrates PCB/PCBA, component sourcing and rapid prototyping ecosystems.",
+            "It is strong at NPI (New Product Introduction) and design iteration, with dense engineering support.",
+            "Component markets and distribution shorten the sample-to-build loop for hardware startups.",
+            "For volume assembly, pair Shenzhen engineering with neighboring city factories for cost efficiency."
+          ],
+          "points_zh": [
+            "深圳集中了 PCB/PCBA、元器件采购与快速打样生态。",
+            "在 NPI（新品导入）与设计迭代方面实力强，工程支持密集。",
+            "元器件市场与分销缩短了硬件团队的样品到 build 循环。",
+            "量产组装可结合深圳工程能力与周边城市工厂以控制成本。"
+          ],
+          "term_en": "NPI (New Product Introduction)",
+          "term_def_en": "The structured process of taking a new product from design to volume production, including DFM, prototyping and pilot runs.",
+          "term_def_zh": "将新产品从设计推进到量产的结构化过程，含 DFM、打样与试产。",
+          "tip_en": "Shenzhen excels at speed to prototype; validate volume capability separately before scaling.",
+          "tip_zh": "深圳擅长快速打样；放量前要单独验证量产能力。",
+          "links": ["supply-base.html", "consumer-smart-electronics.html"]
+        },
+        {
+          "id": "clusters-03",
+          "en": "Dongguan: Molding, Tooling and Volume Assembly",
+          "zh": "东莞：模具、注塑与量产组装",
+          "points_en": [
+            "Dongguan is a center for plastic injection molding, CNC machining and tool making.",
+            "It supports high-volume assembly with a deep supply of molders, die-casters and surface-treatment vendors.",
+            "Mold quality and lead time are set here — review tooling design (DFM) before cutting steel.",
+            "Its proximity to Shenzhen makes a 'Shenzhen design + Dongguan build' model practical."
+          ],
+          "points_zh": [
+            "东莞是塑胶注塑、CNC 加工与模具制造的中心。",
+            "拥有大量注塑、压铸与表面处理供应商，支撑大批量组装。",
+            "模具质量与交期在这里决定——开钢前先做模具设计（DFM）评审。",
+            "与深圳相邻，使\"深圳设计 + 东莞制造\"模式切实可行。"
+          ],
+          "term_en": "DFM (Design for Manufacturability)",
+          "term_def_en": "Designing a product so it can be produced reliably and economically at the intended volume and quality.",
+          "term_def_zh": "使产品能在既定产量与质量要求下可靠、经济地生产的设计方法。",
+          "tip_en": "Tooling changes after steel is cut are expensive — front-load the DFM review.",
+          "tip_zh": "开钢后再改模具代价高昂——要把 DFM 评审前置。",
+          "links": ["supply-base.html", "guangdong-manufacturing-clusters.html"]
+        },
+        {
+          "id": "clusters-04",
+          "en": "Choosing the Right City for Your Category",
+          "zh": "按品类选城市，而非按名气",
+          "points_en": [
+            "Match the city to the dominant process: precision molding, PCBA, sheet metal, cabling or assembly.",
+            "Map at least two candidate cities per process to preserve dual-sourcing options.",
+            "Consider logistics to your port of loading, not just factory-gate price.",
+            "Validate on a short pilot run before committing a category to a single cluster."
+          ],
+          "points_zh": [
+            "按主导工艺选城市：精密注塑、PCBA、钣金、线缆或组装。",
+            "每种工艺至少梳理两个候选城市，保留双源采购空间。",
+            "考虑到装货港的物流，而不只是出厂价。",
+            "在把品类押注到单一产业带前，先用短试产验证。"
+          ],
+          "term_en": "Cluster Mapping",
+          "term_def_en": "Matching product processes to the geographic clusters best equipped to perform them, with backup options identified.",
+          "term_def_zh": "把产品工艺与最具能力的地理集群匹配，并识别备选方案的过程。",
+          "tip_en": "The 'right' cluster is the one that fits your process mix and risk profile, not the most famous one.",
+          "tip_zh": "\"合适\"的产业带是匹配你工艺组合与风险偏好的那个，而不是最有名的那个。",
+          "links": ["supply-base.html", "guangdong-manufacturing-clusters.html", "contact.html"]
+        },
+        {
+          "id": "clusters-05",
+          "en": "Supplier Audit: What to Look for On-site",
+          "zh": "现场验厂：要看什么",
+          "points_en": [
+            "Walk the line, not the showroom: check equipment condition, calibration records and in-process controls.",
+            "Verify the quality system with records — IQC/FAI/IPQC/FQC logs and corrective-action history.",
+            "Confirm capacity claims against actual shift patterns and order books.",
+            "Check that the entity, certificates and the Golden Sample control match what was agreed."
+          ],
+          "points_zh": [
+            "要看产线而不是展厅：检查设备状态、校准记录与过程控制。",
+            "用记录验证质量体系——IQC/FAI/IPQC/FQC 台账与纠正措施历史。",
+            "用实际班次与订单簿核实产能声明。",
+            "确认主体、证书与金样控制是否与约定一致。"
+          ],
+          "term_en": "Supplier Audit",
+          "term_def_en": "An on-site evaluation of a supplier's facilities, processes and quality system against agreed criteria.",
+          "term_def_zh": "按约定标准对供应商设施、工艺与质量体系进行的现场评估。",
+          "tip_en": "An audit that only reviews certificates is a paperwork exercise, not a capability check.",
+          "tip_zh": "只看证书的验厂是文书练习，不是能力核查。",
+          "links": ["china-sourcing-agent.html", "certifications.html", "quality.html"]
+        },
+        {
+          "id": "clusters-06",
+          "en": "Capacity and Lead Time: Reading the Real Numbers",
+          "zh": "产能与交期：读懂真实数字",
+          "points_en": [
+            "Nameplate capacity assumes ideal conditions; sustainable output is lower after yield and maintenance.",
+            "Ask for the Takt time and actual OEE, not just units per day.",
+            "Lead time includes material procurement, queue time and shipping — separate each component.",
+            "Build a buffer into the commit date and confirm what happens if a key sub-tier slips."
+          ],
+          "points_zh": [
+            "名义产能假设理想条件；扣除良率与维护后，可持续产出更低。",
+            "要 Takt time 与实际 OEE，而不只是日产量数字。",
+            "交期包含材料采购、排队与运输——把每一段拆开看。",
+            "在承诺交期中留出缓冲，并确认关键二级供应延误时的应对。"
+          ],
+          "term_en": "OEE (Overall Equipment Effectiveness)",
+          "term_def_en": "A measure of equipment productivity combining availability, performance and quality rate.",
+          "term_def_zh": "综合设备可用率、性能与质量率的设备生产效率指标。",
+          "tip_en": "A confident daily-capacity number with no OEE context is a sales figure, not a plan.",
+          "tip_zh": "没有 OEE 背景的自信日产能数字是销售话术，不是计划依据。",
+          "links": ["supply-base.html", "process.html"]
+        },
+        {
+          "id": "clusters-07",
+          "en": "Sub-tier Visibility: The Risk Below Your Supplier",
+          "zh": "二级供应可见性：供应商之下的风险",
+          "points_en": [
+            "Your direct supplier's reliability depends on its sub-tier vendors for chips, resin, plating and specialty parts.",
+            "Ask which components are single-sourced downstream and where they are made.",
+            "A disruption upstream can bypass your dual-sourcing entirely if both lines share the same sub-tier.",
+            "Agree early-warning notice when a key input changes source or price materially."
+          ],
+          "points_zh": [
+            "直接供应商的可靠性取决于其芯片、树脂、电镀与特殊件的二级供应商。",
+            "询问哪些器件在下游是单一来源以及产地在哪里。",
+            "若两条线共用同一二级供应商，上游中断会绕过你的双源策略。",
+            "约定关键投入来源或价格重大变化时的预警通知。"
+          ],
+          "term_en": "Sub-tier Supplier",
+          "term_def_en": "A supplier's own supplier, further upstream in the value chain and often invisible to the end buyer.",
+          "term_def_zh": "供应商自己的供应商，位于价值链更上游，终端买家往往看不见。",
+          "tip_en": "You cannot manage a risk you cannot see — map at least one tier below your direct supplier.",
+          "tip_zh": "看不见的风险无法管理——至少梳理直接供应商下面的一层。",
+          "links": ["china-sourcing-agent.html", "supply-base.html"]
+        },
+        {
+          "id": "clusters-08",
+          "en": "Logistics Hubs: Getting from Cluster to Port",
+          "zh": "物流枢纽：从产业带到港口",
+          "points_en": [
+            "Route goods through the nearest suitable port; Shenzhen/Yantian and Guangzhou/Nansha serve different carrier networks.",
+            "Factor in inland haulage, consolidation point and cut-off times when planning the shipment date.",
+            "Peak seasons tighten space and rates — book ahead and confirm equipment availability.",
+            "Match the Incoterms 2020 named place to the actual port the goods will leave from."
+          ],
+          "points_zh": [
+            "经最近的合适港口出货；深圳/盐田与广州/南沙对应不同的船公司网络。",
+            "规划出货日时把内陆运输、集拼点与截关时间算进去。",
+            "旺季舱位与费率紧张——提前订舱并确认设备可用性。",
+            "Incoterms 2020 指定地点要与实际出货港口一致。"
+          ],
+          "term_en": "Inland haulage",
+          "term_def_en": "The ground transport of goods from the factory or consolidation point to the port of loading.",
+          "term_def_zh": "货物从工厂或集拼点运往装货港的陆路运输。",
+          "tip_en": "A factory-gate saving can be erased by a poorly chosen port — plan the inland leg first.",
+          "tip_zh": "选错港口会让出厂价的节省化为乌有——要先规划内陆段。",
+          "links": ["shipping.html", "supply-base.html"]
+        },
+        {
+          "id": "clusters-09",
+          "en": "Nearshoring vs Offshoring: A Buyer's Framework",
+          "zh": "近岸与离岸：买家的决策框架",
+          "points_en": [
+            "Offshoring to the GBA offers cluster depth and cost efficiency; nearshoring offers shorter lead times.",
+            "Total landed cost — unit price, freight, duty, inventory and risk — decides, not unit price alone.",
+            "Consider lead-time variability: a cheaper source with volatile transit can cost more in stockouts.",
+            "A hybrid model (offshore volume + regional buffer) often balances cost and resilience."
+          ],
+          "points_zh": [
+            "离岸到大湾区提供集群纵深与成本效率；近岸提供更短交期。",
+            "由总到岸成本——单价、运费、关税、库存与风险——决定，而非仅看单价。",
+            "考虑交期波动：更便宜但运输不稳定的来源，可能因缺货而成本更高。",
+            "混合模式（离岸量产 + 区域缓冲）常能平衡成本与韧性。"
+          ],
+          "term_en": "Total Landed Cost",
+          "term_def_en": "The full cost of a product delivered to the buyer's door, including unit price, freight, duty, taxes and inventory carrying cost.",
+          "term_def_zh": "产品送达买方门口的全部成本，含单价、运费、关税、税费与库存持有成本。",
+          "tip_en": "A 10% lower unit price can vanish with two extra weeks of transit and inventory.",
+          "tip_zh": "单价低 10% 可能被多出的两周运输与库存成本抵消。",
+          "links": ["supply-base.html", "shipping.html", "china-sourcing-agent.html"]
+        },
+        {
+          "id": "clusters-10",
+          "en": "Building a Resilient Supply Map",
+          "zh": "构建有韧性的供应地图",
+          "points_en": [
+            "List every critical part, its source, the sub-tier and the alternative — one row per dependency.",
+            "Score each source on capability, capacity, quality history and geographic risk.",
+            "Pre-qualify an alternative for single-point dependencies before they fail.",
+            "Review the map quarterly; supplier and sub-tier conditions change faster than contracts."
+          ],
+          "points_zh": [
+            "列出每个关键件、其来源、二级供应商与替代方案——每条依赖一行。",
+            "按能力、产能、质量历史与地域风险给每个来源打分。",
+            "在单点依赖出问题前预先认证替代来源。",
+            "每季度复核地图；供应商与二级状况的变化快于合同更新。"
+          ],
+          "term_en": "Supply Map",
+          "term_def_en": "A structured inventory of critical parts, their sources, alternatives and associated risks.",
+          "term_def_zh": "对关键件、其来源、替代方案及相关风险的结构化清单。",
+          "tip_en": "A supply map that lives in one person's head is a single point of failure itself.",
+          "tip_zh": "只存在于某个人脑子里的供应地图，本身就是单点故障。",
+          "links": ["china-sourcing-agent.html", "supply-base.html", "process.html"]
+        }
+      ]
+    }
+  ]
+}

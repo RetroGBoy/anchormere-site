@@ -73,8 +73,15 @@ _CONSUMER_RE = [re.compile(p, re.I) for p in CONSUMER_TOPIC]
 _STRONG_B2B_RE = [re.compile(p, re.I) for p in STRONG_B2B]
 
 
+# 2026-12-07: 新闻体系整体退役，站点转型为业务知识板块。
+# 所有 news-20*.html 存量页一律视为 off-theme：build_sitemap 排除 + govern 注入 noindex。
+# 知识页（knowledge-*.html）不走本函数，不受影响。设 False 可回滚到旧策略。
+NEWS_RETIRED = True
+
 def is_off_theme(headline):
     """True only when headline is clearly consumer/noise with no sourcing signal."""
+    if NEWS_RETIRED:
+        return True  # 新闻体系退役：所有 news 标题一律 off-theme
     if not headline:
         return False
     # 强 B2B 护栏优先：明确的供应链/制造信号一律保留
