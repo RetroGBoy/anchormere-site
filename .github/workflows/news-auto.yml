@@ -33,6 +33,16 @@ jobs:
       - name: Normalize (idempotent fallback)
         run: python3 scripts/site_normalize.py
 
+      # 硬件 meta 与可见主题锚是站点级不变量（verify_device.py / verify_theme.py）。
+      # 任何生成器产出的页面都必须带齐 DEVICE-META 块与 hero eyebrow 主题锚；
+      # 二者均幂等、已合规页面写 0 文件。作为对所有生成器的统一兜底，
+      # 杜绝某个生成器绕过契约导致每日重跑永久回退（2026-12-07 知识板块教训）。
+      - name: Inject device meta (idempotent)
+        run: python3 scripts/inject_device_meta.py
+
+      - name: Inject visible theme anchor (idempotent)
+        run: python3 scripts/inject_theme_anchor.py
+
       # 收敛式折叠导航是站点级不变量（单一数据源 scripts/nav_source.json）：
       # knowledge_digest.py 输出平铺 NAV，需在此幂等兜底，避免知识页与全站导航不一致。
       # 折叠项仍是真实 <a href>，站内入链与关键词覆盖零损失。

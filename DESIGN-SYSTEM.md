@@ -1,6 +1,6 @@
 # Anchormere 网站开发与维护技术规范（强制）
 
-**版本**：v1.4　｜　**生效日期**：2026-12-05　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
+**版本**：v1.4.2　｜　**生效日期**：2026-12-07　｜　**效力**：**强制性**——全站所有开发、修改、维护、新增内容均须遵守
 **地位**：本文件是 Anchormere 网站的**最高技术契约**。与既往任何口头约定、旧文档冲突时，以本文件为准。
 **配套**：`COLOR-TOKENS.md`（色值唯一事实源）、`scripts/theme.json`（网站主题唯一事实源）、`scripts/org_entity.json`（Organization 唯一源）、`scripts/device_meta.json`（硬件参数唯一事实源）、`scripts/nav_source.json`（导航唯一源）、`scripts/verify_theme.py`（主题闸门）、`scripts/verify_device.py`（硬件闸门）、`scripts/verify_copy.py`（内容垂直化闸门）、`scripts/verify_responsive.py`（多形态实测）
 
@@ -69,6 +69,7 @@
 3. 中文主题通过 `data-zh` 与 title-zh/desc-zh 落地，不新增独立中文 URL（见 SEO 闸门语言权威规则）；
 4. 主题升级不得删除 `China sourcing partner` 与 `GBA OEM` 两个核心业务词；
 5. 长尾 eyebrow 锚同时写入生成器 `longtail.py`（从 theme.json 派生），重跑生成器不回退；简报页 / 法律页 / 产品线页 eyebrow 语义为区块名，豁免主题锚。
+6. **CI 兜底（v1.4.2）**：`news-auto.yml` normalize 链条固定包含 `inject_device_meta.py` 与 `inject_theme_anchor.py`（两者幂等、双保险）。任何生成器（含 `knowledge_digest.py`）产出的新页，即使自身未派生主题锚/硬件 meta，也在 CI 中被兜底补齐；`inject_theme_anchor.py` 含知识页 eyebrow「Knowledge · 分类」通用规则，已含锚则跳过不叠加。禁止从 CI 链条删除这两个注入器。
 
 ---
 
@@ -122,7 +123,7 @@
 |---|---|---|
 | `module-gate.yml` | push / PR | 模块审计 + `verify --gate`（push 轻量闸门）/ `--all`（PR 全量） |
 | `site-health.yml` | cron `17 2 * * *` | 线上健康巡检 |
-| `news-auto.yml` | cron `0 1 * * *` | 每日资讯生成 + normalize + nav/lang/domain 注入（幂等） |
+| `news-auto.yml` | cron `0 1 * * *` | 每日业务知识生成 + normalize + device-meta/theme-anchor/nav/lang/domain 注入（幂等，v1.4.2 补前两项兜底） |
 | `news-watchdog.yml` | cron `0 5 * * *` | 资讯看门狗，失败补跑 |
 | `indexing-submit.yml` | cron `17 3 * * *` | sitemap 提交 IndexNow |
 
@@ -440,6 +441,7 @@ font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.4.2 | 2026-12-07 | 知识板块全站统一后加固 CI 兜底：`news-auto.yml` normalize 链条新增 `inject_device_meta.py` + `inject_theme_anchor.py`（幂等双保险），杜绝生成器绕过契约导致每日重跑永久回退；`inject_theme_anchor.py` 新增知识页 eyebrow「Knowledge · 分类」通用规则（已含锚跳过、幂等不叠加）；`knowledge_digest.py` 的 head/eyebrow 改从 device_meta.json/theme.json 派生。§0.4 派生规则 6、§1.3 工作流表同步。六闸门仍全绿。 |
 | v1.4.1 | 2026-12-05 | 全盘审验后新增「可见主题锚」：主题此前只在 title/结构化数据，买家长文看不到；新增 `inject_theme_anchor.py` 把主题锚落到门面页 + 44 长尾页 hero eyebrow（54/54 覆盖），`longtail.py` 模板从 theme.json 派生防重跑回退；`verify_theme.py` 增至 6 项含可见锚覆盖检查；简报/法律/产品线页豁免。 |
 | v1.4 | 2026-12-05 | 新增 §0.4「网站主题唯一定义」：中文主题「中国供应链专业服务商」/ 英文「Your China Supply Chain Partner」为最高层定位；新增 `theme.json` 主题唯一事实源 + `inject_theme.py` 幂等注入器 + `verify_theme.py` 主题闸门（5 项）；全站 217 页 Organization 主题对齐、首页 title/desc/OG/Twitter 8 项对齐；保留核心业务词；闸门体系升为六闸门；0.2/0.3/2.2/9.x 与红线同步。 |
 | v1.3 | 2026-12-05 | 新增第六章 6.1–6.4「全站内容垂直化强制契约」：核心业务唯一定义、导航服务优先、全站文案垂直规则、禁用措辞、定位锚；新增 `verify_copy.py` 闸门（4 项）并纳入五闸门；0.2 清单与 2.2 闸门表更新为五闸门。全站导航 v2.0 已注入 218 页。 |

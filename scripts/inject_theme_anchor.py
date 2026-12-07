@@ -16,6 +16,9 @@
   2) 首页 eyebrow「China Sourcing · OEM · ODM · Greater Bay Area」
      → 前置主题锚。
   3) 4 服务页 eyebrow「Greater Bay Area OEM sourcing」（手写页）同样升级。
+  4) 知识页 eyebrow「Knowledge · {分类}」→ 前置主题锚（通用规则，见 process 末尾）。
+     与 knowledge_digest.py 生成器双保险：生成器已产出带锚版本，本规则兜底
+     防止其他生成路径/手工操作回退；已含锚则跳过，幂等不叠加。
 
 幂等：目标模式已替换则跳过；io_util.write_final 字节相同不写盘。
 范围：遵守 io_util.selected()。
@@ -85,6 +88,24 @@ def process(text, en_anchor, zh_anchor, name):
         if n:
             text = new_text
             changed = True
+
+    # 知识页通用兜底：eyebrow「Knowledge · {分类}」前置主题锚。
+    # 限定：仍是纯知识页 eyebrow（不含主题锚），避免重复叠加、避免误伤已升级页。
+    # 模式与 knowledge_digest.py 生成器的输出保持一致（双保险）。
+    kb_pat = re.compile(
+        r'(<div class="eyebrow"[^>]*data-zh=")([^"]*)("[^>]*>)'
+        r'(Knowledge · )([^<]*)(</div>)')
+    def kb_repl(m):
+        zh_old = m.group(2)
+        # 已含中文主题锚则跳过（幂等）
+        if zh_anchor in zh_old:
+            return m.group(0)
+        return (m.group(1) + zh_anchor + " · " + zh_old + m.group(3)
+                + en_anchor + " · " + m.group(4) + m.group(5) + m.group(6))
+    new_text, n = kb_pat.subn(kb_repl, text)
+    if n:
+        text = new_text
+        changed = True
     return text, changed
 
 
