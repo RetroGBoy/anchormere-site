@@ -31,6 +31,36 @@ KB_PATH = os.path.join(os.path.dirname(__file__), "knowledge_base.json")
 NEWS_INDEX = os.path.join(ROOT, "news.html")
 ORG_LD = open(os.path.join(os.path.dirname(__file__), "org_entity.json"),
               encoding="utf-8").read().strip()
+# 单一事实源：主题锚 + 硬件 meta 从脚本源派生，禁止在本生成器内硬编码
+THEME = json.load(open(os.path.join(os.path.dirname(__file__), "theme.json"),
+                       encoding="utf-8"))
+DEVICE_CFG = json.load(open(os.path.join(os.path.dirname(__file__), "device_meta.json"),
+                            encoding="utf-8"))
+THEME_EN = THEME["theme_en"]
+THEME_ZH = THEME["theme_zh"]
+
+# 与 inject_device_meta.py build_block 完全一致的 DEVICE-META 标记块
+DEVICE_BEGIN = "<!-- DEVICE-META:BEGIN -->"
+DEVICE_END = "<!-- DEVICE-META:END -->"
+
+
+def device_meta_block():
+    """从 device_meta.json 生成硬件 meta 块（顺序固定，与 inject_device_meta.py 一致）。"""
+    rows = [
+        ('theme-color', DEVICE_CFG['theme_color']),
+        ('format-detection', DEVICE_CFG['format_detection']),
+        ('color-scheme', DEVICE_CFG['color_scheme']),
+        ('apple-mobile-web-app-capable', DEVICE_CFG['apple_mobile_web_app_capable']),
+        ('apple-mobile-web-app-status-bar-style',
+         DEVICE_CFG['apple_mobile_web_app_status_bar_style']),
+        ('apple-mobile-web-app-title', DEVICE_CFG['apple_mobile_web_app_title']),
+        ('mobile-web-app-capable', DEVICE_CFG['mobile_web_app_capable']),
+    ]
+    lines = [DEVICE_BEGIN]
+    for name, value in rows:
+        lines.append(f'<meta name="{name}" content="{value}">')
+    lines.append(DEVICE_END)
+    return "\n".join(lines) + "\n"
 
 KB = json.load(open(KB_PATH, encoding="utf-8"))
 TOPICS = []
@@ -80,11 +110,7 @@ FOOTER = '''<footer><div class="container">
 def head(title_en, title_zh, desc_en, desc_zh, url, og_image, page_type="article", last=None):
     return f'''<!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#16283C">
-<meta name="format-detection" content="telephone=no, email=no, address=no">
-<meta name="color-scheme" content="light">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>{esc(title_en)} | Anchormere</title>
+{device_meta_block()}<title>{esc(title_en)} | Anchormere</title>
 <meta name="title-zh" content="{esc(title_zh)} | Anchormere 锚泊">
 <meta name="card-title" content="{esc(title_en)}">
 <meta name="card-title-zh" content="{esc(title_zh)}">
@@ -172,7 +198,7 @@ def build_knowledge_post(topic, today):
     body = f'''{TOPBAR_NAV}
 <section class="l1"><div class="container">
   <div class="crumb"><a href="index.html" data-zh="首页">Home</a> / <a href="news.html" data-zh="业务知识">Knowledge</a> / <span data-zh="{esc(cat['zh'])}">{esc(cat['en'])}</span></div>
-  <div class="eyebrow" data-zh="{esc(cat['zh'])}">Knowledge · {esc(cat['en'])}</div>
+  <div class="eyebrow" data-zh="{esc(THEME_ZH)} · {esc(cat['zh'])}">{esc(THEME_EN)} · Knowledge · {esc(cat['en'])}</div>
   <h1 data-zh="{esc(title_zh)}">{esc(title_en)}</h1>
   <p class="lead">{esc(desc_en)}</p>
   <p class="cn">{esc(desc_zh)}</p>
