@@ -1,3 +1,13 @@
+## 2026-12-08｜独立CTA触控区≥44px + 更新作业强制流程
+- 需求：实测发现独立行动链接（首页服务卡 .src / 首屏 .btn-link / news 卡片「阅读全文」/ 页脚 social-domain）在触屏下高度仅 16–24px，低于 WCAG 2.1 AA 2.5.8 建议的 44×44。
+- assets/style.css：追加第 8 节`@media(pointer:coarse)`规则，仅对独立成块的 CTA 链接用 min-height:44px + inline-flex 扩命中区；正文行内链接依 2.5.8 豁免不动。纯命中区扩展，不改字号/颜色/文案/链接目标，零视觉回归。
+- 修复前本地快照验证：48 个目标全≥44px、零横向溢出；修复后线上复测：首页/news/contact/capabilities/knowledge 共 50 个独立 CTA 全≥44px、零溢出。
+- WORKFLOW.md：新增第 16 节「更新作业强制流程：拉取→修改→上传→验证」——因本地工作区长期停留在旧 commit（d28b904）而线上已多次更新，导致基于旧快照误判。明确每次更新必须先取远端最新 SHA/blob、只在远端版本上改、Git Data API 单 commit（base_tree）上传、CI+线上+行为三确认。
+- 红线核验：未动 GA4/Consent/tracking、CTA 文案与路径、表单、导航、sitemap、Gmail、protected 文件；触控规则仅在 pointer:coarse 生效，桌面端无变化。
+- CI：gate success / Cloudflare Pages success。
+
+VERIFY: assets/style.css WORKFLOW.md
+
 ## 2026-12-07｜新闻板块转型业务知识板块（每日轮转，4 大类 40 条）
 - 需求：News 页改为核心业务知识/常识经验板块，更有利于 SEO；选题=采购流程与避坑 / 质量与检验 / 贸易合规与单证 / 产业带与供应链；机制=每日轮转业务知识。
 - 新增 scripts/knowledge_base.json：4 类 × 10 条 = 40 条业务知识，中英双语 + 要点 + 专业术语 + buyer tip + 内链；仅基于真实能力与公开标准，零编造。

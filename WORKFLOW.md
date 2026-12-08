@@ -607,3 +607,28 @@ grep -o 'href="/contact"' *.html | wc -l
 - **Schema**：知识页用 Article + FAQPage + BreadcrumbList + Organization（**不用 Product/Offer**）；顶层 Organization 必须与 org_entity.json 单一数据源完全一致（1 个，不可重复）。
 - **红线**：consent.js / lang.js / CTA / WhatsApp / footer 与现有页面一致；tracking 不动。
 
+
+## 16. 更新作业强制流程：拉取 → 修改 → 上传 → 验证（2026-12-08）
+
+**背景（踩坑根因）**：本地工作区 `/workspace/2026-10-29_anchormere-deploy` 长期停留在旧 commit（如 `d28b904`），而线上/远端已通过 GitHub API 提交多次更新（知识板块、CI 加固等）。基于本地旧快照做检查或改动，会得出与线上不符的结论（例如误报 sitemap 163 URL、news 页仍是旧标题）。**此节为强制动作，每次更新变动都必须完整走一遍，不得省略第一步。**
+
+### 16.1 四步不可跳
+
+1. **拉取最新**：以远端 `main` 为唯一真相源。先取 `GET /git/ref/heads/main` 得到最新 commit SHA 与 tree SHA；需要改哪个文件，就用 `GET /git/blobs/{sha}` 取该文件的**远端最新版本**（sha 从 `GET /git/trees/{tree}?recursive=1` 拿）。**禁止基于本地工作区文件直接改。**
+   - git 协议在本沙箱被 443 阻断、`git fetch` 会超时；**一律走 GitHub REST / Git Data API**。
+   - 仓库 token 在 `~/.git-credentials`（`password=` 字段），API 用 `Authorization: Bearer <token>`。
+2. **修改**：只在远端最新版本上做最小化改动；改动前先确认红线文件清单（第 5 节）不在其中。
+3. **上传**：用 Git Data API 单 commit —— `POST /git/blobs`（新内容）→ `POST /git/trees`（`base_tree` = 上一步拉取时的 tree SHA，tree 数组只放本次改动的文件）→ `POST /git/commits`（parent = 最新 commit SHA）→ `PATCH /git/refs/heads/main`。**base_tree + 单文件 tree 保证不覆盖远端其他并发改动。**
+4. **验证**：三确认缺一不可 ——
+   - CI：`GET /commits/{sha}/check-runs`，`gate` 与 `Cloudflare Pages` 均 `conclusion=success`；
+   - 线上：带时间戳参数请求线上文件（如 `?v=YYYYMMDD`）确认补丁已上线；
+   - 行为：用 Playwright 对线上真实页面复测改动点，确认生效且无回归。
+
+### 16.2 上传前先本地验证
+
+改动在上传前，先把补丁注入线上抓取的页面快照，用 Playwright 跑一次目标检查（如触屏目标高度、横向溢出），确认通过再上传。避免「上传 → CI 红 → 回滚」的来回。
+
+### 16.3 与既有规范的关系
+
+- 本节是 15.7「部署与真相源」的**执行细化**：15.7 说「基于仓库真相源、单 commit 只提交目标文件」，本节补全「真相源 = 远端最新，且每次必须先拉取」。
+- CHANGELOG 顶部追加本轮说明 + `VERIFY:` 清单的动作不变（15.7）。
