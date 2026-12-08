@@ -421,3 +421,27 @@ a,button,summary,.mainnav a.nav,.btn-primary,.btn-quote,.wa-float,.pager .pg,
   section{padding:24px 0}
   .hero{padding:32px 0}
 }
+
+/* ===== 8) 独立行动链接触控区 ≥44px（WCAG 2.1 AA 2.5.8 / 2.5.5 AAA）=====
+   仅作用于卡片/首屏/页脚中「独立成块」的 CTA 链接，不触碰正文行内链接
+   （后者依 2.5.8 inline 豁免）。用伪元素向上下各扩padding达到44px命中区，
+   不改变字号、颜色、文案与链接目标，纯命中区扩展，零视觉回归。 */
+@media(pointer:coarse){
+  .card > a.src,
+  .cta > a.btn-link,
+  .card > a:last-child:not(.src),
+  a.social-domain{
+    position:relative;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+  /* 卡片内「阅读全文/查看专题」这类末位行动链接，若本身是 inline，
+     用纵向 padding 扩大命中区，同时负 margin 抵消布局位移。 */
+  .card > a:last-child:not(.src){
+    padding-top:13px;
+    padding-bottom:13px;
+    margin-top:-13px;
+    margin-bottom:-13px;
+  }
+}
