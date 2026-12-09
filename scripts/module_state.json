@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-08T11:45:36+00:00",
-  "head": "91fb06f",
+  "generated_at": "2026-12-09T12:29:48+00:00",
+  "head": "1fd0d13",
   "modules": {
     "archive": {
       "files": 0,
@@ -44,11 +44,11 @@
     },
     "config": {
       "files": 8,
-      "hash": "d5c17979601fbd529d8df8213fa26b77e142cf138ae97b2a4ab99d72576f90d4",
+      "hash": "2c5946bb63bb7f0749b62c24c8b949ff599464c09cff4d825fc270bdbde145c5",
       "result": "PASS",
       "scope": "full",
-      "verified_at": "2026-12-08T11:45:36+00:00",
-      "verified_hash": "d5c17979601fbd529d8df8213fa26b77e142cf138ae97b2a4ab99d72576f90d4"
+      "verified_at": "2026-12-09T12:29:48+00:00",
+      "verified_hash": "2c5946bb63bb7f0749b62c24c8b949ff599464c09cff4d825fc270bdbde145c5"
     },
     "data-briefings": {
       "files": 1,
@@ -148,11 +148,11 @@
     },
     "knowledge": {
       "files": 40,
-      "hash": "ef5b3be81889b722453397d3233968cd4614bc331653ecef18a642d576c1ab09",
+      "hash": "6b5fb830d940d9d58abc127e82a8779557a173e336c6199e1636a66a6f5f2859",
       "result": "BASELINE",
       "scope": "full",
-      "verified_at": "2026-12-08T11:45:36+00:00",
-      "verified_hash": "ef5b3be81889b722453397d3233968cd4614bc331653ecef18a642d576c1ab09"
+      "verified_at": "2026-12-09T12:29:48+00:00",
+      "verified_hash": "6b5fb830d940d9d58abc127e82a8779557a173e336c6199e1636a66a6f5f2859"
     },
     "longtail": {
       "files": 44,
@@ -172,11 +172,11 @@
     },
     "news-index": {
       "files": 2,
-      "hash": "2a15e92b1d11d764a1ce35845cd8afb30123c66bb33d3b3ad034b81d20c3ec4c",
+      "hash": "25a67d6b7da2aa0a5e3efe96c66fea9c46c7747cc61d668050ab4f4e5131a459",
       "result": "PASS",
       "scope": "full",
-      "verified_at": "2026-12-08T11:45:36+00:00",
-      "verified_hash": "2a15e92b1d11d764a1ce35845cd8afb30123c66bb33d3b3ad034b81d20c3ec4c"
+      "verified_at": "2026-12-09T12:29:48+00:00",
+      "verified_hash": "25a67d6b7da2aa0a5e3efe96c66fea9c46c7747cc61d668050ab4f4e5131a459"
     },
     "pcb-hub": {
       "files": 1,
